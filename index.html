@@ -5,8 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>黄楼图 Huanglou Tu｜宋式营造数字展陈</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"
+        }
+    }
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;1,600;1,700&family=Noto+Serif+SC:wght@300;400;600;900&display=swap" rel="stylesheet">
     <style>
+/* Huanglou Tu interface styles. Generated from the archived single-file build. */
 /* Huanglou Tu interface styles. Generated from the archived single-file build. */
 /* Huanglou Tu interface styles. Generated from the archived single-file build. */
 /* 核心古典色板：极度克制，拒绝高饱和与纯黑纯白 */
@@ -1521,6 +1529,118 @@ html, body, body * { cursor: none !important; }
 #intro-title.intro-title-dismiss .cover-reveal {
     animation: coverDismiss var(--intro-dismiss-time) ease-in forwards;
 }
+
+/* 第二幕真实模型画布：左侧为分层构件陈列，中央倭角框为东门基址命中区。 */
+#huanglou-model-stage {
+    position: absolute;
+    left: 1cqw;
+    top: 3cqw;
+    width: 66cqw;
+    height: 44cqw;
+    z-index: 4;
+    overflow: visible;
+    pointer-events: auto;
+}
+#huanglou-model-stage canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+}
+#huanglou-model-stage canvas:active { cursor: grabbing; }
+#huanglou-model-stage .model-stage-caption {
+    position: absolute;
+    left: 1.4cqw;
+    top: 0.9cqw;
+    color: var(--c-ink-main);
+    font-size: 1.05cqw;
+    letter-spacing: 0.12em;
+    pointer-events: none;
+}
+#huanglou-model-stage .model-stage-caption span,
+#huanglou-model-stage .model-stage-caption small { display: block; }
+#huanglou-model-stage .model-stage-caption small {
+    margin-top: 0.25cqw;
+    color: var(--c-ink-light);
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 0.62cqw;
+    letter-spacing: 0.08em;
+}
+#huanglou-model-stage .model-stage-status {
+    position: absolute;
+    left: 1.4cqw;
+    bottom: 1.2cqw;
+    color: var(--c-ink-main);
+    font-size: 0.86cqw;
+    line-height: 1.55;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+}
+#huanglou-model-stage .model-stage-status small {
+    color: var(--c-ink-light);
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 0.62cqw;
+    letter-spacing: 0.04em;
+}
+#target-huanglou.model-target {
+    left: 29cqw !important;
+    top: 6cqw !important;
+    width: 22cqw !important;
+    height: 38cqw !important;
+    z-index: 8 !important;
+    pointer-events: none !important;
+    background: transparent !important;
+}
+#target-huanglou.model-target::before {
+    inset: 0;
+    background: transparent;
+    border: 1px solid rgba(138, 116, 78, 0.62);
+    clip-path: polygon(1.1cqw 0, calc(100% - 1.1cqw) 0, 100% 1.1cqw, 100% calc(100% - 1.1cqw), calc(100% - 1.1cqw) 100%, 1.1cqw 100%, 0 calc(100% - 1.1cqw), 0 1.1cqw);
+    z-index: 1;
+}
+#target-huanglou.model-target::after {
+    inset: 0.55cqw;
+    background: rgba(232, 227, 215, 0.08);
+    border: 1px dashed rgba(102, 117, 106, 0.42);
+    clip-path: polygon(0.65cqw 0, calc(100% - 0.65cqw) 0, 100% 0.65cqw, 100% calc(100% - 0.65cqw), calc(100% - 0.65cqw) 100%, 0.65cqw 100%, 0 calc(100% - 0.65cqw), 0 0.65cqw);
+    z-index: 2;
+}
+#target-huanglou.model-target.highlight::before { border-color: var(--c-seal-red); }
+#target-huanglou.model-target.highlight::after { background: rgba(167, 51, 34, 0.08); }
+.target-model-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(74, 69, 66, 0.66);
+    text-align: center;
+    letter-spacing: 0.18em;
+    line-height: 1.8;
+    writing-mode: vertical-rl;
+    pointer-events: none;
+    z-index: 3;
+}
+.target-model-label span,
+.target-model-label small { display: block; }
+.target-model-label small {
+    margin-top: 0.8cqw;
+    color: var(--c-ink-light);
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 0.62cqw;
+    letter-spacing: 0.03em;
+    writing-mode: horizontal-tb;
+}
+#workspace-huanglou > .assembly-title {
+    right: 2.8cqw;
+    bottom: 5.4cqw;
+}
+#workspace-huanglou > .assembly-title-en {
+    right: 2.7cqw;
+    bottom: 3.1cqw;
+}
     </style>
 </head>
 <body>
@@ -1546,7 +1666,7 @@ html, body, body * { cursor: none !important; }
                     <canvas id="intro-particle-canvas" aria-hidden="true"></canvas>
                     <div class="cover-paper-sheet"></div>
                     <div class="cover-reveal">
-                        <img src="assets/黄楼图_原作局部_20260810.jpg" alt="《黄楼图》原作局部 / Detail from Huanglou Tu">
+                        <img src="assets/黄楼图_原作局部_20260907.png" alt="《黄楼图》原作局部 / Detail from Huanglou Tu">
                     </div>
                     <div class="cover-title-lockup">
                         <p class="cover-kicker">宋式营造数字展陈<br>Digital Exhibition of Song-Dynasty Architecture</p>
@@ -1687,6 +1807,7 @@ html, body, body * { cursor: none !important; }
 
     </div>
     <script>
+/* Huanglou Tu interaction flow. Generated from the archived single-file build. */
 /* Huanglou Tu interaction flow. Generated from the archived single-file build. */
 /* Huanglou Tu interaction flow. Generated from the archived single-file build. */
 // ----------------- 数据定义区 -----------------
@@ -2017,77 +2138,235 @@ const App = {
         );
     },
 
-    // 幕二：黄楼营造 (云纹引导拖拽，完成后3D旋转)
+    // 幕二：黄楼营造（真实 Blender 分层模型，按顺序手动拖拽拼装）
     runScene2() {
         this.switchScene(2);
         this.updateGestureHints([
-            "移动手掌——移动云纹光标", 
-            "单手握拳——抓取构件", 
-            "握拳移动——拖曳构件", 
+            "单手握拳——抓取构件",
+            "握拳移动——拖曳构件",
+            "滚轮——查看模型细节",
             "松开手掌——放置构件"
         ]);
 
         const workspace = document.getElementById('workspace-huanglou');
         const target = document.getElementById('target-huanglou');
         const guide = document.getElementById('guide-huanglou');
+        workspace.querySelectorAll('.wood-part, #huanglou-model-stage, .assembly-title, .assembly-title-en').forEach((node) => node.remove());
+        guide.classList.remove('active');
+        guide.style.display = 'none';
+        target.classList.remove('assembled', 'frame-complete', 'model-target');
+        target.classList.add('model-target');
+        target.replaceChildren();
+        this.runScene2Model().catch((error) => {
+            console.warn('Huanglou model preview failed; using the interaction fallback.', error);
+            const loadNote = document.createElement('div');
+            loadNote.className = 'model-load-note';
+            loadNote.innerHTML = `模型载入失败，已启用可交互文字版<br><small>Model unavailable · ${String(error && error.message || error).slice(0, 140)}</small>`;
+            workspace.appendChild(loadNote);
+            this.runScene2TextFallback();
+        });
+    },
 
-        setTimeout(() => guide.classList.add('active'), 1500);
+    async runScene2Model() {
+        const workspace = document.getElementById('workspace-huanglou');
+        const target = document.getElementById('target-huanglou');
+        const sceneElement = document.getElementById('scene-2');
+        const [{ Scene, PerspectiveCamera, WebGLRenderer, AmbientLight, DirectionalLight, Group, Vector3, Box3, Raycaster, Vector2 }, { GLTFLoader }, { DRACOLoader }] = await Promise.all([
+            import('three'),
+            import('https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/loaders/GLTFLoader.js'),
+            import('https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/loaders/DRACOLoader.js')
+        ]);
 
+        const stage = document.createElement('div');
+        stage.id = 'huanglou-model-stage';
+        stage.innerHTML = '<canvas aria-label="黄楼分层三维模型交互画布"></canvas><div class="model-stage-caption"><span>黄楼营造 · 分层构件</span><small>HUANGLOU ASSEMBLY · SECTIONAL PARTS</small></div><div class="model-stage-status">正在载入黄楼构件…<br><small>Loading Huanglou components…</small></div>';
+        target.innerHTML = '<div class="target-model-label"><span>东门基址</span><small>EAST-GATE FOUNDATION</small></div>';
+        workspace.appendChild(stage);
+
+        const canvas = stage.querySelector('canvas');
+        const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.outputColorSpace = 'srgb';
+        const modelScene = new Scene();
+        const camera = new PerspectiveCamera(30, 1, 0.1, 400);
+        modelScene.add(new AmbientLight(0xf1eadc, 2.3));
+        const keyLight = new DirectionalLight(0xfff6df, 3.1);
+        keyLight.position.set(24, -28, 54);
+        modelScene.add(keyLight);
+        const fillLight = new DirectionalLight(0x9eb6aa, 1.1);
+        fillLight.position.set(-28, 18, 16);
+        modelScene.add(fillLight);
+
+        const loader = new GLTFLoader();
+        const draco = new DRACOLoader();
+        draco.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/libs/draco/');
+        loader.setDRACOLoader(draco);
+        const modelNames = [
+            ['foundation', 'assets/huanglou-foundation.glb', '基址 · Foundation'],
+            ['lower', 'assets/huanglou-lower.glb', '下层回廊 · Lower gallery'],
+            ['middle', 'assets/huanglou-middle.glb', '中层楼体 · Middle storey'],
+            ['upper', 'assets/huanglou-upper.glb', '上层重檐 · Upper eaves']
+        ];
+        const loadModel = (url) => new Promise((resolve, reject) => loader.load(url, (gltf) => resolve(gltf.scene), undefined, reject));
+        const roots = await Promise.all(modelNames.map(([, url]) => loadModel(url)));
+        const allBounds = new Box3();
+        roots.forEach((root) => { root.updateMatrixWorld(true); allBounds.expandByObject(root); });
+        const allSize = allBounds.getSize(new Vector3());
+        const allCenter = allBounds.getCenter(new Vector3());
+        const scale = 22 / Math.max(allSize.x, allSize.y, allSize.z);
+        const translation = allCenter.clone().multiplyScalar(-scale);
+        const pieces = roots.map((root, index) => {
+            root.scale.setScalar(scale);
+            root.position.copy(translation);
+            root.userData.label = modelNames[index][2];
+            root.userData.placed = index === 0;
+            root.traverse((node) => {
+                node.userData.partRoot = root;
+                if (!node.isMesh) return;
+                node.castShadow = false;
+                node.receiveShadow = false;
+                const materials = Array.isArray(node.material) ? node.material : [node.material];
+                materials.filter(Boolean).forEach((material) => {
+                    material.transparent = true;
+                    material.opacity = index === 0 ? 1 : (index === 1 ? 1 : 0.38);
+                    material.depthWrite = true;
+                });
+            });
+            modelScene.add(root);
+            return root;
+        });
+
+        const assemblyAnchor = new Vector3(6, 0, 0);
+        const shelfOffsets = [new Vector3(0, 0, 0), new Vector3(-17, 4, 0), new Vector3(-10, 0, 0), new Vector3(-3, 6, 0)];
+        pieces.forEach((root, index) => root.position.add(index === 0 ? assemblyAnchor : shelfOffsets[index]));
+        const targetPosition = translation.clone().add(assemblyAnchor);
+        const raycaster = new Raycaster();
+        const pointer = new Vector2();
+        const state = { currentIndex: 1, dragRoot: null, dragStart: null, startPosition: null, orbit: null, yaw: 0.38, pitch: 0.2, zoom: 1 };
+        const setOpacity = () => pieces.forEach((root, index) => root.traverse((node) => {
+            if (!node.isMesh) return;
+            const materials = Array.isArray(node.material) ? node.material : [node.material];
+            materials.filter(Boolean).forEach((material) => { material.opacity = index === 0 || root.userData.placed ? 1 : (index === state.currentIndex ? 1 : 0.34); });
+        }));
+        const updateCamera = () => {
+            const distance = 76 / state.zoom;
+            camera.position.set(Math.sin(state.yaw) * distance, -Math.cos(state.yaw) * distance, 16 + Math.sin(state.pitch) * distance * 0.65);
+            camera.lookAt(0, 0, 7);
+        };
+        const resize = () => {
+            const width = Math.max(1, stage.clientWidth);
+            const height = Math.max(1, stage.clientHeight);
+            renderer.setSize(width, height, false);
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+        };
+        const render = () => { resize(); updateCamera(); renderer.render(modelScene, camera); stage._raf = requestAnimationFrame(render); };
+        const pointFromEvent = (event) => {
+            const rect = canvas.getBoundingClientRect();
+            pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+        };
+        const completePart = (root) => {
+            root.position.copy(targetPosition);
+            root.userData.placed = true;
+            state.currentIndex += 1;
+            setOpacity();
+            stage.querySelector('.model-stage-status').innerHTML = state.currentIndex >= pieces.length ? '黄楼构件已合拢<br><small>Assembly complete · drag to inspect</small>' : `请放置：${modelNames[state.currentIndex][2]}<br><small>Place the highlighted component</small>`;
+            if (state.currentIndex >= pieces.length) this.finishHuanglouModel(stage, target, sceneElement);
+        };
+        const onPointerDown = (event) => {
+            pointFromEvent(event);
+            raycaster.setFromCamera(pointer, camera);
+            const hit = raycaster.intersectObjects(modelScene.children, true).find((item) => item.object.userData.partRoot);
+            const root = hit && hit.object.userData.partRoot;
+            if (root && root === pieces[state.currentIndex] && !root.userData.placed) {
+                state.dragRoot = root;
+                state.dragStart = { x: event.clientX, y: event.clientY };
+                state.startPosition = root.position.clone();
+                target.classList.add('highlight');
+            } else {
+                state.orbit = { x: event.clientX, y: event.clientY, yaw: state.yaw, pitch: state.pitch };
+            }
+            canvas.setPointerCapture?.(event.pointerId);
+        };
+        const onPointerMove = (event) => {
+            if (state.dragRoot) {
+                event.preventDefault();
+                const dx = event.clientX - state.dragStart.x;
+                const dy = event.clientY - state.dragStart.y;
+                state.dragRoot.position.set(state.startPosition.x + dx * 0.045, state.startPosition.y, state.startPosition.z - dy * 0.045);
+            } else if (state.orbit) {
+                state.yaw = state.orbit.yaw - (event.clientX - state.orbit.x) * 0.008;
+                state.pitch = Math.max(-0.2, Math.min(0.65, state.orbit.pitch + (event.clientY - state.orbit.y) * 0.006));
+            }
+        };
+        const onPointerUp = (event) => {
+            if (state.dragRoot) {
+                const rect = target.getBoundingClientRect();
+                const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+                if (inside) completePart(state.dragRoot); else state.dragRoot.position.copy(state.startPosition);
+                state.dragRoot = null;
+                target.classList.remove('highlight');
+            }
+            state.orbit = null;
+        };
+        const onWheel = (event) => { event.preventDefault(); state.zoom = Math.max(0.72, Math.min(1.65, state.zoom * (event.deltaY > 0 ? 0.92 : 1.08))); };
+        canvas.addEventListener('pointerdown', onPointerDown);
+        canvas.addEventListener('pointermove', onPointerMove, { passive: false });
+        canvas.addEventListener('pointerup', onPointerUp);
+        canvas.addEventListener('pointercancel', onPointerUp);
+        canvas.addEventListener('wheel', onWheel, { passive: false });
+        stage.querySelector('.model-stage-status').innerHTML = `请放置：${modelNames[1][2]}<br><small>Place the highlighted component</small>`;
+        window.__huanglouModelState = { loaded: true, pieces: pieces.length, placed: () => pieces.filter((piece) => piece.userData.placed).length };
+        setOpacity();
+        render();
+    },
+
+    finishHuanglouModel(stage, target, sceneElement) {
+        target.classList.add('frame-complete');
+        const title = document.createElement('div');
+        title.className = 'assembly-title yuwei-tag';
+        title.innerText = '黄楼重光';
+        document.getElementById('workspace-huanglou').appendChild(title);
+        const titleEn = document.createElement('div');
+        titleEn.className = 'assembly-title-en en-copy';
+        titleEn.innerHTML = '<strong>HUANGLOU RECONSTRUCTED</strong><br>Interpretive reconstruction complete';
+        document.getElementById('workspace-huanglou').appendChild(titleEn);
+        this.updateGestureHints([
+            "拖动画布——旋转模型",
+            "滚轮——放大或缩小",
+            "阅毕，点击空白处进入下章"
+        ]);
+        const nextHandler = (event) => {
+            if (event.target.closest('#huanglou-model-stage')) return;
+            sceneElement.removeEventListener('click', nextHandler);
+            this.runScene3();
+        };
+        setTimeout(() => sceneElement.addEventListener('click', nextHandler), 700);
+    },
+
+    // 模型加载失败时保留原有可交互流程，避免任何环境下出现空白幕二。
+    runScene2TextFallback() {
+        const workspace = document.getElementById('workspace-huanglou');
+        const target = document.getElementById('target-huanglou');
+        target.classList.remove('model-target');
         const parts = ['悬挑夯土', '平座回廊', '重檐斗拱', '歇山屋顶'];
         let placed = 0;
-
         parts.forEach((name, idx) => {
             const el = document.createElement('div');
             el.className = 'wood-part';
-            el.style.left = (8 + Math.random() * 6) + 'cqw';
+            el.style.left = (8 + idx * 4) + 'cqw';
             el.style.top = (6 + idx * 7) + 'cqw';
-
             const inner = document.createElement('div');
             inner.className = 'wood-part-inner vertical-text-box !text-[1.2vw]';
             inner.innerText = name;
             el.appendChild(inner);
-
             workspace.appendChild(el);
-
-            const placePart = () => {
-                placed++;
-                if (placed === 1) {
-                    target.replaceChildren();
-                    target.classList.add('assembled');
-                }
+            this.makeDraggable(el, target, () => {
+                placed += 1;
                 el.classList.add('placed');
-                el.style.position = 'relative';
-                el.style.left = 'auto';
-                el.style.top = 'auto';
-                el.style.margin = '0';
-                target.appendChild(el);
-
-                if (placed === 1) guide.style.display = 'none';
-
-                if (placed === parts.length) {
-                    target.classList.add('frame-complete');
-                    const title = document.createElement('div');
-                    title.className = 'assembly-title yuwei-tag';
-                    title.innerText = '黄楼重光';
-                    document.getElementById('workspace-huanglou').appendChild(title);
-                    const titleEn = document.createElement('div');
-                    titleEn.className = 'assembly-title-en en-copy';
-                    titleEn.innerHTML = '<strong>HUANGLOU RECONSTRUCTED</strong><br>Four-part interpretive reconstruction complete';
-                    document.getElementById('workspace-huanglou').appendChild(titleEn);
-
-                    this.updateGestureHints([
-                        "双手转动——旋转模型", 
-                        "双手拉开——放大模型", 
-                        "双手合拢——缩小模型",
-                        "<span class='text-[var(--c-seal-red)]'>阅毕，向左挥手进入下章</span>"
-                    ]);
-
-                    this.enable3DObservation('target-huanglou', () => this.runScene3());
-                }
-            };
-
-            this.makeDraggable(el, target, placePart);
-            if (this.previewMode) setTimeout(placePart, 80 + idx * 80);
+                if (placed === parts.length) this.finishHuanglouModel(workspace, target, document.getElementById('scene-2'));
+            });
         });
     },
 
