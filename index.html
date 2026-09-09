@@ -1641,6 +1641,220 @@ html, body, body * { cursor: none !important; }
     right: 2.7cqw;
     bottom: 3.1cqw;
 }
+
+/* 2026-09-08 final cover pass: diagonal torn-paper reveal, target typography hierarchy,
+   and a readable model assembly frame.  This block intentionally comes last so it
+   overrides the older preview-only asset visibility patch above. */
+#intro-title {
+    --intro-gather-time: 4.2s;
+    --intro-dismiss-time: 2s;
+    padding: 1.2cqw 1.8cqw 1.35cqw;
+    background-color: #d8e2db;
+}
+#intro-title .cover-stage {
+    background-color: #ede8dc;
+    border-top: 1px solid rgba(107, 137, 121, 0.62);
+    border-bottom: 1px solid rgba(107, 137, 121, 0.62);
+    box-shadow: 0 0.35cqw 1cqw rgba(61, 79, 69, 0.09);
+}
+#intro-title .cover-reveal {
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    background-color: #b7a37e;
+    clip-path: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+    filter: none;
+    opacity: 0;
+    animation: coverRevealArrive var(--intro-gather-time) cubic-bezier(0.22, 0.75, 0.2, 1) both !important;
+}
+#intro-title .cover-reveal::before {
+    border: 0;
+    background:
+        linear-gradient(180deg, rgba(247, 242, 227, 0.1), rgba(105, 82, 52, 0.08)),
+        repeating-linear-gradient(0deg, rgba(90, 72, 49, 0.035) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 8px);
+    mix-blend-mode: multiply;
+}
+#intro-title .cover-reveal img {
+    object-fit: cover;
+    object-position: 56% 69%;
+    filter: saturate(0.62) contrast(0.86) brightness(1.05) sepia(0.08);
+    transform: scale(1.02);
+}
+#intro-title .cover-paper-sheet {
+    z-index: 4;
+    background-color: #ede8dc;
+    background-image:
+        repeating-linear-gradient(0deg, rgba(117, 107, 91, 0.035) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 8px);
+    clip-path: polygon(
+        0 0, 100% 0, 100% 34%, 97% 35%, 94% 33.5%, 90% 36%, 86% 34.5%,
+        82% 37%, 78% 35.5%, 73% 40%, 69% 39%, 64% 44%, 59% 46%, 54% 50%,
+        49% 51%, 44% 56%, 39% 58%, 34% 63%, 29% 65%, 24% 70%, 19% 70%,
+        14% 75%, 9% 77%, 4% 80%, 0 82%
+    );
+    filter: drop-shadow(0 0.34cqw 0.28cqw rgba(65, 57, 44, 0.2));
+    opacity: 0;
+    animation: coverTearReveal var(--intro-gather-time) cubic-bezier(0.2, 0.75, 0.18, 1) both !important;
+}
+#intro-title .cover-title-lockup {
+    left: 2.4cqw;
+    top: 2.6cqw;
+    width: 50cqw;
+    height: 38cqw;
+    z-index: 12;
+    color: #315846;
+}
+#intro-title .cover-kicker {
+    left: auto;
+    right: -43cqw;
+    top: 0.5cqw;
+    width: 25cqw;
+    color: #5f6f64;
+    font-size: 0.68cqw;
+    line-height: 1.42;
+    text-align: right;
+}
+#intro-title .intro-calligraphy {
+    left: -0.3cqw;
+    top: 0.3cqw;
+    width: 44cqw;
+    height: 26.5cqw;
+    margin: 0;
+    background-color: #244c3e;
+    -webkit-mask-size: 126% auto;
+    mask-size: 126% auto;
+    filter: blur(0.7cqw) drop-shadow(0 0.14cqw 0.08cqw rgba(34, 62, 50, 0.2));
+    transform: translate3d(-0.45cqw, 0.2cqw, 0) scale(1.018);
+}
+#intro-title .cover-title-en {
+    left: 0.9cqw;
+    top: 20.8cqw;
+    bottom: auto;
+    width: 47cqw;
+    height: auto;
+    color: #315846;
+    font-family: 'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif;
+    font-size: 3.65cqw;
+    line-height: 1;
+    white-space: nowrap;
+}
+#intro-title .cover-title-en-main,
+#intro-title .cover-title-en-accent {
+    position: static;
+    display: inline;
+    font-size: inherit;
+    line-height: inherit;
+    font-style: normal;
+    font-weight: 500;
+    color: inherit;
+}
+#intro-title .cover-title-en-accent {
+    margin-left: 0.35cqw;
+    font-style: italic;
+    font-weight: 600;
+}
+#intro-title .cover-seal {
+    left: 42cqw;
+    top: 12.4cqw;
+    width: 2.55cqw;
+    height: 3.2cqw;
+    border-color: #a2382d;
+    color: #9f3529;
+}
+#intro-title .cover-credit {
+    left: 0.95cqw;
+    top: 25.2cqw;
+    bottom: auto;
+    width: 34cqw;
+    padding-top: 0;
+    border-top: 0;
+    color: #626c64;
+    font-size: 0.82cqw;
+    line-height: 1.35;
+}
+#intro-title .cover-credit::before { display: none; }
+#intro-title .cover-credit strong,
+#intro-title .cover-credit span { display: block !important; }
+#intro-title .cover-credit strong {
+    color: #315846;
+    font-family: 'Bodoni Moda', Didot, 'Bodoni MT', Georgia, serif;
+    font-size: 2.05cqw !important;
+    line-height: 1.05;
+    font-weight: 500;
+}
+#intro-title .cover-credit span {
+    position: relative;
+    margin-top: 0.65cqw;
+    padding-left: 1.45cqw;
+    color: #626c64;
+    font-size: 0.82cqw !important;
+}
+#intro-title .cover-credit span::before {
+    content: '';
+    position: absolute;
+    left: 0.1cqw;
+    top: 50%;
+    width: 0.65cqw;
+    height: 0.65cqw;
+    border-radius: 50%;
+    background-color: var(--c-seal-red);
+    transform: translateY(-50%);
+}
+#intro-title .cover-reveal-caption {
+    right: 3.8cqw;
+    bottom: 1.5cqw;
+    color: #52685c;
+    font-size: 0.72cqw;
+}
+#intro-title .cover-reveal-caption strong { font-size: 1cqw; }
+#intro-title.intro-title-preview {
+    --intro-gather-time: 3.6s;
+    --intro-dismiss-time: 1.8s;
+}
+#intro-title.intro-title-dismiss .cover-paper-sheet,
+#intro-title.intro-title-dismiss .cover-reveal {
+    animation: coverDismiss var(--intro-dismiss-time) ease-in forwards !important;
+}
+@keyframes coverTearReveal {
+    0% {
+        opacity: 0;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        transform: translate3d(3.6cqw, 0, 0) scale(1.02);
+    }
+    58% { opacity: 0.92; }
+    100% {
+        opacity: 1;
+        clip-path: polygon(
+            0 0, 100% 0, 100% 34%, 97% 35%, 94% 33.5%, 90% 36%, 86% 34.5%,
+            82% 37%, 78% 35.5%, 73% 40%, 69% 39%, 64% 44%, 59% 46%, 54% 50%,
+            49% 51%, 44% 56%, 39% 58%, 34% 63%, 29% 65%, 24% 70%, 19% 70%,
+            14% 75%, 9% 77%, 4% 80%, 0 82%
+        );
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+/* The model is a large, open dashed build zone; labels stay outside the frame. */
+#huanglou-model-stage {
+    left: 1cqw;
+    top: 2.8cqw;
+    width: 60cqw;
+    height: 47cqw;
+}
+#target-huanglou.model-target {
+    left: 29cqw !important;
+    top: 4.8cqw !important;
+    width: 27cqw !important;
+    height: 41cqw !important;
+}
+#target-huanglou.model-target .target-model-label { display: none !important; }
+#workspace-huanglou > .assembly-title { right: 2.8cqw; bottom: 5.4cqw; }
+#workspace-huanglou > .assembly-title-en { right: 2.7cqw; bottom: 3.1cqw; }
     </style>
 </head>
 <body>
@@ -1673,7 +1887,7 @@ html, body, body * { cursor: none !important; }
                         <div class="intro-calligraphy" role="img" aria-label="黄楼图横排题字 / Huanglou Tu calligraphy"></div>
                         <div class="cover-seal" role="img" aria-label="黄楼题名朱印"><span>黄楼</span></div>
                         <h1 class="cover-title-en" aria-label="Huanglou Tu"><span class="cover-title-en-main">HUANGLOU</span><span class="cover-title-en-accent">Tu</span></h1>
-                        <p class="cover-credit">THE YELLOW TOWER SCROLL<br>Architecture, Craft, and Memory in Xuzhou</p>
+                        <p class="cover-credit"><strong>THE YELLOW TOWER SCROLL</strong><span>Architecture, Craft, and Memory in Xuzhou</span></p>
                         <p class="cover-edition">卷一 · PROLOGUE</p>
                     </div>
                     <p class="cover-reveal-caption"><strong>黄楼图 · 原作局部</strong>DETAIL FROM HUANGLOU TU</p>
@@ -2022,6 +2236,8 @@ const gestureTranslations = {
     '松开手掌——放置构件': 'Open your hand · release component',
     '双手转动——旋转模型': 'Turn both hands · rotate model',
     '双手转动——旋转构件': 'Turn both hands · rotate component',
+    '双手拖拽——缩放模型': 'Drag with both hands · scale model',
+    '拖动画布——旋转模型': 'Drag canvas · rotate model',
     '双手拉开——放大模型': 'Pull hands apart · zoom in',
     '双手拉开——放大构件': 'Pull hands apart · zoom in',
     '双手合拢——缩小模型': 'Bring hands together · zoom out',
@@ -2097,9 +2313,10 @@ const App = {
         introTitle.classList.remove('intro-title-dismiss', 'intro-title-formed');
         introTitle.classList.toggle('intro-title-preview', this.previewMode);
         introTitle.style.display = 'flex';
-        const gatherDuration = this.previewMode ? 2200 : 4200;
-        const holdDuration = this.previewMode ? 3600 : 3400;
-        const dismissDuration = this.previewMode ? 900 : 1800;
+        // Preview mode must still show the complete paper reveal and keep the finished cover on screen.
+        const gatherDuration = this.previewMode ? 3600 : 4200;
+        const holdDuration = this.previewMode ? 6500 : 6500;
+        const dismissDuration = this.previewMode ? 1800 : 2000;
         let particleEffect = null;
         try {
             particleEffect = await this.createIntroParticleEffect(introTitle);
@@ -2144,7 +2361,7 @@ const App = {
         this.updateGestureHints([
             "单手握拳——抓取构件",
             "握拳移动——拖曳构件",
-            "滚轮——查看模型细节",
+            "双手拖拽——缩放模型",
             "松开手掌——放置构件"
         ]);
 
@@ -2180,7 +2397,7 @@ const App = {
         const stage = document.createElement('div');
         stage.id = 'huanglou-model-stage';
         stage.innerHTML = '<canvas aria-label="黄楼分层三维模型交互画布"></canvas><div class="model-stage-caption"><span>黄楼营造 · 分层构件</span><small>HUANGLOU ASSEMBLY · SECTIONAL PARTS</small></div><div class="model-stage-status">正在载入黄楼构件…<br><small>Loading Huanglou components…</small></div>';
-        target.innerHTML = '<div class="target-model-label"><span>东门基址</span><small>EAST-GATE FOUNDATION</small></div>';
+        target.replaceChildren();
         workspace.appendChild(stage);
 
         const canvas = stage.querySelector('canvas');
@@ -2236,13 +2453,20 @@ const App = {
             return root;
         });
 
-        const assemblyAnchor = new Vector3(6, 0, 0);
-        const shelfOffsets = [new Vector3(0, 0, 0), new Vector3(-17, 4, 0), new Vector3(-10, 0, 0), new Vector3(-3, 6, 0)];
+        const assemblyAnchor = new Vector3(8, 0, 0);
+        // Keep the unplaced layers outside the central build zone in an orderly,
+        // intentionally incorrect sequence so the visitor must reconstruct them.
+        const shelfOffsets = [
+            new Vector3(0, 0, 0),
+            new Vector3(-25, 6, 0),
+            new Vector3(-22, -5, 0),
+            new Vector3(-14, 8, 0)
+        ];
         pieces.forEach((root, index) => root.position.add(index === 0 ? assemblyAnchor : shelfOffsets[index]));
         const targetPosition = translation.clone().add(assemblyAnchor);
         const raycaster = new Raycaster();
         const pointer = new Vector2();
-        const state = { currentIndex: 1, dragRoot: null, dragStart: null, startPosition: null, orbit: null, yaw: 0.38, pitch: 0.2, zoom: 1 };
+        const state = { currentIndex: 1, dragRoot: null, dragStart: null, startPosition: null, orbit: null, pinch: null, yaw: 0.32, pitch: 0.16, zoom: 1 };
         const setOpacity = () => pieces.forEach((root, index) => root.traverse((node) => {
             if (!node.isMesh) return;
             const materials = Array.isArray(node.material) ? node.material : [node.material];
@@ -2311,11 +2535,29 @@ const App = {
             state.orbit = null;
         };
         const onWheel = (event) => { event.preventDefault(); state.zoom = Math.max(0.72, Math.min(1.65, state.zoom * (event.deltaY > 0 ? 0.92 : 1.08))); };
+        const touchDistance = (touches) => Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
+        const onTouchStart = (event) => {
+            if (event.touches.length !== 2) return;
+            event.preventDefault();
+            state.pinch = { distance: touchDistance(event.touches), zoom: state.zoom };
+            state.orbit = null;
+            state.dragRoot = null;
+        };
+        const onTouchMove = (event) => {
+            if (event.touches.length !== 2 || !state.pinch) return;
+            event.preventDefault();
+            const ratio = touchDistance(event.touches) / Math.max(1, state.pinch.distance);
+            state.zoom = Math.max(0.72, Math.min(1.65, state.pinch.zoom * ratio));
+        };
+        const onTouchEnd = () => { state.pinch = null; };
         canvas.addEventListener('pointerdown', onPointerDown);
         canvas.addEventListener('pointermove', onPointerMove, { passive: false });
         canvas.addEventListener('pointerup', onPointerUp);
         canvas.addEventListener('pointercancel', onPointerUp);
         canvas.addEventListener('wheel', onWheel, { passive: false });
+        canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+        canvas.addEventListener('touchmove', onTouchMove, { passive: false });
+        canvas.addEventListener('touchend', onTouchEnd);
         stage.querySelector('.model-stage-status').innerHTML = `请放置：${modelNames[1][2]}<br><small>Place the highlighted component</small>`;
         window.__huanglouModelState = { loaded: true, pieces: pieces.length, placed: () => pieces.filter((piece) => piece.userData.placed).length };
         setOpacity();
@@ -2334,7 +2576,7 @@ const App = {
         document.getElementById('workspace-huanglou').appendChild(titleEn);
         this.updateGestureHints([
             "拖动画布——旋转模型",
-            "滚轮——放大或缩小",
+            "双手拖拽——缩放模型",
             "阅毕，点击空白处进入下章"
         ]);
         const nextHandler = (event) => {
