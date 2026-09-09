@@ -10,6 +10,8 @@ GitHub 仓库：<https://github.com/shakeshake666/huanglou-tu>
 
 本目录通过 GitHub Pages 从 `main` 分支根目录发布。入口文件为 `index.html`，页面资源位于 `assets/`。
 
+封面原图约定：`assets/黄楼图_原作局部_20260907.png` 是用户提供的 `3913 × 3003` 高清 PNG 原图，SHA-256 为 `A7CDC5ABEE806246131498599C874CC82196AC682173386F8A1F536BB67ACD8B`。后续封面更新必须使用用户最新提供的高清原图，聊天截图和压缩预览图仅作构图参考。
+
 ## 运行方式
 
 直接访问 GitHub Pages 地址即可。页面依赖 Tailwind CSS CDN 与 Google Fonts，浏览器需要能够访问对应服务。
