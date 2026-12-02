@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="232" height="1048" viewBox="0 0 232 1048" preserveAspectRatio="none" aria-hidden="true">
+  <title>朱红阶梯圆耳双线竖题签</title>
+  <g transform="translate(232 0) rotate(90)">
+    <path d="M64 4H984V32H1014V68C1032 75 1044 94 1044 116C1044 138 1032 157 1014 164V200H984V228H64V200H34V164C16 157 4 138 4 116C4 94 16 75 34 68V32H64Z" fill="none" stroke="#A73322" stroke-width="3.3" stroke-linejoin="miter"/>
+    <path d="M77 17H971V45H1001V80C1019 84 1031 99 1031 116C1031 133 1019 148 1001 152V187H971V215H77V187H47V152C29 148 17 133 17 116C17 99 29 84 47 80V45H77Z" fill="none" stroke="#A73322" stroke-width="1.35" stroke-linejoin="miter"/>
+    <circle cx="54" cy="116" r="9.5" fill="#A73322"/>
+    <circle cx="994" cy="116" r="9.5" fill="#A73322"/>
+  </g>
+</svg>

@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-10-25",
+  "sourceImagesUnmodified": true,
+  "coordinateConvention": "pX=cos(yaw)*x+sin(yaw)*z; pY=cos(pitch)*y-sin(pitch)*(-sin(yaw)*x+cos(yaw)*z); pixelX=tx+s*pX; pixelY=ty-s*pY. Coordinates are centred world-space GLB vertices; pixels are source image coordinates.",
+  "durationSeconds": 13.633512020111084,
+  "chapters": [
+    {
+      "chapterIndex": 0,
+      "imageFile": "斗拱位置_第一组_原图_20261025.png",
+      "sourceSha256": "f7ca09f0fd62d0a04455f144ecc08c37e4d5aa259cf2ce0e13028efbc9a94ef0",
+      "modelFile": "宋式单杪单下昂五铺作_20261008.glb",
+      "sourceSize": [
+        3200,
+        2560
+      ],
+      "sourceModelBoxPixels": [
+        1259,
+        1124,
+        1774,
+        1535
+      ],
+      "yaw": 5.633050160811699,
+      "pitch": 0.23561944901923448,
+      "roll": 0.0,
+      "yawDegrees": 322.75,
+      "pitchDegrees": 13.5,
+      "pixelsPerModelUnit": 114.14164057562374,
+      "translationPixels": [
+        1516.9234920408164,
+        1350.8445348310158
+      ],
+      "iou": 0.9863453079178885,
+      "referencePoseIouBeforeScaleTranslationRefinement": 0.9839807830597164,
+      "method": "Actual GLB triangle silhouette, orthographic yaw/pitch local grid 0.25 degrees; 360px target mask, uniform-scale and translation-only refinement; no geometric distortion and no modified bitmap written.",
+      "modelCentredAt": "World-space bounding box centre of all transformed GLB vertices; no non-uniform scale.",
+      "brownKey": {
+        "rMinusGGreaterThan": 12,
+        "gMinusBGreaterThan": 4,
+        "rLessThan": 245,
+        "sumLessThan": 690,
+        "validRegionPixels": [
+          1259,
+          1124,
+          1774,
+          1535
+        ]
+      },
+      "validation": {
+        "maskSize": [
+          392,
+          319
+        ],
+        "maskMaxDimensionBeforePadding": 360,
+        "imageRasterLineHolesClosedBy": "3px MaxFilter followed by MinFilter at analysis resolution",
+        "physicalMeshCount": 15,
+        "triangles": 1294
+      },
+      "limitations": [
+        "Silhouette IoU is not a proof of exact surface/shading equality. Small residuals remain from linework crossing wood, edge antialiasing and source/render projection differences.",
+        "The pose and scale use one uniform multiplier; no per-axis stretching or replacement geometry.",
+        "Roll kept at zero to preserve the vertical architectural axes."
+      ]
+    },
+    {
+      "chapterIndex": 1,
+      "imageFile": "斗拱位置_第二组_原图_20261025.png",
+      "sourceSha256": "215612e5ab3610f6d3a24d0861c39ee53f9e44dd4b8d1bde3a94f1efe9ec2c00",
+      "modelFile": "五铺作重栱出双杪_20261024.glb",
+      "sourceSize": [
+        3200,
+        2560
+      ],
+      "sourceModelBoxPixels": [
+        1242,
+        1152,
+        1790,
+        1544
+      ],
+      "yaw": 5.951572749300664,
+      "pitch": 0.25743606466916363,
+      "roll": 0.0,
+      "yawDegrees": 341.0,
+      "pitchDegrees": 14.75,
+      "pixelsPerModelUnit": 114.33196094339382,
+      "translationPixels": [
+        1487.8741403928557,
+        1410.2178847366058
+      ],
+      "iou": 0.9828792306967097,
+      "referencePoseIouBeforeScaleTranslationRefinement": 0.9789623177428517,
+      "method": "Actual GLB triangle silhouette, orthographic yaw/pitch local grid 0.25 degrees; 360px target mask, uniform-scale and translation-only refinement; no geometric distortion and no modified bitmap written.",
+      "modelCentredAt": "World-space bounding box centre of all transformed GLB vertices; no non-uniform scale.",
+      "brownKey": {
+        "rMinusGGreaterThan": 12,
+        "gMinusBGreaterThan": 4,
+        "rLessThan": 245,
+        "sumLessThan": 690,
+        "validRegionPixels": [
+          1242,
+          1152,
+          1790,
+          1544
+        ]
+      },
+      "validation": {
+        "maskSize": [
+          392,
+          290
+        ],
+        "maskMaxDimensionBeforePadding": 360,
+        "imageRasterLineHolesClosedBy": "3px MaxFilter followed by MinFilter at analysis resolution",
+        "physicalMeshCount": 61,
+        "triangles": 2604
+      },
+      "limitations": [
+        "Silhouette IoU is not a proof of exact surface/shading equality. Small residuals remain from linework crossing wood, edge antialiasing and source/render projection differences.",
+        "The pose and scale use one uniform multiplier; no per-axis stretching or replacement geometry.",
+        "Roll kept at zero to preserve the vertical architectural axes."
+      ]
+    },
+    {
+      "chapterIndex": 2,
+      "imageFile": "斗拱位置_第三组_原图_20261025.png",
+      "sourceSha256": "5e2dccd610e54b6858f53249f596d185efa1f292497b7ddfef34d5f32ce24503",
+      "modelFile": "七铺作重栱出四杪_20261024.glb",
+      "sourceSize": [
+        3200,
+        2560
+      ],
+      "sourceModelBoxPixels": [
+        1220,
+        959,
+        1870,
+        1557
+      ],
+      "yaw": 5.589416929511841,
+      "pitch": 0.3010692959690218,
+      "roll": 0.0,
+      "yawDegrees": 320.25,
+      "pitchDegrees": 17.25,
+      "pixelsPerModelUnit": 136.51179290296278,
+      "translationPixels": [
+        1518.9518336495014,
+        1307.1006463396723
+      ],
+      "iou": 0.9906419191133854,
+      "referencePoseIouBeforeScaleTranslationRefinement": 0.9897232642083658,
+      "method": "Actual GLB triangle silhouette, orthographic yaw/pitch local grid 0.25 degrees; 360px target mask, uniform-scale and translation-only refinement; no geometric distortion and no modified bitmap written.",
+      "modelCentredAt": "World-space bounding box centre of all transformed GLB vertices; no non-uniform scale.",
+      "brownKey": {
+        "rMinusGGreaterThan": 12,
+        "gMinusBGreaterThan": 4,
+        "rLessThan": 245,
+        "sumLessThan": 690,
+        "validRegionPixels": [
+          1220,
+          959,
+          1870,
+          1557
+        ]
+      },
+      "validation": {
+        "maskSize": [
+          392,
+          363
+        ],
+        "maskMaxDimensionBeforePadding": 360,
+        "imageRasterLineHolesClosedBy": "3px MaxFilter followed by MinFilter at analysis resolution",
+        "physicalMeshCount": 60,
+        "triangles": 2640
+      },
+      "limitations": [
+        "Silhouette IoU is not a proof of exact surface/shading equality. Small residuals remain from linework crossing wood, edge antialiasing and source/render projection differences.",
+        "The pose and scale use one uniform multiplier; no per-axis stretching or replacement geometry.",
+        "Roll kept at zero to preserve the vertical architectural axes."
+      ]
+    }
+  ]
+}

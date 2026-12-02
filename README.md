@@ -1,27 +1,25 @@
 # 黄楼图数字展陈
 
-《黄楼图》宋式营造全景数字展陈的公开静态网站。
+《黄楼图》宋式营造全景数字展陈，包含中英双语内容与三维交互。
 
-## 在线部署
+[进入黄楼图展陈](https://shakeshake666.github.io/huanglou-tu/)
 
-公网地址：<https://shakeshake666.github.io/huanglou-tu/>
+## 展陈流程
 
-GitHub 仓库：<https://github.com/shakeshake666/huanglou-tu>
+轻触启幕 → 筑卷封面与开场动画 → 黄楼构件搭建 → 工笔画展卷 → 宋式建筑图录 → 三组斗栱搭建 → 片尾并回到启幕。
 
-本目录通过 GitHub Pages 从 `main` 分支根目录发布。入口文件为 `index.html`，页面资源位于 `assets/`。
+开场采用 2026 年 11 月 29 日的工匠动作修订版。
 
-封面原图约定：`assets/黄楼图_原作局部_20260907.png` 是用户提供的 `3913 × 3003` 高清 PNG 原图，SHA-256 为 `A7CDC5ABEE806246131498599C874CC82196AC682173386F8A1F536BB67ACD8B`。后续封面更新必须使用用户最新提供的高清原图，聊天截图和压缩预览图仅作构图参考。
+## 本地运行
 
-## 运行方式
+在仓库根目录运行下列命令，再访问 `http://127.0.0.1:8000/`。
 
-直接访问 GitHub Pages 地址即可。页面依赖 Tailwind CSS CDN 与 Google Fonts，浏览器需要能够访问对应服务。
+```sh
+python .github/build_pages.py _site
+python -m http.server 8000 --directory _site
+```
 
-## 内容说明
-
-- 中英双语博物馆展陈界面
-- 《黄楼图》封面与宣纸撕边动效
-- 黄楼营造与宋式斗栱交互流程
-- 无服务器端数据收集
+当前网站源码及素材位于 `site/`。开场视频和大模型分段保存在 `.github/media/`，构建会还原原始文件并逐项核对 SHA-256。GitHub Pages 通过 `.github/workflows/pages.yml` 部署构建结果。
 
 ## 权利说明
 

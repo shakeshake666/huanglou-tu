@@ -1,0 +1,705 @@
+{
+  "schemaVersion": 2,
+  "model": "七铺作重栱出四杪_20261024.glb",
+  "title": "七铺作重栱出四杪（并计心）",
+  "titleEn": "Seven-puzuo Four-arm Bracket Set",
+  "meshCount": 60,
+  "interactiveGroupCount": 19,
+  "groups": [
+    {
+      "id": "dougong3_group_01",
+      "order": 0,
+      "name": "栌斗",
+      "nameEn": "Lu dou base block",
+      "nodeNames": [
+        "dougong3_part_01"
+      ],
+      "partIndices": [
+        1
+      ],
+      "sourceObject": "Rectangle2033",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.09106436371803284,
+          1.3232455253601074,
+          -2.059861958026886
+        ],
+        "dimensionsXYZ": [
+          0.9956409335136414,
+          0.995640754699707,
+          0.8225535154342651
+        ],
+        "physicalPartCount": 1
+      },
+      "role": "位于整组最下部，承接上层栱斗，将荷载传向下方支承。",
+      "roleEn": "The base block receives the bracket set and transfers its loads down to the supporting column.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_02",
+      "order": 1,
+      "name": "第1层纵向出跳栱",
+      "nameEn": "Tier 1 longitudinal projecting arms",
+      "nodeNames": [
+        "dougong3_part_02"
+      ],
+      "partIndices": [
+        2
+      ],
+      "sourceObject": "Line5559",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.09102609008550644,
+          1.3234737813472748,
+          -1.6974361538887024
+        ],
+        "dimensionsXYZ": [
+          0.3463795930147171,
+          1.9932988286018372,
+          0.5349284410476685
+        ],
+        "physicalPartCount": 1
+      },
+      "role": "沿进深方向水平出跳，逐层扩大檐部承托范围。",
+      "roleEn": "These longitudinal arms project horizontally in successive steps to extend the bearing range under the eaves.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_03",
+      "order": 2,
+      "name": "第1层横向栱",
+      "nameEn": "Tier 1 transverse bracket arms",
+      "nodeNames": [
+        "dougong3_part_03"
+      ],
+      "partIndices": [
+        3
+      ],
+      "sourceObject": "Line5564",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.09079700708389282,
+          1.3232512474060059,
+          -1.6974365711212158
+        ],
+        "dimensionsXYZ": [
+          1.993298888206482,
+          0.34637975692749023,
+          0.5349283218383789
+        ],
+        "physicalPartCount": 1
+      },
+      "role": "横向承托上层小斗，并联系纵向出跳栱件。",
+      "roleEn": "These transverse arms carry smaller blocks above and connect the longitudinal projecting arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_04",
+      "order": 3,
+      "name": "第1层承托斗（5件）",
+      "nameEn": "Tier 1 bearing blocks (5 pieces)",
+      "nodeNames": [
+        "dougong3_part_05",
+        "dougong3_part_08",
+        "dougong3_part_06",
+        "dougong3_part_04",
+        "dougong3_part_07"
+      ],
+      "partIndices": [
+        5,
+        8,
+        6,
+        4,
+        7
+      ],
+      "sourceObject": "Rectangle2036,Rectangle2018,Rectangle2034,Rectangle2019,Rectangle2035",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.09106624126434326,
+          1.323206901550293,
+          -1.2654618620872498
+        ],
+        "dimensionsXYZ": [
+          2.1428654193878174,
+          2.1428656578063965,
+          0.3290213346481323
+        ],
+        "physicalPartCount": 5
+      },
+      "role": "位于栱件承托节点，为上层构件提供座面并分散荷载。",
+      "roleEn": "These bearing blocks provide seats for the members above and distribute loads between bracket arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_05",
+      "order": 4,
+      "name": "第2层横向栱（2件）",
+      "nameEn": "Tier 2 transverse bracket arms (2 pieces)",
+      "nodeNames": [
+        "dougong3_part_11",
+        "dougong3_part_09"
+      ],
+      "partIndices": [
+        11,
+        9
+      ],
+      "sourceObject": "Line5561,Line5558",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.0868111252784729,
+          0.8996078670024872,
+          -0.9751971065998077
+        ],
+        "dimensionsXYZ": [
+          2.905415892601013,
+          1.2015700936317444,
+          0.5349285006523132
+        ],
+        "physicalPartCount": 2
+      },
+      "role": "横向承托上层小斗，并联系纵向出跳栱件。",
+      "roleEn": "These transverse arms carry smaller blocks above and connect the longitudinal projecting arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_06",
+      "order": 5,
+      "name": "第2层纵向出跳栱",
+      "nameEn": "Tier 2 longitudinal projecting arms",
+      "nodeNames": [
+        "dougong3_part_10"
+      ],
+      "partIndices": [
+        10
+      ],
+      "sourceObject": "Line5562",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.08558693528175354,
+          0.70577472448349,
+          -0.9751966297626495
+        ],
+        "dimensionsXYZ": [
+          0.3578452467918396,
+          3.307094693183899,
+          0.5349285006523132
+        ],
+        "physicalPartCount": 1
+      },
+      "role": "沿进深方向水平出跳，逐层扩大檐部承托范围。",
+      "roleEn": "These longitudinal arms project horizontally in successive steps to extend the bearing range under the eaves.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_07",
+      "order": 6,
+      "name": "第2层承托斗·A组（5件）",
+      "nameEn": "Tier 2 bearing blocks · group A (5 pieces)",
+      "nodeNames": [
+        "dougong3_part_17",
+        "dougong3_part_13",
+        "dougong3_part_20",
+        "dougong3_part_18",
+        "dougong3_part_16"
+      ],
+      "partIndices": [
+        17,
+        13,
+        20,
+        18,
+        16
+      ],
+      "sourceObject": "Rectangle2025,Rectangle2017,Rectangle2028,Rectangle2023,Rectangle2027",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.7248843759298325,
+          1.3238625600934029,
+          -0.5432214140892029
+        ],
+        "dimensionsXYZ": [
+          1.780000001192093,
+          2.2158894389867783,
+          0.3290214538574219
+        ],
+        "physicalPartCount": 5
+      },
+      "role": "位于栱件承托节点，为上层构件提供座面并分散荷载。",
+      "roleEn": "These bearing blocks provide seats for the members above and distribute loads between bracket arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_08",
+      "order": 7,
+      "name": "第2层承托斗·B组（4件）",
+      "nameEn": "Tier 2 bearing blocks · group B (4 pieces)",
+      "nodeNames": [
+        "dougong3_part_14",
+        "dougong3_part_12",
+        "dougong3_part_19",
+        "dougong3_part_15"
+      ],
+      "partIndices": [
+        14,
+        12,
+        19,
+        15
+      ],
+      "sourceObject": "Rectangle2016,Rectangle2026,Rectangle2024,Rectangle2015",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.5537839531898499,
+          0.2800736427307129,
+          -0.5432214140892029
+        ],
+        "dimensionsXYZ": [
+          1.7727307081222534,
+          2.606419086456299,
+          0.3290214538574219
+        ],
+        "physicalPartCount": 4
+      },
+      "role": "位于栱件承托节点，为上层构件提供座面并分散荷载。",
+      "roleEn": "These bearing blocks provide seats for the members above and distribute loads between bracket arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_09",
+      "order": 8,
+      "name": "第3层横向栱（3件）",
+      "nameEn": "Tier 3 transverse bracket arms (3 pieces)",
+      "nodeNames": [
+        "dougong3_part_24",
+        "dougong3_part_23",
+        "dougong3_part_21"
+      ],
+      "partIndices": [
+        24,
+        23,
+        21
+      ],
+      "sourceObject": "Line5560,Line5569,Line5567",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.08153486251831055,
+          0.2950112521648407,
+          -0.22954589128494263
+        ],
+        "dimensionsXYZ": [
+          2.915968418121338,
+          2.4107633233070374,
+          0.534928560256958
+        ],
+        "physicalPartCount": 3
+      },
+      "role": "横向承托上层小斗，并联系纵向出跳栱件。",
+      "roleEn": "These transverse arms carry smaller blocks above and connect the longitudinal projecting arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_10",
+      "order": 9,
+      "name": "第3层纵向出跳栱",
+      "nameEn": "Tier 3 longitudinal projecting arms",
+      "nodeNames": [
+        "dougong3_part_22"
+      ],
+      "partIndices": [
+        22
+      ],
+      "sourceObject": "Line5563",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.08042152225971222,
+          0.11398768424987793,
+          -0.22954541444778442
+        ],
+        "dimensionsXYZ": [
+          0.3687874376773834,
+          4.560917377471924,
+          0.534928560256958
+        ],
+        "physicalPartCount": 1
+      },
+      "role": "沿进深方向水平出跳，逐层扩大檐部承托范围。",
+      "roleEn": "These longitudinal arms project horizontally in successive steps to extend the bearing range under the eaves.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_11",
+      "order": 10,
+      "name": "第3层承托斗·A组（6件）",
+      "nameEn": "Tier 3 bearing blocks · group A (6 pieces)",
+      "nodeNames": [
+        "dougong3_part_33",
+        "dougong3_part_30",
+        "dougong3_part_26",
+        "dougong3_part_36",
+        "dougong3_part_34",
+        "dougong3_part_31"
+      ],
+      "partIndices": [
+        33,
+        30,
+        26,
+        36,
+        34,
+        31
+      ],
+      "sourceObject": "Rectangle2022,Rectangle2051,Rectangle2045,Rectangle2031,Rectangle2020,Rectangle2049",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.7247198894619942,
+          0.7339191436767578,
+          0.2024288773536682
+        ],
+        "dimensionsXYZ": [
+          1.7803289741277695,
+          3.4543871879577637,
+          0.3290214538574219
+        ],
+        "physicalPartCount": 6
+      },
+      "role": "位于栱件承托节点，为上层构件提供座面并分散荷载。",
+      "roleEn": "These bearing blocks provide seats for the members above and distribute loads between bracket arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_12",
+      "order": 11,
+      "name": "第3层承托斗·B组（6件）",
+      "nameEn": "Tier 3 bearing blocks · group B (6 pieces)",
+      "nodeNames": [
+        "dougong3_part_29",
+        "dougong3_part_27",
+        "dougong3_part_25",
+        "dougong3_part_35",
+        "dougong3_part_32",
+        "dougong3_part_28"
+      ],
+      "partIndices": [
+        29,
+        27,
+        25,
+        35,
+        32,
+        28
+      ],
+      "sourceObject": "Rectangle2029,Rectangle2043,Rectangle2030,Rectangle2021,Rectangle2050,Rectangle2044",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.5643157660961151,
+          -0.32927608489990234,
+          0.2024288773536682
+        ],
+        "dimensionsXYZ": [
+          1.7727676033973694,
+          3.8251185417175293,
+          0.3290214538574219
+        ],
+        "physicalPartCount": 6
+      },
+      "role": "位于栱件承托节点，为上层构件提供座面并分散荷载。",
+      "roleEn": "These bearing blocks provide seats for the members above and distribute loads between bracket arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_13",
+      "order": 12,
+      "name": "第4层横向栱（4件）",
+      "nameEn": "Tier 4 transverse bracket arms (4 pieces)",
+      "nodeNames": [
+        "dougong3_part_40",
+        "dougong3_part_39",
+        "dougong3_part_38",
+        "dougong3_part_37"
+      ],
+      "partIndices": [
+        40,
+        39,
+        38,
+        37
+      ],
+      "sourceObject": "Line5565,Line5570,Line5571,Line5568",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.07617920637130737,
+          -0.31867527961730957,
+          0.5511035174131393
+        ],
+        "dimensionsXYZ": [
+          2.9266797304153442,
+          3.638136386871338,
+          0.5349290668964386
+        ],
+        "physicalPartCount": 4
+      },
+      "role": "横向承托上层小斗，并联系纵向出跳栱件。",
+      "roleEn": "These transverse arms carry smaller blocks above and connect the longitudinal projecting arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_14",
+      "order": 13,
+      "name": "第4层纵向出跳栱",
+      "nameEn": "Tier 4 longitudinal projecting arms",
+      "nodeNames": [
+        "dougong3_part_41"
+      ],
+      "partIndices": [
+        41
+      ],
+      "sourceObject": "Line5566",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.07343538105487823,
+          -0.6862565279006958,
+          0.6306931376457214
+        ],
+        "dimensionsXYZ": [
+          0.3687874376773834,
+          4.560917615890503,
+          0.534928560256958
+        ],
+        "physicalPartCount": 1
+      },
+      "role": "沿进深方向水平出跳，逐层扩大檐部承托范围。",
+      "roleEn": "These longitudinal arms project horizontally in successive steps to extend the bearing range under the eaves.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_15",
+      "order": 14,
+      "name": "第4层承托斗·A组（6件）",
+      "nameEn": "Tier 4 bearing blocks · group A (6 pieces)",
+      "nodeNames": [
+        "dougong3_part_51",
+        "dougong3_part_48",
+        "dougong3_part_45",
+        "dougong3_part_42",
+        "dougong3_part_52",
+        "dougong3_part_49"
+      ],
+      "partIndices": [
+        51,
+        48,
+        45,
+        42,
+        52,
+        49
+      ],
+      "sourceObject": "Rectangle2039,Rectangle2054,Rectangle2057,Rectangle2048,Rectangle2037,Rectangle2052",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.7245218232274055,
+          -0.32424497604370117,
+          0.9830797016620636
+        ],
+        "dimensionsXYZ": [
+          1.7807251065969467,
+          3.7928051948547363,
+          0.3290218710899353
+        ],
+        "physicalPartCount": 6
+      },
+      "role": "位于栱件承托节点，为上层构件提供座面并分散荷载。",
+      "roleEn": "These bearing blocks provide seats for the members above and distribute loads between bracket arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_16",
+      "order": 15,
+      "name": "第4层承托斗·B组（6件）",
+      "nameEn": "Tier 4 bearing blocks · group B (6 pieces)",
+      "nodeNames": [
+        "dougong3_part_46",
+        "dougong3_part_43",
+        "dougong3_part_53",
+        "dougong3_part_50",
+        "dougong3_part_47",
+        "dougong3_part_44"
+      ],
+      "partIndices": [
+        46,
+        43,
+        53,
+        50,
+        47,
+        44
+      ],
+      "sourceObject": "Rectangle2055,Rectangle2046,Rectangle2038,Rectangle2053,Rectangle2056,Rectangle2047",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.5698196589946747,
+          -0.31311893463134766,
+          0.9830797016620636
+        ],
+        "dimensionsXYZ": [
+          1.783182680606842,
+          3.79280424118042,
+          0.3290218710899353
+        ],
+        "physicalPartCount": 6
+      },
+      "role": "位于栱件承托节点，为上层构件提供座面并分散荷载。",
+      "roleEn": "These bearing blocks provide seats for the members above and distribute loads between bracket arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_17",
+      "order": 16,
+      "name": "第5层承托斗（3件）",
+      "nameEn": "Tier 5 bearing blocks (3 pieces)",
+      "nodeNames": [
+        "dougong3_part_56",
+        "dougong3_part_55",
+        "dougong3_part_54"
+      ],
+      "partIndices": [
+        56,
+        55,
+        54
+      ],
+      "sourceObject": "Rectangle2042,Rectangle2040,Rectangle2041",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.07339923083782196,
+          -0.6906061172485352,
+          1.0626688301563263
+        ],
+        "dimensionsXYZ": [
+          0.5345176756381989,
+          4.70294713973999,
+          0.3290213942527771
+        ],
+        "physicalPartCount": 3
+      },
+      "role": "位于栱件承托节点，为上层构件提供座面并分散荷载。",
+      "roleEn": "These bearing blocks provide seats for the members above and distribute loads between bracket arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_18",
+      "order": 17,
+      "name": "第5层纵向出跳栱",
+      "nameEn": "Tier 5 longitudinal projecting arms",
+      "nodeNames": [
+        "dougong3_part_57"
+      ],
+      "partIndices": [
+        57
+      ],
+      "sourceObject": "Line5572",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.06773260980844498,
+          -1.3394701480865479,
+          1.3757778406143188
+        ],
+        "dimensionsXYZ": [
+          0.3687874525785446,
+          4.560917377471924,
+          0.534928560256958
+        ],
+        "physicalPartCount": 1
+      },
+      "role": "沿进深方向水平出跳，逐层扩大檐部承托范围。",
+      "roleEn": "These longitudinal arms project horizontally in successive steps to extend the bearing range under the eaves.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    },
+    {
+      "id": "dougong3_group_19",
+      "order": 18,
+      "name": "第6层承托斗（3件）",
+      "nameEn": "Tier 6 bearing blocks (3 pieces)",
+      "nodeNames": [
+        "dougong3_part_60",
+        "dougong3_part_59",
+        "dougong3_part_58"
+      ],
+      "partIndices": [
+        60,
+        59,
+        58
+      ],
+      "sourceObject": "Rectangle2060,Rectangle2058,Rectangle2059",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.06769570708274841,
+          -1.3438196182250977,
+          1.8077536225318909
+        ],
+        "dimensionsXYZ": [
+          0.5345192551612854,
+          4.702949047088623,
+          0.3290213346481323
+        ],
+        "physicalPartCount": 3
+      },
+      "role": "位于栱件承托节点，为上层构件提供座面并分散荷载。",
+      "roleEn": "These bearing blocks provide seats for the members above and distribute loads between bracket arms.",
+      "confidence": "high geometry / conservative nomenclature",
+      "evidence": "源几何连通组件；按同层同形态分组。保留每个物理木件的独立节点；不凭通用清单强行套用不可辨识的斗口、耳和精细栱名。"
+    }
+  ],
+  "coordinateSystem": "glTF Y-up; source Blender Z-up converted by exporter",
+  "bounds": {
+    "min": [
+      -1.614884376525879,
+      -2.4711387157440186,
+      -2.4611127376556396
+    ],
+    "max": [
+      1.4614109992980957,
+      1.972264289855957,
+      3.695294141769409
+    ]
+  },
+  "sourceGeometryNote": "源几何为水平栱件逐层递出，没有单独斜向昂件；保留60件可见实体木件。原模型另有一个底斗内部无体积辅助面，导出中排除并完整记录。",
+  "materialDisplay": {
+    "removeInvalidNormalMap": true,
+    "colourGain": 1.45,
+    "metalness": 0,
+    "reason": "所谓法线贴图是棕色木纹色图（RGB均值约110/69/52），不是切线空间法线；仅展陈材质取消该误接贴图，原GLB仍保留其字节，baseColor纹理/UV/几何法线不变。"
+  },
+  "materialPreservation": {
+    "opaqueEquivalent": true,
+    "imageHashes": {
+      "Bitmaptexture": "47c00de25f6a35ee7f616e725039ca83688daeb746da6bd268d2985e3698c88b",
+      "Bitmaptexture.001": "f6470b96bcf76740b1ca303be916a8da2d78898971c0ba0424e4ecbe8069cab8",
+      "Bitmaptexture.002": "47c00de25f6a35ee7f616e725039ca83688daeb746da6bd268d2985e3698c88b",
+      "Bitmaptexture.003": "f6470b96bcf76740b1ca303be916a8da2d78898971c0ba0424e4ecbe8069cab8",
+      "Bitmaptexture.004": "47c00de25f6a35ee7f616e725039ca83688daeb746da6bd268d2985e3698c88b",
+      "Bitmaptexture.005": "f6470b96bcf76740b1ca303be916a8da2d78898971c0ba0424e4ecbe8069cab8",
+      "Bitmaptexture.006": "47c00de25f6a35ee7f616e725039ca83688daeb746da6bd268d2985e3698c88b",
+      "Bitmaptexture.007": "f6470b96bcf76740b1ca303be916a8da2d78898971c0ba0424e4ecbe8069cab8"
+    },
+    "originalShaderPreservedInGLB": true,
+    "wrongNormalTextureRetainedForProvenance": true
+  },
+  "construction": {
+    "zh": "纵向栱逐层水平出跳，与横栱和承托斗交叠，构成连续承托序列。",
+    "en": "Longitudinal arms project horizontally in successive tiers, crossing transverse arms and bearing blocks to form a continuous supporting sequence."
+  },
+  "role": {
+    "zh": "承托檐部构件，将上部荷载经各层栱斗传向下方支承，同时增加屋檐的出挑范围。",
+    "en": "The set supports the eaves and carries loads through successive arms and blocks down to the support, while extending the eave projection."
+  }
+}

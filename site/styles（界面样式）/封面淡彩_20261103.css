@@ -1,0 +1,5 @@
+/* 封面纸面、题字与撕纸画面统一调色，避免静止与活动图层色调跳变。
+   只作用于原封面，原视频与后续册页沿用各自的画面。 */
+#intro-title.reference-cover .cover-stage {
+    filter: saturate(.72) contrast(.90) brightness(1.055);
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="88" viewBox="0 0 440 88" preserveAspectRatio="none" aria-hidden="true">
+  <title>秋山深灰绿构件名称横签</title>
+<g transform="translate(440 0) rotate(90)">
+  <path d="M8 29H18.48Q22.64 29 24.64 20Q27.64 5 44.0 5Q60.36 5 63.36 20Q65.36 29 69.52000000000001 29H80V411H69.52000000000001Q65.36 411 63.36 420Q60.36 435 44.0 435Q27.64 435 24.64 420Q22.64 411 18.48 411H8Z" fill="#f3eddd" fill-opacity=".70" stroke="#a48460" stroke-width="1.15"/>
+  <path d="M12 33H20.48Q23.64 33 25.64 24Q28.64 9 44.0 9Q59.36 9 62.36 24Q64.36 33 67.52000000000001 33H76V407H67.52000000000001Q64.36 407 62.36 416Q59.36 431 44.0 431Q28.64 431 25.64 416Q23.64 407 20.48 407H12Z" fill="#717c70" fill-opacity="1" stroke="#b49a76" stroke-width=".65"/>
+  <g transform="translate(44.0 31) scale(0.83)" fill="#f3eddd"><circle cx="-2.4" cy="-2.4" r="2.9"/><circle cx="2.4" cy="-2.4" r="2.9"/><circle cx="-2.4" cy="2.4" r="2.9"/><circle cx="2.4" cy="2.4" r="2.9"/><circle r="1.1" fill="#f3eddd"/></g>
+  <g transform="translate(44.0 409) scale(0.83)" fill="#f3eddd"><circle cx="-2.4" cy="-2.4" r="2.9"/><circle cx="2.4" cy="-2.4" r="2.9"/><circle cx="-2.4" cy="2.4" r="2.9"/><circle cx="2.4" cy="2.4" r="2.9"/><circle r="1.1" fill="#f3eddd"/></g>
+</g>
+</svg>

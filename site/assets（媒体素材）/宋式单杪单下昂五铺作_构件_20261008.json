@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 2,
+  "model": "宋式单杪单下昂五铺作_20261008.glb",
+  "title": "宋式两层出挑斗拱",
+  "titleEn": "Song-style Two-tier Projecting Bracket Set",
+  "meshCount": 15,
+  "groups": [
+    {
+      "id": "dougong_part_01",
+      "order": 0,
+      "name": "栌斗（01）",
+      "nameEn": "Lu dou base block 01",
+      "nodeNames": [
+        "dougong_part_01"
+      ],
+      "partIndex": 1,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -0.014216035604476929,
+          -0.026743531227111816,
+          -0.695293128490448
+        ],
+        "dimensionsXYZ": [
+          1.8089881539344788,
+          1.8089872598648071,
+          1.022051453590393
+        ]
+      },
+      "role": "位于整组最下层，承接交叠拱件，把上部荷载传向下方支承。",
+      "roleEn": "The large base block receives the crossing arms and carries loads from the bracket set down to its support.",
+      "evidence": "真实几何构件编号.json index=1；构件_01_透视/正面/侧面.png、整体多视角证据.png。底部最大斗形件，上接两根正交水平拱；按层位称栌斗，模型未建斗口与耳。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "medium"
+    },
+    {
+      "id": "dougong_part_02",
+      "order": 1,
+      "name": "下层拱（02）",
+      "nameEn": "Lower bracket arm 02",
+      "nodeNames": [
+        "dougong_part_02"
+      ],
+      "partIndex": 2,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.019265949726104736,
+          -0.02675667405128479,
+          -0.23450902104377747
+        ],
+        "dimensionsXYZ": [
+          3.2691701650619507,
+          0.5276215076446533,
+          0.7735732197761536
+        ]
+      },
+      "role": "位于底斗之上，向两端水平出挑，承接小斗与上层拱件。",
+      "roleEn": "This lower arm projects horizontally from the base block, carrying the smaller blocks and the bracket arms above.",
+      "evidence": "真实几何构件编号.json index=2；构件_02_透视/正面/侧面.png、整体多视角证据.png。两件下层水平卷头拱尺寸一致、正交相交；未定檐面方向，不细分华拱与泥道拱。 术语对照：https://www.shidianguji.com/book/SK1192/chapter/1l9lamv8odh66",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_03",
+      "order": 2,
+      "name": "下层拱（03）",
+      "nameEn": "Lower bracket arm 03",
+      "nodeNames": [
+        "dougong_part_03"
+      ],
+      "partIndex": 3,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.019264861941337585,
+          -0.026367604732513428,
+          -0.23450571298599243
+        ],
+        "dimensionsXYZ": [
+          0.5276216566562653,
+          3.269168972969055,
+          0.7735732793807983
+        ]
+      },
+      "role": "位于底斗之上，向两端水平出挑，承接小斗与上层拱件。",
+      "roleEn": "This lower arm projects horizontally from the base block, carrying the smaller blocks and the bracket arms above.",
+      "evidence": "真实几何构件编号.json index=3；构件_03_透视/正面/侧面.png、整体多视角证据.png。两件下层水平卷头拱尺寸一致、正交相交；未定檐面方向，不细分华拱与泥道拱。 术语对照：https://www.shidianguji.com/book/SK1192/chapter/1l9lamv8odh66",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_04",
+      "order": 3,
+      "name": "下层端斗（04）",
+      "nameEn": "Lower end block 04",
+      "nodeNames": [
+        "dougong_part_04"
+      ],
+      "partIndex": 4,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.01926518976688385,
+          -1.3962326049804688,
+          0.41780734062194824
+        ],
+        "dimensionsXYZ": [
+          0.7424087822437286,
+          0.7624034881591797,
+          0.5310549736022949
+        ]
+      },
+      "role": "置于下层拱端，扩大局部承托座面，衔接上方拱件。",
+      "roleEn": "This block sits at a lower arm end, providing a bearing seat for the bracket arm above.",
+      "evidence": "真实几何构件编号.json index=4；构件_04_透视/正面/侧面.png、整体多视角证据.png。位于下层拱端的小斗形件；未建可用于区分散斗、交互斗的斗口与耳。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_05",
+      "order": 4,
+      "name": "下层中心斗（05）",
+      "nameEn": "Lower central block 05",
+      "nodeNames": [
+        "dougong_part_05"
+      ],
+      "partIndex": 5,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.019266366958618164,
+          -0.033357173204422,
+          0.4178062081336975
+        ],
+        "dimensionsXYZ": [
+          1.0234808921813965,
+          0.99663907289505,
+          0.5310548543930054
+        ]
+      },
+      "role": "位于下层两拱交叠处，承接上层拱件并衔接支承层。",
+      "roleEn": "The block at the crossing of the lower arms supports the upper arms and connects the two bearing tiers.",
+      "evidence": "真实几何构件编号.json index=5；构件_05_透视/正面/侧面.png、整体多视角证据.png。位于下层两拱交点的中心斗形件；只确认层位，未证实齐心斗的斗口形制。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_06",
+      "order": 5,
+      "name": "下层端斗（06）",
+      "nameEn": "Lower end block 06",
+      "nodeNames": [
+        "dougong_part_06"
+      ],
+      "partIndex": 6,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -1.3505962491035461,
+          -0.03166353702545166,
+          0.4178115129470825
+        ],
+        "dimensionsXYZ": [
+          0.7624033689498901,
+          0.7424083948135376,
+          0.5310549736022949
+        ]
+      },
+      "role": "置于下层拱端，扩大局部承托座面，衔接上方拱件。",
+      "roleEn": "This block sits at a lower arm end, providing a bearing seat for the bracket arm above.",
+      "evidence": "真实几何构件编号.json index=6；构件_06_透视/正面/侧面.png、整体多视角证据.png。位于下层拱端的小斗形件；未建可用于区分散斗、交互斗的斗口与耳。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_07",
+      "order": 6,
+      "name": "下层端斗（07）",
+      "nameEn": "Lower end block 07",
+      "nodeNames": [
+        "dougong_part_07"
+      ],
+      "partIndex": 7,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          1.3879747986793518,
+          -0.03166542947292328,
+          0.41781049966812134
+        ],
+        "dimensionsXYZ": [
+          0.7624033689498901,
+          0.74240842461586,
+          0.5310548543930054
+        ]
+      },
+      "role": "置于下层拱端，扩大局部承托座面，衔接上方拱件。",
+      "roleEn": "This block sits at a lower arm end, providing a bearing seat for the bracket arm above.",
+      "evidence": "真实几何构件编号.json index=7；构件_07_透视/正面/侧面.png、整体多视角证据.png。位于下层拱端的小斗形件；未建可用于区分散斗、交互斗的斗口与耳。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_08",
+      "order": 7,
+      "name": "下层端斗（08）",
+      "nameEn": "Lower end block 08",
+      "nodeNames": [
+        "dougong_part_08"
+      ],
+      "partIndex": 8,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.019264817237854004,
+          1.3423437178134918,
+          0.4178093671798706
+        ],
+        "dimensionsXYZ": [
+          0.7424087524414062,
+          0.7624029517173767,
+          0.5310549736022949
+        ]
+      },
+      "role": "置于下层拱端，扩大局部承托座面，衔接上方拱件。",
+      "roleEn": "This block sits at a lower arm end, providing a bearing seat for the bracket arm above.",
+      "evidence": "真实几何构件编号.json index=8；构件_08_透视/正面/侧面.png、整体多视角证据.png。位于下层拱端的小斗形件；未建可用于区分散斗、交互斗的斗口与耳。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_09",
+      "order": 8,
+      "name": "上层拱（09）",
+      "nameEn": "Upper bracket arm 09",
+      "nodeNames": [
+        "dougong_part_09"
+      ],
+      "partIndex": 9,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.021811485290527344,
+          -0.026741713285446167,
+          0.8901686668395996
+        ],
+        "dimensionsXYZ": [
+          4.850738525390625,
+          0.527621328830719,
+          0.7735729217529297
+        ]
+      },
+      "role": "跨于下层斗上继续水平出挑，端部卷杀形成承托轮廓。",
+      "roleEn": "This longer upper arm extends the horizontal projection from the lower blocks; its shaped ends provide seats for bearing blocks.",
+      "evidence": "真实几何构件编号.json index=9；构件_09_透视/正面/侧面.png、整体多视角证据.png。两件上层长水平卷头拱尺寸一致、正交相交；端部上卷，不是斜置下昂。 术语对照：https://www.shidianguji.com/book/SK1192/chapter/1l9lamv8odh66",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_10",
+      "order": 9,
+      "name": "上层拱（10）",
+      "nameEn": "Upper bracket arm 10",
+      "nodeNames": [
+        "dougong_part_10"
+      ],
+      "partIndex": 10,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.01926349103450775,
+          -0.023808002471923828,
+          0.8901708126068115
+        ],
+        "dimensionsXYZ": [
+          0.5276217758655548,
+          4.850735664367676,
+          0.7735729217529297
+        ]
+      },
+      "role": "跨于下层斗上继续水平出挑，端部卷杀形成承托轮廓。",
+      "roleEn": "This longer upper arm extends the horizontal projection from the lower blocks; its shaped ends provide seats for bearing blocks.",
+      "evidence": "真实几何构件编号.json index=10；构件_10_透视/正面/侧面.png、整体多视角证据.png。两件上层长水平卷头拱尺寸一致、正交相交；端部上卷，不是斜置下昂。 术语对照：https://www.shidianguji.com/book/SK1192/chapter/1l9lamv8odh66",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_11",
+      "order": 10,
+      "name": "上层端斗（11）",
+      "nameEn": "Upper end block 11",
+      "nodeNames": [
+        "dougong_part_11"
+      ],
+      "partIndex": 11,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.019263848662376404,
+          -2.1813853979110718,
+          1.5424835681915283
+        ],
+        "dimensionsXYZ": [
+          0.7424087226390839,
+          0.7624032497406006,
+          0.5310549736022949
+        ]
+      },
+      "role": "置于上层拱端，为上部构件提供座面，衔接出挑支承。",
+      "roleEn": "At an upper arm end, this block offers a bearing seat for additional members in a complete bracket assembly.",
+      "evidence": "真实几何构件编号.json index=11；构件_11_透视/正面/侧面.png、整体多视角证据.png。位于上层长拱端的小斗形件；模型未建可辨识散斗或交互斗的斗口与耳。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_12",
+      "order": 11,
+      "name": "上层中心斗（12）",
+      "nameEn": "Upper central block 12",
+      "nodeNames": [
+        "dougong_part_12"
+      ],
+      "partIndex": 12,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.019264042377471924,
+          -0.033334881067276,
+          1.5424878597259521
+        ],
+        "dimensionsXYZ": [
+          1.023480772972107,
+          0.9966384768486023,
+          0.5310549736022949
+        ]
+      },
+      "role": "位于上层拱心，形成居中的承托座面，供上部构架支承。",
+      "roleEn": "The central block on the upper arms provides a bearing seat for an upper member in a completed timber frame.",
+      "evidence": "真实几何构件编号.json index=12；构件_12_透视/正面/侧面.png、整体多视角证据.png。位于上层两拱交点的中心斗形件；仅按位置命名，未证实齐心斗类型。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_13",
+      "order": 12,
+      "name": "上层端斗（13）",
+      "nameEn": "Upper end block 13",
+      "nodeNames": [
+        "dougong_part_13"
+      ],
+      "partIndex": 13,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          -2.1388350129127502,
+          -0.0316503643989563,
+          1.5424878597259521
+        ],
+        "dimensionsXYZ": [
+          0.7624033689498901,
+          0.742408037185669,
+          0.5310549736022949
+        ]
+      },
+      "role": "置于上层拱端，为上部构件提供座面，衔接出挑支承。",
+      "roleEn": "At an upper arm end, this block offers a bearing seat for additional members in a complete bracket assembly.",
+      "evidence": "真实几何构件编号.json index=13；构件_13_透视/正面/侧面.png、整体多视角证据.png。位于上层长拱端的小斗形件；模型未建可辨识散斗或交互斗的斗口与耳。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_14",
+      "order": 13,
+      "name": "上层端斗（14）",
+      "nameEn": "Upper end block 14",
+      "nodeNames": [
+        "dougong_part_14"
+      ],
+      "partIndex": 14,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          2.181304633617401,
+          -0.031652241945266724,
+          1.5424869060516357
+        ],
+        "dimensionsXYZ": [
+          0.7624036073684692,
+          0.7424081563949585,
+          0.5310549736022949
+        ]
+      },
+      "role": "置于上层拱端，为上部构件提供座面，衔接出挑支承。",
+      "roleEn": "At an upper arm end, this block offers a bearing seat for additional members in a complete bracket assembly.",
+      "evidence": "真实几何构件编号.json index=14；构件_14_透视/正面/侧面.png、整体多视角证据.png。位于上层长拱端的小斗形件；模型未建可辨识散斗或交互斗的斗口与耳。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    },
+    {
+      "id": "dougong_part_15",
+      "order": 14,
+      "name": "上层端斗（15）",
+      "nameEn": "Upper end block 15",
+      "nodeNames": [
+        "dougong_part_15"
+      ],
+      "partIndex": 15,
+      "sourceObject": "Rectangle20",
+      "geometryEvidence": {
+        "centerXYZ": [
+          0.019263461232185364,
+          2.130342185497284,
+          1.5424858331680298
+        ],
+        "dimensionsXYZ": [
+          0.7424087226390839,
+          0.762403130531311,
+          0.5310547351837158
+        ]
+      },
+      "role": "置于上层拱端，为上部构件提供座面，衔接出挑支承。",
+      "roleEn": "At an upper arm end, this block offers a bearing seat for additional members in a complete bracket assembly.",
+      "evidence": "真实几何构件编号.json index=15；构件_15_透视/正面/侧面.png、整体多视角证据.png。位于上层长拱端的小斗形件；模型未建可辨识散斗或交互斗的斗口与耳。 术语对照：https://zh.wikisource.org/zh/%E7%87%9F%E9%80%A0%E6%B3%95%E5%BC%8F/%E7%AC%AC%E5%9B%9B%E5%8D%B7",
+      "confidence": "high"
+    }
+  ],
+  "coordinateSystem": "glTF Y-up; source Blender Z-up converted by exporter",
+  "sourceGeometryNote": "Uploaded filename identifies a five-puzuo set with a descending ang; actual mesh has 15 connected components consisting of blocks and four horizontal curved arms. No separate descending ang is evidenced.",
+  "materialPreservation": {
+    "source": "Lime._Material 32#13",
+    "opaqueEquivalent": true,
+    "imageHashes": {
+      "Bitmaptexture": "47c00de25f6a35ee7f616e725039ca83688daeb746da6bd268d2985e3698c88b",
+      "Bitmaptexture.001": "f6470b96bcf76740b1ca303be916a8da2d78898971c0ba0424e4ecbe8069cab8"
+    }
+  },
+  "bounds": {
+    "min": [
+      -2.520036697,
+      -1.206318855,
+      -2.511543751
+    ],
+    "max": [
+      2.562506437,
+      1.808015347,
+      2.562587023
+    ]
+  },
+  "construction": {
+    "zh": "两层水平拱与大小斗纵横交叠，层层扩大出挑；拱端通过卷杀收削成形，为上层斗提供承托座面。",
+    "en": "Two tiers of crossing horizontal bracket arms rest on bearing blocks and project outward in successive steps. The curved, shaped arm ends provide seats for smaller blocks above."
+  },
+  "role": {
+    "zh": "承托屋檐并扩大出檐，将上部荷载逐层传向梁柱；深远屋檐遮挡风雨，有助保护墙面。",
+    "en": "The bracket set supports the eaves and extends their projection, carrying loads from the upper structure toward beams and columns. This deeper overhang shelters the walls below from rain."
+  }
+}

@@ -1,0 +1,50 @@
+/* 原视频铺满 16:9 画口；自然薄烟仅在出场过渡期间出现。 */
+.museum-viewport.is-film-sequence {
+    width: min(100vw, 177.7777777778vh);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    max-width: none;
+    max-height: 100vh;
+}
+#scene-1, #scene-6 { bottom: 0; }
+.museum-viewport.is-film-sequence .gesture-bar { visibility: hidden; pointer-events: none; }
+.museum-viewport.is-film-sequence,
+.museum-viewport.is-film-sequence * { cursor: none !important; }
+.intro-film-stage { position: absolute; inset: 0; background: #e8e3d7; overflow: hidden; }
+#intro-film, #ending-film, #assembly-transition-film {
+    position: absolute; inset: 0;
+    display: block; width: 100%; height: 100%; max-width: none;
+    object-fit: cover; object-position: center;
+    opacity: 0; filter: none; transform: none; background: var(--c-paper-base);
+}
+#intro-film { object-fit: contain; }
+#assembly-transition-film-stage {
+    z-index: 1080;
+    background: transparent;
+}
+#assembly-transition-film-stage[hidden] { display: none; }
+#assembly-transition-paper {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+#assembly-transition-film { object-fit: contain; }
+.film-mist {
+    position: absolute; inset: 0; z-index: 3;
+    pointer-events: none; overflow: hidden;
+    background: transparent;
+}
+.film-mist[hidden] { display: none; }
+.film-mist canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+#intro-film-canvas, #ending-film-canvas {
+    position: absolute; inset: 0; z-index: 2;
+    display: block; width: 100%; height: 100%; max-width: none;
+    object-fit: cover; object-position: center;
+    pointer-events: none; opacity: 0; filter: none; transform: none;
+}
+#intro-film-canvas[hidden], #ending-film-canvas[hidden] { display: none; }
+.film-outro { position: absolute; inset: 0; z-index: 1100; overflow: hidden; background: transparent; cursor: none; }
+.film-outro[hidden] { display: none; }
+#film-outro-frame, #film-outro-mist { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#film-outro-frame { object-fit: cover; object-position: center; }
+#film-outro-mist { z-index: 1; }

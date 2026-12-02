@@ -1,0 +1,86 @@
+/* 按用户两张参考重绘框形，色彩沿用已确认的绿调。 */
+#scene-2 .assembly-rack-panel {
+    box-sizing: border-box;
+    background: transparent;
+    clip-path: none;
+    border: 5.67cqw solid transparent;
+    border-image-source: url('../assets（媒体素材）/宋式构件栏_圆弧双线边框_20261013.svg?v=thin-lines-v3');
+    border-image-slice: 72 fill;
+    border-image-width: 5.67cqw;
+    border-image-repeat: stretch;
+    pointer-events: none;
+}
+
+/* 文字列避开圆弧肩部，完成后的双语说明仍留在原构件所在行。 */
+#scene-2 .assembly-history {
+    left: 6.6cqw;
+    width: 6.5cqw;
+}
+#scene-2 .assembly-notes {
+    left: 13.5cqw;
+    width: 13cqw;
+}
+#scene-2 .assembly-slot-note:first-child {
+    position: relative;
+    top: -1cqw;
+}
+#scene-2 .assembly-slot-note:last-child {
+    position: relative;
+    top: 1.3cqw;
+}
+
+#scene-2 .scene2-title {
+    min-height: 3.65cqw;
+    height: 3.65cqw;
+    box-sizing: border-box;
+    padding: .32cqw 2cqw;
+    border: 0;
+    background: transparent;
+    clip-path: none;
+    isolation: isolate;
+}
+
+#scene-2 .scene2-title::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 0;
+    background: url('../assets（媒体素材）/黄楼营造_圆耳题签_20261013.svg') center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+/* 完成后的继续按钮：圆耳双线随文案收放，右端与右侧正文齐线。 */
+#scene-2 .assembly-next {
+    left: auto;
+    right: 2cqw;
+    width: max-content;
+    max-width: none;
+    box-sizing: border-box;
+    padding: .7cqw 1.65cqw;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+#scene-2 .assembly-next::before {
+    inset: 0;
+    z-index: -1;
+    max-height: none;
+    box-sizing: border-box;
+    border: solid transparent;
+    border-width: .75cqw 1.6cqw;
+    border-image-source: url('../assets（媒体素材）/继续按钮_圆耳双线边框_20261014.svg');
+    border-image-slice: 52 110 fill;
+    border-image-width: .75cqw 1.6cqw;
+    border-image-repeat: stretch;
+    background: none;
+}
+
+#scene-2 .assembly-next:hover,
+#scene-2 .assembly-next:active { background: transparent; }
+#scene-2 .assembly-next:hover::before { filter: brightness(.85); }
+#scene-2 .assembly-next:active::before { filter: brightness(.72); }

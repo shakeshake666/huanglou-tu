@@ -1,0 +1,31 @@
+/* 仅修正最大外框的内线：凹弧沿原圆心向内偏移6单位，四角不再收窄。
+   40单位切片在横纵均渲染为2.2cqw，保留轮廓、原色、线粗和桂花。 */
+:is(#scene-3, #scene-4, #scene-5)::after {
+    border-image-source: url('../assets（媒体素材）/整页外框_角部等距_20261025.svg');
+    border-image-slice: 40 fill;
+    border-image-width: 2.2cqw;
+}
+:is(#scene-3, #scene-4, #scene-5) > .landscape-paper::after {
+    border-image-source: url('../assets（媒体素材）/整页内纸_角部等距_20261025.svg');
+}
+
+/* 三组使用相同格高；更多构件不会继续挤小缩略图。 */
+#scene-4 .column-rack {
+    top: 3.4cqw;
+    bottom: .15cqw;
+    grid-template-rows: repeat(7, minmax(0, 1fr));
+}
+#scene-4 .column-piece-viewport {
+    top: .1cqw;
+    bottom: 1.45cqw;
+}
+#scene-4 .column-piece-label {
+    bottom: .08cqw;
+    height: 1.3cqw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .6cqw;
+    line-height: 1.05;
+    overflow-wrap: normal;
+}

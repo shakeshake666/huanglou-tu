@@ -1,0 +1,176 @@
+/* 2026-10-24：只校正系列框形、框内衬底与按钮。配色和交互由既有样式继承。 */
+/* 角区的SVG横纵缩放倍率相同；中心线遮罩确保内凹角与直边的双线间距一致。 */
+:is(#scene-3, #scene-4, #scene-5)::after {
+    border-image-source: url('../assets（媒体素材）/全局外框_等距双线_20261024.svg');
+    border-image-slice: 40 fill;
+    border-image-width: 2.2cqw;
+}
+
+:is(#scene-3, #scene-4, #scene-5) .chapter-title-vertical.seal-mark::before {
+    background: none;
+    border: solid transparent;
+    border-width: 3cqw 1.5cqw;
+    border-image-source: url('../assets（媒体素材）/章节竖签_等距双线_20261024.svg');
+    border-image-slice: 60 30 fill;
+    border-image-width: 3cqw 1.5cqw;
+    border-image-repeat: stretch;
+}
+:is(#scene-3, #scene-4, #scene-5) .chapter-title-vertical.seal-mark::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background:
+        url('../assets（媒体素材）/题签黄褐花饰_等距双线_20261024.svg') center .9cqw / .6cqw .6cqw no-repeat,
+        url('../assets（媒体素材）/题签黄褐花饰_等距双线_20261024.svg') center calc(100% - .9cqw) / .6cqw .6cqw no-repeat;
+    pointer-events: none;
+}
+
+/* 说明框退入整页外框内侧，原30cqw栏宽仅收窄1.4cqw，不碰中央模型画口。 */
+#dougong-info-panel {
+    top: 4.8cqw !important;
+    right: 4.25cqw !important;
+    bottom: 3cqw !important;
+    width: 28.6cqw !important;
+    height: auto !important;
+}
+#dougong-info-panel > .wojiao-outer {
+    border: 0;
+    border-image: none;
+    background: transparent;
+    clip-path: none;
+    overflow: visible;
+}
+#dougong-info-panel > .wojiao-outer::before {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    box-sizing: border-box;
+    border: 1.5cqw solid transparent;
+    border-image-source: url('../assets（媒体素材）/建筑说明_等距双线_20261024.svg');
+    border-image-slice: 40 fill;
+    border-image-width: 1.5cqw;
+    border-image-repeat: stretch;
+    background: transparent;
+    pointer-events: none;
+}
+#dougong-info-panel .wojiao-inner {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+/* 左侧图录说明框及细部图谱采用同一条平行双线轮廓。底色只存在于SVG轮廓内。 */
+#album-macro .album-copy-pair::before {
+    border-image-source: url('../assets（媒体素材）/建筑说明_等距双线_20261024.svg');
+}
+#scene-5 .sketch-box {
+    background: transparent;
+    border-image-source: url('../assets（媒体素材）/建筑说明_等距双线_20261024.svg');
+}
+
+/* 两类标题使用同一个横签资产；保留黄楼营造现有尺寸和原来位置。 */
+#scene-2 .scene2-title::before,
+#dougong-info .dougong-title::before {
+    background: none;
+    border: solid transparent;
+    border-width: 1.72cqw 2.4cqw;
+    border-image-source: url('../assets（媒体素材）/构件名称横签_等距双线_20261024.svg');
+    border-image-slice: 43 60 fill;
+    border-image-width: 1.72cqw 2.4cqw;
+    border-image-repeat: stretch;
+    box-sizing: border-box;
+}
+#scene-2 .scene2-title::after,
+#dougong-info .dougong-title::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background:
+        url('../assets（媒体素材）/题签浅色花饰_等距双线_20261024.svg') .6cqw center / .6cqw .6cqw no-repeat,
+        url('../assets（媒体素材）/题签浅色花饰_等距双线_20261024.svg') calc(100% - .6cqw) center / .6cqw .6cqw no-repeat;
+    pointer-events: none;
+}
+#album-macro .album-title-pair .album-title,
+#album-micro .album-title {
+    background: none;
+    border: 0;
+    isolation: isolate;
+}
+#album-macro .album-title-pair .album-title::before,
+#album-micro .album-title::before {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: none;
+    border: solid transparent;
+    border-width: 2.4cqw 1.84cqw;
+    border-image-source: url('../assets（媒体素材）/建筑名称竖签_等距双线_20261024.svg');
+    border-image-slice: 60 46 fill;
+    border-image-width: 2.4cqw 1.84cqw;
+    border-image-repeat: stretch;
+    box-sizing: border-box;
+    pointer-events: none;
+}
+#album-macro .album-title-pair .album-title::after,
+#album-micro .album-title::after {
+    content: '';
+    display: block;
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background:
+        url('../assets（媒体素材）/题签浅色花饰_等距双线_20261024.svg') center .9cqw / .6cqw .6cqw no-repeat,
+        url('../assets（媒体素材）/题签浅色花饰_等距双线_20261024.svg') center calc(100% - .9cqw) / .6cqw .6cqw no-repeat;
+    pointer-events: none;
+}
+
+/* 与黄楼搭建继续按钮同形、同描边；文字决定宽度，右端与说明正文齐线。 */
+#scene-4 .column-next,
+#scene-4 .touch-continue {
+    width: max-content;
+    max-width: 100%;
+    min-height: 44px;
+    padding: .7cqw 1.65cqw;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+    font-size: .95cqw;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .08em;
+    white-space: nowrap;
+    overflow: visible;
+}
+#scene-4 .column-next::before,
+#scene-4 .touch-continue::before {
+    inset: 0;
+    max-height: none;
+    box-sizing: border-box;
+    border: solid transparent;
+    border-width: .75cqw 1.6cqw;
+    border-image-source: url('../assets（媒体素材）/继续按钮_原形黄褐_20261020.svg');
+    border-image-slice: 52 110 fill;
+    border-image-width: .75cqw 1.6cqw;
+    border-image-repeat: stretch;
+    background: none;
+}
+#scene-4 .column-next:hover,
+#scene-4 .column-next:active,
+#scene-4 .touch-continue:hover,
+#scene-4 .touch-continue:active { background: transparent; }
+
+/* 同一交互版式承载多件托盘；文字与缩略图各保留独立空间。 */
+#scene-4 .column-piece-viewport { bottom: 2.1cqw; }
+#scene-4 .column-piece-label { font-size: .66cqw; line-height: 1.3; overflow-wrap: anywhere; }
+#dougong-info:has(.column-info-footer) .dougong-title { white-space: normal; text-wrap: balance; }
+#scene-4 .column-location-drawing { object-fit: fill; }
+#scene-4 .column-location-caption { top: auto; bottom: 1cqw; }

@@ -1,0 +1,8 @@
+{
+  "license": "TAILWIND_LICENSE.txt",
+  "source": "https://cdn.tailwindcss.com",
+  "version": "3.4.17",
+  "purpose": "保留原Tailwind v3浏览器运行时，消除网络导致的页面解析阻塞",
+  "sha256": "176E894661AA9CDC9A5CBA6C720044CBBF7B8BD80D1C9A142A7C24B1B6C50D15",
+  "bytes": 407279
+}

@@ -1,0 +1,6 @@
+/* 原图线稿按contain的同一像素坐标绘制到透明Canvas；不绘制白底和棕色斗拱。 */
+#scene-4 .column-location-drawing {
+    z-index: 3;
+    object-fit: contain;
+    background: transparent;
+}

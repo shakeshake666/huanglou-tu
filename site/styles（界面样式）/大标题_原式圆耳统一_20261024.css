@@ -1,0 +1,36 @@
+/* 仅统一建筑、斗拱和细部名称的大标题；轮廓复用原黄楼营造双圆耳题签。 */
+/* 横竖共用同一SVG路径，端部固定切片，长标题仅伸展中段。 */
+#scene-2 .scene2-title::before,
+#dougong-info .dougong-title::before {
+    background: none;
+    border: solid transparent;
+    border-width: .75cqw 1.6cqw;
+    border-image-source: url('../assets（媒体素材）/大标题_原式圆耳横签_20261024.svg');
+    border-image-slice: 52 110 fill;
+    border-image-width: .75cqw 1.6cqw;
+    border-image-repeat: stretch;
+}
+#album-macro .album-title-pair .album-title::before,
+#album-micro .album-title::before {
+    background: none;
+    border: solid transparent;
+    border-image-source: url('../assets（媒体素材）/大标题_原式圆耳竖签_20261024.svg');
+    border-image-slice: 110 52 fill;
+    border-image-repeat: stretch;
+}
+#album-macro .album-title-pair .album-title::before {
+    border-width: 2.13cqw 1.007cqw;
+    border-image-width: 2.13cqw 1.007cqw;
+}
+#album-micro .album-title::before {
+    border-width: 1.48cqw .7cqw;
+    border-image-width: 1.48cqw .7cqw;
+}
+/* 两端圆点已包含在端部切片内，清除旧花饰叠层。 */
+#scene-2 .scene2-title::after,
+#dougong-info .dougong-title::after,
+#album-macro .album-title-pair .album-title::after,
+#album-micro .album-title::after {
+    display: none;
+    background: none;
+}

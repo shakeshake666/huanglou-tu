@@ -1,0 +1,49 @@
+/* 三章共用同一画口。扩展渲染舞台，避免向右、向下扩大的内容被旧舞台裁切。 */
+#scene-4 .column-stage {
+    right: -2.15cqw;
+    bottom: -3.15cqw;
+}
+
+/* 舞台加高后抵消托盘底边，保留既有构件位置与格高。 */
+#scene-4 .column-rack {
+    bottom: 3.3cqw;
+}
+
+#scene-4 .column-build {
+    left: 25.35cqw;
+    right: 0;
+    top: .55cqw;
+    bottom: 2.45cqw;
+    border: 1px solid rgba(138, 116, 78, .06);
+    border-radius: .25cqw;
+    background: transparent;
+    box-shadow: none;
+}
+#scene-4 .column-build.is-drop-target {
+    border-color: rgba(112, 131, 106, .10);
+    background: rgba(108, 129, 110, .025);
+}
+#scene-4 .column-build:focus-visible {
+    outline: 1px solid rgba(138, 116, 78, .10);
+    outline-offset: -2px;
+}
+
+/* 指示与落位说明都位于画口下方的独立文字带。 */
+#scene-4 .column-feedback,
+#scene-4 .column-location-caption {
+    left: 25.35cqw;
+    right: 0;
+    top: auto;
+    bottom: .15cqw;
+    margin: 0;
+    text-align: center;
+}
+#scene-4 .column-location-caption {
+    font-size: .78cqw;
+    line-height: 1.15;
+}
+#scene-4 .column-location-caption small {
+    margin-top: .1cqw;
+    font-size: .6cqw;
+    line-height: 1.15;
+}

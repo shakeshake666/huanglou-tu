@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "model": "song-column-bracket.glb",
+  "meshCount": 36,
+  "groups": [
+    {
+      "id": "column",
+      "name": "柱身",
+      "nameEn": "Column",
+      "copy": "先立柱身，作为这组铺作的竖向支座。",
+      "copyEn": "Set the column as the vertical support for the bracket set.",
+      "order": 0,
+      "nodeNames": [
+        "column_part_01"
+      ]
+    },
+    {
+      "id": "column-head",
+      "name": "柱顶横材",
+      "nameEn": "Column-head member",
+      "copy": "横材位于柱顶，承接上方交向构件。",
+      "copyEn": "Place the transverse member above the column, beneath the crossing arms.",
+      "order": 1,
+      "nodeNames": [
+        "column_part_02"
+      ]
+    },
+    {
+      "id": "lower-arms",
+      "name": "底层交向栱",
+      "nameEn": "Lower crossing arms",
+      "copy": "两向栱在柱心交会，展示内外出挑与横向承托。",
+      "copyEn": "Cross the two lower arms at the column axis to support both directions.",
+      "order": 2,
+      "nodeNames": [
+        "column_part_03",
+        "column_part_04"
+      ]
+    },
+    {
+      "id": "lower-blocks",
+      "name": "底层小斗",
+      "nameEn": "Lower support blocks",
+      "copy": "配套小斗落在栱心与栱端，衔接上一层。",
+      "copyEn": "Set the matching blocks at the centre and ends of the lower arms.",
+      "order": 3,
+      "nodeNames": [
+        "column_part_06",
+        "column_part_07",
+        "column_part_08",
+        "column_part_09",
+        "column_part_10"
+      ]
+    },
+    {
+      "id": "lower-inclined",
+      "name": "第一斜向构件",
+      "nameEn": "First inclined member",
+      "copy": "斜向构件沿内外方向伸出，与横向构件配合。",
+      "copyEn": "Add the first inclined member along the projecting direction.",
+      "order": 4,
+      "nodeNames": [
+        "column_part_05"
+      ]
+    },
+    {
+      "id": "middle-arms",
+      "name": "中层横向构件",
+      "nameEn": "Middle transverse members",
+      "copy": "把中层横向构件放回各自承托位置。",
+      "copyEn": "Place the middle transverse members on their matching supports.",
+      "order": 5,
+      "nodeNames": [
+        "column_part_11",
+        "column_part_12",
+        "column_part_13"
+      ]
+    },
+    {
+      "id": "middle-blocks",
+      "name": "中层小斗",
+      "nameEn": "Middle support blocks",
+      "copy": "同层小斗成组落位，保留每一件的安装位置。",
+      "copyEn": "Place the middle blocks together, retaining each original position.",
+      "order": 6,
+      "nodeNames": [
+        "column_part_15",
+        "column_part_16",
+        "column_part_17",
+        "column_part_18",
+        "column_part_19",
+        "column_part_20",
+        "column_part_21",
+        "column_part_22",
+        "column_part_23",
+        "column_part_24",
+        "column_part_25"
+      ]
+    },
+    {
+      "id": "upper-inclined",
+      "name": "第二斜向构件",
+      "nameEn": "Second inclined member",
+      "copy": "第二件斜向构件延伸出挑，层层向上承接。",
+      "copyEn": "Add the second inclined member to extend the upper projection.",
+      "order": 7,
+      "nodeNames": [
+        "column_part_14"
+      ]
+    },
+    {
+      "id": "central-tie",
+      "name": "中央横材",
+      "nameEn": "Central transverse member",
+      "copy": "中央横材沿横向贯通，与两侧承托相接。",
+      "copyEn": "Set the central transverse member across the bracket set.",
+      "order": 8,
+      "nodeNames": [
+        "column_part_26"
+      ]
+    },
+    {
+      "id": "rear-ties",
+      "name": "后侧横材",
+      "nameEn": "Rear transverse members",
+      "copy": "两件横材位于模型后侧的不同承托线上。",
+      "copyEn": "Place both rear transverse members along their support lines.",
+      "order": 9,
+      "nodeNames": [
+        "column_part_27",
+        "column_part_28"
+      ]
+    },
+    {
+      "id": "upper-arms",
+      "name": "上层横栱",
+      "nameEn": "Upper transverse arms",
+      "copy": "上层横栱承接小斗，把承托继续向上展开。",
+      "copyEn": "Place the upper arms over the blocks to continue the support upward.",
+      "order": 10,
+      "nodeNames": [
+        "column_part_29",
+        "column_part_30"
+      ]
+    },
+    {
+      "id": "upper-blocks",
+      "name": "上层小斗",
+      "nameEn": "Upper support blocks",
+      "copy": "四件上层小斗分置栱端，衔接顶部横材。",
+      "copyEn": "Set the four upper blocks at the arm ends beneath the top members.",
+      "order": 11,
+      "nodeNames": [
+        "column_part_31",
+        "column_part_32",
+        "column_part_33",
+        "column_part_34"
+      ]
+    },
+    {
+      "id": "top-longitudinal",
+      "name": "上部纵材",
+      "nameEn": "Top longitudinal member",
+      "copy": "纵材在上部沿内外方向伸展。",
+      "copyEn": "Place the top longitudinal member along the projecting direction.",
+      "order": 12,
+      "nodeNames": [
+        "column_part_35"
+      ]
+    },
+    {
+      "id": "top-transverse",
+      "name": "上部横材",
+      "nameEn": "Top transverse member",
+      "copy": "最后合入上部横材，观察柱顶至上层的承托关系。",
+      "copyEn": "Complete the top transverse member and trace support down to the column.",
+      "order": 13,
+      "nodeNames": [
+        "column_part_36"
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      -6.4228973388671875,
+      0,
+      -4.747195720672607
+    ],
+    "max": [
+      6.422897815704346,
+      8.422256469726562,
+      4.747195720672607
+    ]
+  },
+  "note": "教学组按承托层次组织，形态命名不宣称完整法式复原。"
+}

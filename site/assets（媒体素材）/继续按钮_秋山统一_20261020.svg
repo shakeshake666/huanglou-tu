@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="66" viewBox="0 0 320 66" preserveAspectRatio="none" aria-hidden="true">
+  <title>秋山黄褐细双线继续按钮</title>
+<g transform="translate(320 0) rotate(90)">
+  <path d="M8 29H13.86Q16.48 29 18.48 20Q21.48 5 33.0 5Q44.519999999999996 5 47.519999999999996 20Q49.519999999999996 29 52.14 29H58V291H52.14Q49.519999999999996 291 47.519999999999996 300Q44.519999999999996 315 33.0 315Q21.48 315 18.48 300Q16.48 291 13.86 291H8Z" fill="#f3eddd" fill-opacity=".70" stroke="#a48460" stroke-width="1.15"/>
+  <path d="M12 33H15.86Q17.48 33 19.48 24Q22.48 9 33.0 9Q43.519999999999996 9 46.519999999999996 24Q48.519999999999996 33 50.14 33H54V287H50.14Q48.519999999999996 287 46.519999999999996 296Q43.519999999999996 311 33.0 311Q22.48 311 19.48 296Q17.48 287 15.86 287H12Z" fill="#f3eddd" fill-opacity="0.54" stroke="#b49a76" stroke-width=".65"/>
+  <g transform="translate(33.0 31) scale(0.83)" fill="#9b714d"><circle cx="-2.4" cy="-2.4" r="2.9"/><circle cx="2.4" cy="-2.4" r="2.9"/><circle cx="-2.4" cy="2.4" r="2.9"/><circle cx="2.4" cy="2.4" r="2.9"/><circle r="1.1" fill="#f3eddd"/></g>
+  <g transform="translate(33.0 289) scale(0.83)" fill="#9b714d"><circle cx="-2.4" cy="-2.4" r="2.9"/><circle cx="2.4" cy="-2.4" r="2.9"/><circle cx="-2.4" cy="2.4" r="2.9"/><circle cx="2.4" cy="2.4" r="2.9"/><circle r="1.1" fill="#f3eddd"/></g>
+</g>
+</svg>

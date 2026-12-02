@@ -1,0 +1,168 @@
+/* 第三、四幕沿用统一桂花山水底纹，分区通过轻薄灰纸衬底区分。 */
+:is(#scene-3, #scene-4) .landscape-paper {
+    background-image: var(--ui-paper-image);
+}
+:is(#scene-3, #scene-4) .wojiao-outer {
+    background: rgba(232, 227, 215, .58);
+    border: 0;
+    outline: 0;
+    box-shadow: none;
+    filter: none;
+    clip-path: none;
+}
+:is(#scene-3, #scene-4) .wojiao-outer::before,
+:is(#scene-3, #scene-4) .wojiao-outer::after,
+:is(#scene-3, #scene-4) .wojiao-inner::before,
+:is(#scene-3, #scene-4) .wojiao-inner::after,
+:is(#scene-3, #scene-4) .wojiao-line,
+:is(#scene-3, #scene-4) .corner-ornament { display: none; }
+
+/* 大幅底纹从展示纸面连续透出，不在左栏再次缩放或重复山水。 */
+#album-macro,
+#dougong-workspace-panel > .wojiao-outer {
+    background-color: rgba(232, 227, 215, .14);
+    background-image: none;
+}
+
+/* 两章相同的绝对画口坐标，避免切换时章号与栏目标题跳动。 */
+#album-macro .chapter-heading { left: 2.5cqw; top: 4.5cqw; }
+#dougong-workspace-panel .chapter-heading { left: 2.25cqw; top: 4.5cqw; }
+#album-macro .album-chapter-en { left: 8cqw; top: 2cqw; }
+#dougong-workspace-panel .wojiao-inner > .en-copy {
+    left: 7.75cqw !important;
+    top: 2cqw !important;
+    font-size: .72cqw;
+}
+:is(#album-macro, #dougong-workspace-panel) .chapter-title-vertical.seal-mark {
+    padding: 1.5cqw .6cqw;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    isolation: isolate;
+}
+:is(#album-macro, #dougong-workspace-panel) .chapter-title-vertical.seal-mark::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-sizing: border-box;
+    border: solid transparent;
+    border-width: 1.375cqw .4cqw;
+    border-image-source: url('../assets（媒体素材）/章节题签_阶梯圆耳竖框_20261014.svg');
+    border-image-slice: 110 32 fill;
+    border-image-width: 1.375cqw .4cqw;
+    border-image-repeat: stretch;
+    pointer-events: none;
+}
+
+/* 三张建筑图录共用内凹圆角双线说明框，沿用浅灰纸色。 */
+#album-macro .album-copy-pair {
+    padding: 1.4cqw;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    isolation: isolate;
+}
+#album-macro .album-copy-pair::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-sizing: border-box;
+    border: solid transparent;
+    border-width: 1.3cqw;
+    border-image-source: url('../assets（媒体素材）/建筑说明_内凹圆角浅灰框_20261014.svg');
+    border-image-slice: 72 fill;
+    border-image-width: 1.3cqw;
+    border-image-repeat: stretch;
+    pointer-events: none;
+}
+
+/* 名称区固定在右上安全范围：英文横排在左，中文竖签在右，顶线齐平。 */
+#album-macro .album-title-pair {
+    top: -.5cqw;
+    right: -2.35cqw;
+    width: 17cqw;
+    height: 16.6cqw;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 3.5cqw;
+    grid-template-rows: 16.6cqw;
+    gap: .35cqw;
+    align-items: start;
+}
+#album-macro .album-title-pair .album-title {
+    grid-column: 2;
+    grid-row: 1;
+    width: 3.5cqw;
+    height: 16.6cqw !important;
+    min-height: 0;
+    max-height: 16.6cqw;
+    padding: 1.6cqw .65cqw !important;
+    border: 0;
+    background: url('../assets（媒体素材）/建筑名称_圆耳绿色竖签_20261014.svg') center / 100% 100% no-repeat;
+    clip-path: none;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    white-space: nowrap;
+    font-size: 1.3cqw !important;
+    letter-spacing: .12em;
+    line-height: 1.3;
+    overflow: hidden;
+}
+#album-macro .album-title-pair .album-title::before,
+#album-macro .album-title-pair .album-title::after { display: none; }
+#album-macro .album-title-pair .album-model-subtitle {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    height: 1.9cqw;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-sizing: border-box;
+    display: block;
+    color: #596f5f;
+    font-size: .68cqw;
+    line-height: 1.3;
+    text-align: right;
+    overflow-wrap: normal;
+    overflow: hidden;
+}
+
+/* 斗拱名称横签靠正文左边缘，宽度跟随名称文字，不铺满右栏。 */
+#dougong-info .dougong-title,
+#dougong-info:has(.column-info-footer) .dougong-title {
+    position: relative;
+    isolation: isolate;
+    width: max-content;
+    max-width: 100%;
+    min-height: 0;
+    align-self: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: .75cqw 1.6cqw !important;
+    border: 0;
+    background: transparent;
+    clip-path: none;
+    font-size: 1.52cqw !important;
+    line-height: 1.38;
+    letter-spacing: .03em;
+    white-space: nowrap;
+    overflow: visible;
+}
+#dougong-info .dougong-title::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-sizing: border-box;
+    border: solid transparent;
+    border-width: .75cqw 1.6cqw;
+    border-image-source: url('../assets（媒体素材）/构件名称_圆耳绿色横签_20261014.svg');
+    border-image-slice: 52 110 fill;
+    border-image-width: .75cqw 1.6cqw;
+    border-image-repeat: stretch;
+    pointer-events: none;
+}

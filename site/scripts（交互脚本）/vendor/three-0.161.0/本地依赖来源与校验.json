@@ -1,0 +1,66 @@
+{
+  "version": "0.161.0",
+  "tag": "r161",
+  "files": [
+    {
+      "path": "build/three.module.js",
+      "bytes": 1280747,
+      "sha256": "e7348ab8c7bf7a41f7afc5fe503c20a0ed090d9536aacf1ee975d7aaee24d394",
+      "source": "https://unpkg.com/three@0.161.0/build/three.module.js"
+    },
+    {
+      "path": "examples/jsm/environments/RoomEnvironment.js",
+      "bytes": 3735,
+      "sha256": "e21f41b7ef2016f2984a5d27850b42dffa797a6a194a138e288b06576d765a7b",
+      "source": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/environments/RoomEnvironment.js"
+    },
+    {
+      "path": "examples/jsm/libs/draco/draco_decoder.js",
+      "bytes": 719410,
+      "sha256": "30e4d486fa020737af10e3c56197693e5b904bdc05b8bfa5d7b06751dec6da04",
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/r161/examples/jsm/libs/draco/draco_decoder.js"
+    },
+    {
+      "path": "examples/jsm/libs/draco/draco_decoder.wasm",
+      "bytes": 285747,
+      "sha256": "c55a594e8ffd18426d36b27fea9618af3df5e173640a3e56d46f09d76f0574f2",
+      "source": "https://raw.githubusercontent.com/mrdoob/three.js/r161/examples/jsm/libs/draco/draco_decoder.wasm"
+    },
+    {
+      "path": "examples/jsm/libs/draco/draco_wasm_wrapper.js",
+      "bytes": 58763,
+      "sha256": "e8049906ef3f8f75d3456c22a3f31bfdfe5b5b5bd09ccdec613b9e9a49d554d8",
+      "source": "https://unpkg.com/three@0.161.0/examples/jsm/libs/draco/draco_wasm_wrapper.js"
+    },
+    {
+      "path": "examples/jsm/libs/draco/LICENSE",
+      "bytes": 13898,
+      "sha256": "d3709b0fb4b8a94bbb1d02b8a2e484f258b0d9c5c5a01f940391f3fe662cd1a4",
+      "source": "https://raw.githubusercontent.com/google/draco/1.5.6/LICENSE"
+    },
+    {
+      "path": "examples/jsm/loaders/DRACOLoader.js",
+      "bytes": 13628,
+      "sha256": "65c114ecb7b349cdc59c75b2c92d19cca672a138060dba0f60f64262fa40408c",
+      "source": "https://unpkg.com/three@0.161.0/examples/jsm/loaders/DRACOLoader.js"
+    },
+    {
+      "path": "examples/jsm/loaders/GLTFLoader.js",
+      "bytes": 108522,
+      "sha256": "d073b438e6a07e1359741dd5d6c76c953420cc0d4fd84eb1bdde94315540e6a3",
+      "source": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/loaders/GLTFLoader.js"
+    },
+    {
+      "path": "examples/jsm/utils/BufferGeometryUtils.js",
+      "bytes": 31554,
+      "sha256": "b0c64fe6f3b9907262921b73fafc4ade874c07ba6b4876e164c87a830c2c2113",
+      "source": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/utils/BufferGeometryUtils.js"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454",
+      "source": "https://cdn.jsdelivr.net/npm/three@0.161.0/LICENSE"
+    }
+  ]
+}

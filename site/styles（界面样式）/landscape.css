@@ -1,0 +1,29 @@
+/* 封面保留原纸面；其余UI以用户最新浅秋山湖色整幅铺底，不叠旧底纹和旧淡化层。 */
+:root { --ui-paper-image: url('../assets（媒体素材）/秋山湖色_界面底纹_20261020.png'); }
+.museum-viewport,
+.landscape-paper,
+.intro-film-stage {
+    background-image: var(--ui-paper-image);
+    background-size: 100cqw 56.25cqw;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-blend-mode: normal;
+}
+.landscape-paper { pointer-events: none; }
+.museum-viewport { background-size: 100% 100%; }
+/* 科普册页内的纸面保留原灰色边框与轻薄衬底；整幅画只铺一次，避免山水在分栏重复。 */
+:is(#scene-3) .wojiao-line::before,
+#dougong-workspace-panel .wojiao-line::before {
+    background-color: rgba(245, 237, 218, .16);
+    background-image: none;
+}
+/* 微观册页保留原有双线装饰；内纸按整个画口的尺度衔接底纹，不压缩山水。 */
+#scene-5 .wojiao-line::before {
+    background-image: var(--ui-paper-image);
+    background-size: 100cqw 56.25cqw;
+    background-position: calc(-3cqw - 7px) calc(-3cqw - 7px);
+    background-repeat: no-repeat;
+}
+/* 封面沿用原参考纸面，加载、撕纸与停留阶段均不显露新的桂花山水底纹。 */
+#app.is-reference-cover { background-image: none; background-color: #ede7d8; }
+#app.is-reference-cover .intro-film-stage { background-image: none; }

@@ -1,0 +1,455 @@
+/* 首步云纹从台基旁移动至中央画口，提示放置方向，不接收触控。 */
+#scene-2 .assembly-first-guide {
+    left: 24cqw;
+    top: 44cqw;
+    z-index: 4;
+    gap: .55cqw;
+    font-size: .95cqw;
+    pointer-events: none;
+}
+#scene-2 .assembly-first-guide svg {
+    width: 2.4cqw;
+    height: 2.4cqw;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+#scene-2 .assembly-first-guide.active {
+    animation: assemblyFirstGuide 3.2s ease-in-out infinite;
+}
+#scene-2 .assembly-first-guide[hidden] { display: none; }
+#scene-2 #huanglou-model-stage[data-drag-state="dragging"] .assembly-first-guide { visibility: hidden; }
+@keyframes assemblyFirstGuide {
+    0%, 8% { transform: translate(0, 0); opacity: 0; }
+    18%, 30% { transform: translate(0, 0); opacity: .85; }
+    72%, 82% { transform: translate(30.6cqw, -22.8cqw); opacity: .85; }
+    94%, 100% { transform: translate(30.6cqw, -22.8cqw); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #scene-2 .assembly-first-guide.active {
+        animation: none;
+        opacity: .85;
+        transform: translate(30.6cqw, -22.8cqw);
+    }
+}
+
+/* 第二幕四区布局。尺寸参照用户图三，cqw 始终以展陈画口为基准。 */
+#scene-2 .scene2-info-frame {
+    left: 81.5cqw !important;
+    top: 2.8cqw !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 16.5cqw !important;
+    height: 41.8cqw !important;
+    z-index: 10;
+}
+#scene-2 .scene2-info-content {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: .7cqw 0 1.4cqw;
+    writing-mode: horizontal-tb;
+    text-align: right;
+}
+#scene-2 .scene2-title {
+    position: relative;
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 3.45cqw;
+    padding: .32cqw .8cqw;
+    color: #f4f0e4;
+    background: #637366;
+    border: 1px solid rgba(232, 237, 223, .78);
+    clip-path: polygon(.55cqw 0, calc(100% - .55cqw) 0, 100% .55cqw, 100% calc(100% - .55cqw), calc(100% - .55cqw) 100%, .55cqw 100%, 0 calc(100% - .55cqw), 0 .55cqw);
+    font-size: 1.64cqw;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: .18em;
+}
+#scene-2 .scene2-title::before {
+    content: '';
+    position: absolute;
+    inset: .3cqw;
+    border: 1px solid rgba(241, 237, 226, .68);
+    pointer-events: none;
+}
+#scene-2 .scene2-description {
+    margin-top: 7.5cqw;
+    color: #365943;
+    font-size: 1.39cqw;
+    font-weight: 700;
+    line-height: 1.7;
+    letter-spacing: .015em;
+    writing-mode: horizontal-tb;
+}
+#scene-2 .scene2-description p { margin: 0; }
+#scene-2 .scene2-en {
+    margin-top: 4.5cqw;
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    padding: 0;
+    border: 0;
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: 1.18cqw;
+    line-height: 1.58;
+    color: var(--c-ink-main);
+    letter-spacing: 0 !important;
+    overflow: visible;
+    overflow-wrap: break-word;
+}
+#scene-2 .scene2-en strong { display: block; font-size: 1.18cqw; font-weight: 600; letter-spacing: .035em; }
+#scene-2 .scene2-en p { margin: .9cqw 0 0; }
+
+#scene-2 #huanglou-model-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+#scene-2 #huanglou-model-stage canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    cursor: default;
+}
+#scene-2 #huanglou-model-stage .model-stage-caption {
+    left: 2cqw;
+    top: .9cqw;
+    width: max-content;
+    font-size: 1cqw;
+    white-space: nowrap;
+    z-index: 2;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+#scene-2 #huanglou-model-stage .model-stage-status { display: none !important; }
+#scene-2 #target-huanglou,
+#scene-2 #target-huanglou.model-target,
+#scene-2 #target-huanglou.highlight,
+#scene-2 #target-huanglou.frame-complete {
+    left: 31.3cqw !important;
+    top: 2.8cqw !important;
+    width: 49cqw !important;
+    height: 41.2cqw !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    pointer-events: none !important;
+}
+#scene-2 #target-huanglou::before,
+#scene-2 #target-huanglou::after,
+#scene-2 #target-huanglou > * { display: none !important; }
+
+#scene-2 .assembly-history {
+    position: absolute;
+    left: 3.5cqw;
+    top: 3.9cqw;
+    width: 8.5cqw;
+    height: 46.4cqw;
+    z-index: 2;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+}
+#scene-2 .assembly-rack-panel {
+    position: absolute;
+    left: 2.2cqw;
+    top: 4.2cqw;
+    width: 28.2cqw;
+    height: 46.2cqw;
+    z-index: 0;
+    background: rgba(124, 148, 130, .105) url('../assets（媒体素材）/宋式构件栏_浅绿倭角边框_20260929.svg?v=visual-v2') center / 100% 100% no-repeat;
+    clip-path: polygon(1.8% 0, 98.2% 0, 100% 1.1%, 100% 98.9%, 98.2% 100%, 1.8% 100%, 0 98.9%, 0 1.1%);
+    pointer-events: none;
+}
+#scene-2 .assembly-notes {
+    position: absolute;
+    left: 12.5cqw;
+    top: 3.9cqw;
+    width: 17.4cqw;
+    height: 46.4cqw;
+    z-index: 2;
+    display: flex;
+    flex-direction: column-reverse;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+}
+#scene-2 .assembly-slot-note {
+    flex: 1 1 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .24cqw;
+    padding: .24cqw .35cqw;
+    color: #626e64;
+    text-align: left;
+    writing-mode: horizontal-tb;
+}
+/* 隐藏的说明保留原件行位，完成后仅在自己的空位浮现。 */
+#scene-2 .assembly-slot-note[hidden] { display: flex !important; visibility: hidden; }
+#scene-2 .assembly-slot-note:not([hidden]) { animation: assemblyNoteReveal .55s ease-out both; }
+#scene-2 .assembly-slot-note p { margin: 0; }
+#scene-2 .assembly-slot-note .part-copy-zh { font-size: max(6px, calc(.8cqw - 2px)); line-height: 1.4; letter-spacing: .025em; }
+#scene-2 .assembly-slot-note .part-copy-en { font-family: 'Bodoni Moda', Georgia, serif; font-size: max(5.8px, calc(.78cqw - 2px)); line-height: 1.35; letter-spacing: 0; }
+@keyframes assemblyNoteReveal {
+    from { opacity: 0; transform: translateY(.25cqw); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #scene-2 .assembly-slot-note:not([hidden]) { animation: none; }
+}
+#scene-2 .assembly-history li { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; padding: 0; color: var(--c-ink-light); line-height: 1.5; }
+/* 保留尚未出现的行位，让每一步始终与旁边同组构件水平对齐。 */
+#scene-2 .assembly-history li[hidden] { display: flex !important; visibility: hidden; }
+#scene-2 .assembly-history strong,
+#scene-2 .assembly-history small { display: block; font-weight: 600; white-space: nowrap; }
+#scene-2 .assembly-history strong { color: var(--c-ink-main); font-size: calc(1cqw + 2px); font-weight: 700; }
+#scene-2 .assembly-history small { margin-top: .18cqw; font-family: Georgia, serif; font-size: calc(.8cqw + 2px); font-weight: 600; color: var(--c-ink-main); letter-spacing: -.025em; white-space: normal; }
+#scene-2 .assembly-history li.current strong,
+#scene-2 .assembly-history li.is-current strong { color: #516957; font-weight: 700; }
+#scene-2 .assembly-history li.completed,
+#scene-2 .assembly-history li.is-complete { opacity: 1; }
+
+#scene-2 .assembly-rack {
+    position: absolute;
+    left: 12.5cqw;
+    top: 3.9cqw;
+    width: 17.4cqw;
+    height: 46.4cqw;
+    z-index: 2;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+#scene-2 .assembly-piece {
+    position: relative;
+    flex: 1 1 0;
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: .25cqw;
+    background: transparent;
+    color: var(--c-ink-light);
+    font: inherit;
+    cursor: pointer;
+    touch-action: none;
+    pointer-events: auto;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color .15s, opacity .2s;
+}
+#scene-2 .assembly-piece-viewport {
+    position: absolute;
+    inset: .1cqw .25cqw;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+}
+#scene-2 .assembly-piece > span:not(.assembly-piece-viewport) {
+    display: none;
+}
+#scene-2 .assembly-piece:hover { background: rgba(99, 115, 102, .045); }
+#scene-2 .assembly-piece.current,
+#scene-2 .assembly-piece.is-current,
+#scene-2 .assembly-piece[aria-current="step"] { color: #516957; background: rgba(99, 115, 102, .04); }
+#scene-2 .assembly-piece:active,
+#scene-2 .assembly-piece.dragging,
+#scene-2 .assembly-piece.is-dragging { cursor: grabbing; }
+#scene-2 .assembly-piece:disabled { cursor: default; }
+#scene-2 .assembly-piece.is-placed {
+    visibility: hidden;
+    pointer-events: none;
+}
+#scene-2 .assembly-piece:focus-visible { outline: 1px solid #637366; outline-offset: .15cqw; }
+
+#scene-2 .assembly-build-area {
+    position: absolute;
+    left: 31.3cqw;
+    top: 2.8cqw;
+    width: 49cqw;
+    height: 46.7cqw;
+    z-index: 2;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: hidden;
+    isolation: isolate;
+    touch-action: none;
+    pointer-events: auto;
+    cursor: grab;
+}
+#scene-2 .assembly-build-area:active { cursor: grabbing; }
+#scene-2 .assembly-build-area.is-drop-target .assembly-model-viewport {
+    background: rgba(99, 115, 102, .035);
+    box-shadow: inset 0 0 0 1px rgba(99, 115, 102, .25);
+}
+#scene-2 .assembly-model-viewport {
+    position: absolute;
+    inset: 0 0 1.1cqw;
+    overflow: hidden;
+    contain: layout paint;
+    touch-action: none;
+}
+#scene-2 .assembly-controls {
+    position: absolute;
+    left: 55.8cqw;
+    top: 44.2cqw;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: none;
+    align-items: center;
+    gap: .8cqw;
+    color: var(--c-ink-main);
+    font-size: .9cqw;
+    pointer-events: auto;
+}
+#scene-2 .assembly-controls button {
+    width: max(44px, 2.5cqw);
+    height: max(44px, 2.5cqw);
+    padding: 0;
+    border: 1px solid rgba(99, 115, 102, .32);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.35cqw;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+#scene-2 .assembly-controls button:hover { background: rgba(99, 115, 102, .08); }
+#scene-2 .assembly-controls button:disabled { opacity: .35; cursor: default; }
+#scene-2 .assembly-controls button:focus-visible { outline: 2px solid #637366; outline-offset: .2cqw; }
+#scene-2 .assembly-controls output,
+#scene-2 .assembly-controls span { min-width: 3cqw; text-align: center; font-variant-numeric: tabular-nums; }
+#scene-2 .assembly-feedback {
+    position: absolute;
+    left: 31.3cqw;
+    top: 49.25cqw;
+    width: 49cqw;
+    z-index: 2;
+    color: var(--c-ink-main);
+    font-size: 1.03cqw;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.5;
+    pointer-events: none;
+}
+#scene-2 .assembly-next {
+    --assembly-seal-color: #8E392F;
+    position: absolute;
+    left: 81.5cqw;
+    top: 46.5cqw;
+    width: 16.5cqw;
+    z-index: 2;
+    padding: .75cqw 1.2cqw;
+    border: 1px solid var(--assembly-seal-color);
+    background: rgba(142, 57, 47, .065);
+    color: var(--assembly-seal-color);
+    font: inherit;
+    font-size: .95cqw;
+    font-weight: 700;
+    letter-spacing: .08em;
+    box-shadow: inset 0 0 0 1px var(--assembly-seal-color);
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+    min-height: 44px;
+    touch-action: manipulation;
+    pointer-events: auto;
+    transition: background-color .18s ease, color .18s ease;
+}
+/* 印框和四角回纹全部画在原按钮内部，不改变布局和点击范围。 */
+#scene-2 .assembly-next::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    max-height: calc(4.45cqw - 6px);
+    background: url('../assets（媒体素材）/宋式印框_四角回纹_20260929.svg') center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+#scene-2 .assembly-next:hover { background: rgba(142, 57, 47, .13); }
+#scene-2 .assembly-next:active { background: rgba(142, 57, 47, .2); }
+#scene-2 .assembly-next:focus-visible { outline: 2px solid var(--assembly-seal-color); outline-offset: -4px; }
+#scene-2 .assembly-next[hidden] { display: none; }
+#scene-2 .assembly-drag-preview {
+    position: absolute;
+    z-index: 3;
+    width: 14cqw;
+    height: 9cqw;
+    overflow: hidden;
+    contain: layout paint;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+/* 全局触屏操作：热区不依赖可见文字尺寸，仍沿用纸本界尺样式。 */
+.touch-continue {
+    min-width: 44px;
+    min-height: 44px;
+    padding: .7cqw 1.15cqw;
+    border: 1px solid rgba(99, 115, 102, .4);
+    background: transparent;
+    color: var(--c-ink-main);
+    font: inherit;
+    font-size: .95cqw;
+    line-height: 1.5;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.touch-continue:focus-visible { outline: 2px solid #637366; outline-offset: .2cqw; }
+.touch-continue[hidden] { display: none !important; }
+.wood-part { touch-action: none; }
+.gesture-bar {
+    --gesture-font-size: max(12px, .9cqw);
+    --gesture-en-font-size: .72em;
+    --gesture-font-weight: 400;
+    --gesture-ink-color: #40594d;
+    padding-inline: 2cqw;
+    color: var(--gesture-ink-color);
+}
+.gesture-bar .gesture-text {
+    font-size: var(--gesture-font-size);
+    font-weight: var(--gesture-font-weight);
+    line-height: 1.45;
+    letter-spacing: .035em;
+    text-align: center;
+    color: var(--gesture-ink-color);
+}
+.gesture-bar .gesture-en {
+    font-size: var(--gesture-en-font-size);
+    font-weight: var(--gesture-font-weight);
+    color: var(--gesture-ink-color);
+    letter-spacing: 0;
+}

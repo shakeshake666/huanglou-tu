@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="680" viewBox="0 0 500 680" preserveAspectRatio="none" aria-hidden="true">
+  <title>秋山浅奶油内凹圆角双线说明框</title>
+  <path d="M28 8H472A20 20 0 0 0 492 28V652A20 20 0 0 0 472 672H28A20 20 0 0 0 8 652V28A20 20 0 0 0 28 8Z" fill="#f3eddd" fill-opacity="0.75" stroke="#a48460" stroke-width="1.15"/>
+  <path d="M28 13H472A15 15 0 0 0 487 28V652A15 15 0 0 0 472 667H28A15 15 0 0 0 13 652V28A15 15 0 0 0 28 13Z" fill="none" stroke="#b49a76" stroke-width="0.65"/>
+  <g transform="translate(32 32) scale(0.78)" fill="#bd9e79"><circle cx="-2.4" cy="-2.4" r="2.9"/><circle cx="2.4" cy="-2.4" r="2.9"/><circle cx="-2.4" cy="2.4" r="2.9"/><circle cx="2.4" cy="2.4" r="2.9"/><circle r="1.1" fill="#f3eddd"/></g>
+  <g transform="translate(468 32) scale(0.78)" fill="#bd9e79"><circle cx="-2.4" cy="-2.4" r="2.9"/><circle cx="2.4" cy="-2.4" r="2.9"/><circle cx="-2.4" cy="2.4" r="2.9"/><circle cx="2.4" cy="2.4" r="2.9"/><circle r="1.1" fill="#f3eddd"/></g>
+  <g transform="translate(32 648) scale(0.78)" fill="#bd9e79"><circle cx="-2.4" cy="-2.4" r="2.9"/><circle cx="2.4" cy="-2.4" r="2.9"/><circle cx="-2.4" cy="2.4" r="2.9"/><circle cx="2.4" cy="2.4" r="2.9"/><circle r="1.1" fill="#f3eddd"/></g>
+  <g transform="translate(468 648) scale(0.78)" fill="#bd9e79"><circle cx="-2.4" cy="-2.4" r="2.9"/><circle cx="2.4" cy="-2.4" r="2.9"/><circle cx="-2.4" cy="2.4" r="2.9"/><circle cx="2.4" cy="2.4" r="2.9"/><circle r="1.1" fill="#f3eddd"/></g>
+
+</svg>

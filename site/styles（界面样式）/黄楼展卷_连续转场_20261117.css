@@ -1,0 +1,105 @@
+/* The existing assembly paper stays put; the scroll is a separate rear layer. */
+#app.is-scroll-transition #scene-2 :is(.scene2-info-frame, .assembly-rack-panel, .assembly-history, .assembly-rack, .assembly-notes, .model-stage-caption, .assembly-controls, .assembly-feedback, .assembly-next, .assembly-first-guide),
+#app.is-scroll-transition #global-gesture-bar {
+    opacity: var(--scroll-ui-opacity, 0) !important;
+    pointer-events: none !important;
+}
+#app.is-scroll-revealing #global-gesture-bar { opacity: 1 !important; transition: opacity 1.45s ease; }
+#huanglou-scroll-transition {
+    position: absolute;
+    inset: 0;
+    z-index: 1085;
+    overflow: hidden;
+    pointer-events: none;
+    --scroll-edge: 100%;
+    --scroll-roll-opacity: 0;
+    --scroll-landscape-opacity: 0;
+    --scroll-landscape-edge: 100%;
+    color: #52645a;
+}
+#huanglou-scroll-transition .scroll-content,
+#huanglou-scroll-transition .scroll-original-background,
+#huanglou-scroll-transition .scroll-rear-reveal,
+#huanglou-scroll-transition .scroll-sheet,
+#huanglou-scroll-transition .scroll-landscape,
+#huanglou-scroll-transition .scroll-painted-tower,
+#huanglou-scroll-transition .scroll-rollers,
+#huanglou-scroll-transition .scroll-paper-mist {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: fill;
+}
+#huanglou-scroll-transition .scroll-original-background { z-index: 0; opacity: 0; background-color: var(--c-paper-base); }
+#huanglou-scroll-transition .scroll-rear-reveal { z-index: 2; clip-path: inset(0 0 0 var(--scroll-edge)); }
+#huanglou-scroll-transition .scroll-landscape {
+    z-index: 1;
+    opacity: var(--scroll-landscape-opacity);
+    filter: brightness(1.012);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 93%,
+        var(--scroll-landscape-edge) 93%, var(--scroll-landscape-edge) 14%, 0 14%);
+}
+#huanglou-scroll-transition .scroll-painted-tower {
+    z-index: 3;
+    opacity: 0;
+    transform: none;
+}
+#huanglou-scroll-transition .scroll-rollers { z-index: 2; opacity: var(--scroll-roll-opacity); }
+#huanglou-scroll-transition .scroll-roller {
+    position: absolute;
+    top: 11%;
+    height: 84%;
+    width: 3%;
+    overflow: visible;
+    filter: drop-shadow(.15cqw .25cqw .2cqw rgba(85,70,44,.1));
+}
+#huanglou-scroll-transition .scroll-roller-right { left: 96.6%; transform: translateX(-50%); }
+#huanglou-scroll-transition .scroll-roller-left { left: var(--scroll-edge); transform: translateX(-50%); }
+#huanglou-scroll-transition .scroll-copy {
+    position: absolute;
+    z-index: 4;
+    top: 23%;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 1.35cqw;
+    color: #52645a;
+    font-family: 'Noto Serif SC', 'SimSun', serif;
+    font-size: 1.8cqw;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: .16em;
+}
+#huanglou-scroll-transition .scroll-copy-right { right: 13.4%; }
+#huanglou-scroll-transition .scroll-copy-left { left: 15%; }
+#huanglou-scroll-transition .scroll-copy p {
+    margin: 0;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    white-space: nowrap;
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+}
+#huanglou-scroll-transition .scroll-english {
+    position: absolute;
+    z-index: 4;
+    left: 11%;
+    right: 11%;
+    top: 87.5%;
+    margin: 0;
+    opacity: 0;
+    color: #55665d;
+    font-family: Arial, sans-serif;
+    font-size: 1.06cqw;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+}
+#huanglou-scroll-transition .scroll-paper-mist { z-index: 8; }
+@media (prefers-reduced-motion: reduce) {
+    #app.is-scroll-revealing #global-gesture-bar { transition-duration: .35s; }
+}

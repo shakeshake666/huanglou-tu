@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
+    <path d="M18 3 H982 L997 12 V988 L982 997 H18 L3 988 V12 Z" stroke="#5f806a" stroke-opacity=".96" stroke-width="3.2" vector-effect="non-scaling-stroke"/>
+    <path d="M22 9 H978 L991 16 V984 L978 991 H22 L9 984 V16 Z" stroke="#90aa96" stroke-opacity=".8" stroke-width="1.35" vector-effect="non-scaling-stroke"/>
+    <path d="M18 23 H44 M23 18 V43 M956 23 H982 M977 18 V43 M18 977 H44 M23 957 V982 M956 977 H982 M977 957 V982" stroke="#738f7a" stroke-opacity=".72" stroke-width="1.7" vector-effect="non-scaling-stroke"/>
+  </g>
+</svg>

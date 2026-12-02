@@ -1,0 +1,24 @@
+/* HUANGLOU TU — reference structures rebuilt as smooth SVG paths.
+   Keep glyph timing in CoverTear.paintTitleMasks; CSS does not schedule letters.
+   Load after main.css. Inline the SVG inside .cover-stage. */
+#intro-title .cover-title-vector {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    z-index: 21;
+    overflow: visible;
+    pointer-events: none;
+    opacity: 1;
+    filter: none;
+}
+#intro-title .cover-title-vector-glyph {
+    opacity: 0;
+    filter: none;
+    will-change: opacity, filter;
+}
+#intro-title.tear-cover[data-cover-phase="loading"] .cover-title-vector {
+    visibility: hidden;
+}
+

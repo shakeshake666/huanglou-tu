@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "chapters": [
+    {
+      "index": 0,
+      "id": "dougong_01",
+      "title": "宋式两层出挑斗拱",
+      "titleEn": "Song-style Two-tier Projecting Bracket Set",
+      "structureZh": "两层水平拱与大小斗纵横交叠，逐层扩大承托范围；拱端收削成曲线，为上层小斗提供座面。",
+      "structureEn": "Two tiers of crossing horizontal arms rest on bearing blocks, widening the support above. Their shaped ends provide seats for smaller blocks.",
+      "functionZh": "衔接下方支承与上部梁檐，逐层传递荷载，并支撑向外伸出的屋檐。",
+      "functionEn": "The set connects the support below to the roof structure, transferring loads through its tiers and supporting the projecting eaves.",
+      "locationZh": "柱头承檐 · 位置示意",
+      "locationEn": "Supporting the eaves above a column · Schematic placement"
+    },
+    {
+      "index": 1,
+      "id": "dougong_02",
+      "title": "五铺作重栱出双杪",
+      "titleEn": "Five-puzuo Double-arm Bracket Set with Two Projections",
+      "structureZh": "按来稿名称展示两跳与叠置横栱；模型另含斜向构件，可观察不同方向木件如何交叠承托。",
+      "structureEn": "Presented under its supplied title, this model combines two projections and stacked transverse arms. It also includes inclined members, showing how pieces in different directions support one another.",
+      "functionZh": "以逐层出挑承托檐部，斗与横栱共同衔接支承，把上部荷载传向下方梁柱。",
+      "functionEn": "Successive projections carry the eaves. Bearing blocks and transverse arms link the supports and transfer roof loads toward the beams and columns below.",
+      "locationZh": "檐下承托 · 构造位置示意",
+      "locationEn": "Support beneath the eaves · Schematic placement"
+    },
+    {
+      "index": 2,
+      "id": "dougong_03",
+      "title": "七铺作重栱出四杪（并计心）",
+      "titleEn": "Seven-puzuo Double-arm Bracket Set with Four Projections and Jixin",
+      "structureZh": "华栱连续挑出四跳，称七铺作；各跳设置横栱为计心，横栱上下叠置为重栱，形成层叠支承。",
+      "structureEn": "Four successive hua gong projections define seven puzuo. Transverse arms at each projection form jixin; paired arms create the double-arm arrangement.",
+      "functionZh": "通过连续出挑拓展檐下支承，逐跳横栱衔接两侧斗座，使上部荷载沿层叠构件传向下方支承。",
+      "functionEn": "The projections extend support beneath the eaves. Transverse arms connect bearing seats on either side, carrying loads through the tiers to the support below.",
+      "locationZh": "檐下承托 · 构造位置示意",
+      "locationEn": "Support beneath the eaves · Schematic placement"
+    }
+  ]
+}

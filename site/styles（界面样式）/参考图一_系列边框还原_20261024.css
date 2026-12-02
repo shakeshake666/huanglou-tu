@@ -1,0 +1,87 @@
+/* 用户2026-10-24图一：柔和肩角、宽双线、浅桂花和灰纸。
+   仅替换边框/章签；大标题继续使用已确认的原式圆耳资产。 */
+:is(#scene-3, #scene-4, #scene-5)::after {
+    border-image-source: url('../assets（媒体素材）/整页外框_参考图一深浅双线_20261024.svg');
+    border-image-slice: 40 fill;
+    border-image-width: 2.2cqw;
+}
+/* 纸色只铺在场景背景层；不在高层外框中罩住文字或模型。 */
+:is(#scene-3, #scene-4, #scene-5) > .landscape-paper::after {
+    content: '';
+    position: absolute;
+    inset: 2.45cqw 2.15cqw 1.2cqw;
+    box-sizing: border-box;
+    border: 2.2cqw solid transparent;
+    border-image: url('../assets（媒体素材）/整页内纸_参考图一浅灰衬底_20261024.svg') 40 fill / 2.2cqw / 0 stretch;
+    background: transparent;
+    pointer-events: none;
+}
+/* 图3/4/5对应斗拱搭建：取消贯穿画口和说明区的顶部横线。 */
+#scene-4::before { display: none; }
+
+/* 说明框共用固定端角切片；中心区域按版面伸展，四角不被拉扁。 */
+#album-macro .album-copy-pair::before,
+#album-micro.album-reference-layout .album-copy-pair::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    background: transparent;
+    box-sizing: border-box;
+    border: 1.7cqw solid transparent;
+    border-image-source: url('../assets（媒体素材）/说明框_参考图一柔角桂花_20261024.svg');
+    border-image-slice: 40 fill;
+    border-image-width: 1.7cqw;
+    border-image-repeat: stretch;
+    pointer-events: none;
+}
+#dougong-info-panel > .wojiao-outer::before {
+    background: transparent;
+    border-image-source: url('../assets（媒体素材）/说明框_参考图一柔角桂花_20261024.svg');
+    border-image-slice: 40 fill;
+    border-image-width: 1.7cqw;
+}
+
+/* 同一个不规则残边底章，只有壹/貳/叁字形变化。 */
+:is(#scene-3, #scene-4, #scene-5) .chapter-stamp {
+    background: url('../assets（媒体素材）/章节印章_不规则残边_20261024.svg') center / 100% 100% no-repeat;
+    border: 0;
+    border-radius: 0;
+    clip-path: none;
+    color: #fff9ed;
+    text-shadow: none;
+}
+:is(#scene-3, #scene-4, #scene-5) .chapter-stamp::before,
+:is(#scene-3, #scene-4, #scene-5) .chapter-stamp::after { display: none; }
+
+/* 清除花饰叠层，恢复上下小圆点；文字用纵向flex的交叉轴严格居中。 */
+:is(#scene-3, #scene-4, #scene-5) .chapter-title-vertical.seal-mark {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 1.9cqw 0;
+    text-align: center;
+    text-indent: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    line-height: 1.4;
+}
+:is(#scene-3, #scene-4, #scene-5) .chapter-title-vertical.seal-mark::before {
+    display: block;
+    background: none;
+    box-sizing: border-box;
+    border: solid transparent;
+    border-width: 2.2cqw .78cqw;
+    border-image-source: url('../assets（媒体素材）/章节竖签_参考图一圆点_20261024.svg');
+    border-image-slice: 45 16 fill;
+    border-image-width: 2.2cqw .78cqw;
+    border-image-repeat: stretch;
+}
+:is(#scene-3, #scene-4, #scene-5) .chapter-title-vertical.seal-mark::after {
+    display: none;
+    background: none;
+}

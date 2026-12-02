@@ -1,0 +1,125 @@
+{
+  "assets（媒体素材）/开头最终_工匠补充动作_20261129.mp4": {
+    "bytes": 194900033,
+    "sha256": "07b4aba1fa22604bb931dfe643d51045824397e6571288546276459a537061c3",
+    "parts": [
+      "0d4cbcc958904375/000.part",
+      "0d4cbcc958904375/001.part",
+      "0d4cbcc958904375/002.part",
+      "0d4cbcc958904375/003.part",
+      "0d4cbcc958904375/004.part",
+      "0d4cbcc958904375/005.part",
+      "0d4cbcc958904375/006.part",
+      "0d4cbcc958904375/007.part",
+      "0d4cbcc958904375/008.part",
+      "0d4cbcc958904375/009.part",
+      "0d4cbcc958904375/010.part",
+      "0d4cbcc958904375/011.part",
+      "0d4cbcc958904375/012.part",
+      "0d4cbcc958904375/013.part",
+      "0d4cbcc958904375/014.part",
+      "0d4cbcc958904375/015.part",
+      "0d4cbcc958904375/016.part",
+      "0d4cbcc958904375/017.part",
+      "0d4cbcc958904375/018.part",
+      "0d4cbcc958904375/019.part",
+      "0d4cbcc958904375/020.part",
+      "0d4cbcc958904375/021.part",
+      "0d4cbcc958904375/022.part",
+      "0d4cbcc958904375/023.part",
+      "0d4cbcc958904375/024.part",
+      "0d4cbcc958904375/025.part",
+      "0d4cbcc958904375/026.part",
+      "0d4cbcc958904375/027.part",
+      "0d4cbcc958904375/028.part",
+      "0d4cbcc958904375/029.part",
+      "0d4cbcc958904375/030.part"
+    ]
+  },
+  "assets（媒体素材）/huanglou-foundation.glb": {
+    "bytes": 15216096,
+    "sha256": "8cc772882f512b855ada80a3a83604cd201d0b137c28ea5dd1941b2206896ae2",
+    "parts": [
+      "10701f37db4fc2b9/000.part",
+      "10701f37db4fc2b9/001.part",
+      "10701f37db4fc2b9/002.part"
+    ]
+  },
+  "assets（媒体素材）/song-level-beam-dwelling.glb": {
+    "bytes": 48824056,
+    "sha256": "c6bc526f958b179fe53e8fc80572ea48f9df2a4b13cb311d93ee78c399b90858",
+    "parts": [
+      "1c7363bed8f107bb/000.part",
+      "1c7363bed8f107bb/001.part",
+      "1c7363bed8f107bb/002.part",
+      "1c7363bed8f107bb/003.part",
+      "1c7363bed8f107bb/004.part",
+      "1c7363bed8f107bb/005.part",
+      "1c7363bed8f107bb/006.part",
+      "1c7363bed8f107bb/007.part"
+    ]
+  },
+  "assets（媒体素材）/song-pyramidal-pavilion.glb": {
+    "bytes": 45084572,
+    "sha256": "4e525f01188c46eab098629e385b07a16686fe59bc11229ec1cfb239acb9f312",
+    "parts": [
+      "b1d71348be3425de/000.part",
+      "b1d71348be3425de/001.part",
+      "b1d71348be3425de/002.part",
+      "b1d71348be3425de/003.part",
+      "b1d71348be3425de/004.part",
+      "b1d71348be3425de/005.part",
+      "b1d71348be3425de/006.part",
+      "b1d71348be3425de/007.part"
+    ]
+  },
+  "assets（媒体素材）/song-xieshan-hall.glb": {
+    "bytes": 59836336,
+    "sha256": "f6c5bc71b8e4d62fb9178af55eedb539e62e59416329692eb753d850da5ad68f",
+    "parts": [
+      "a522c042dd76c1ff/000.part",
+      "a522c042dd76c1ff/001.part",
+      "a522c042dd76c1ff/002.part",
+      "a522c042dd76c1ff/003.part",
+      "a522c042dd76c1ff/004.part",
+      "a522c042dd76c1ff/005.part",
+      "a522c042dd76c1ff/006.part",
+      "a522c042dd76c1ff/007.part",
+      "a522c042dd76c1ff/008.part",
+      "a522c042dd76c1ff/009.part"
+    ]
+  },
+  "assets（媒体素材）/宋式几何花栏_20261031.glb": {
+    "bytes": 10657980,
+    "sha256": "736cb5605549eb12d05f9c86f6001802856ccfcf2180b55456f1c2ea7da58df2",
+    "parts": [
+      "86efe00bd72cc45c/000.part",
+      "86efe00bd72cc45c/001.part"
+    ]
+  },
+  "assets（媒体素材）/宋式夯土须弥座_20261031.glb": {
+    "bytes": 10531936,
+    "sha256": "8b8be9772cfa70189832820d6ad274c26293f5dab5acf1d90fcb263c7aad4bb2",
+    "parts": [
+      "75921c809c654f32/000.part",
+      "75921c809c654f32/001.part"
+    ]
+  },
+  "assets（媒体素材）/宋式直棂窗_20261031.glb": {
+    "bytes": 14162020,
+    "sha256": "8cc9de3d7260df381c0e048175a967514086cca0c60b8bf2bc0a39edc3fac1ca",
+    "parts": [
+      "61c365ed2ad4cdcd/000.part",
+      "61c365ed2ad4cdcd/001.part",
+      "61c365ed2ad4cdcd/002.part"
+    ]
+  },
+  "assets（媒体素材）/黄楼搭建后过渡_20261115.mp4": {
+    "bytes": 12568822,
+    "sha256": "3fbee176efac02998503225b9b2edf8de11b995a9bf5c4f814b8754409798c25",
+    "parts": [
+      "125e997ddb0deab2/000.part",
+      "125e997ddb0deab2/001.part"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="864" height="1238" viewBox="0 0 864 1238" preserveAspectRatio="none" aria-hidden="true">
+  <title>浅灰内凹圆角双线说明框</title>
+  <path d="M59 6H805Q835 6 825 38Q858 23 858 57V1181Q858 1215 826 1199Q837 1232 804 1232H60Q27 1232 38 1199Q6 1215 6 1181V57Q6 23 38 38Q27 6 59 6Z" fill="#efebdf" fill-opacity=".72" stroke="#b5aa90" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M61 33H803C803 49 816 61 831 61V1177C815 1177 803 1188 803 1205H61C61 1188 49 1177 33 1177V61C49 61 61 49 61 33Z" fill="none" stroke="#b5aa90" stroke-width="1.4"/>
+</svg>
