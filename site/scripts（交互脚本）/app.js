@@ -639,6 +639,7 @@ const App = {
         document.querySelectorAll('.scene').forEach(el => el.classList.remove('active'));
         document.getElementById(`scene-${num}`).classList.add('active');
         this.currentScene = num;
+        ExhibitScore.enter(num);
     },
 
     // 幕一：筑卷封面以纸色淡雾衔接历史影片。
@@ -671,6 +672,7 @@ const App = {
                 preview: this.coverPreview, signal: coverSignal, onReady: notifyCoverReady, clock
             });
             if (!advance) return;
+            ExhibitScore.fade(.38);
             handoff = await ScrollCover.beginHandoff(introTitle, { signal: coverSignal, clock });
             await this.startIntroFilm({ onOpening: handoff.reveal });
         } catch (error) {
@@ -1173,6 +1175,7 @@ const App = {
                     }
                 };
                 if (page.viewer) {
+                    if (!next && this.currentScene === 5 && !this.previewMode) ExhibitScore.finish(duration - Math.min(800, duration / 4));
                     await page.viewer.finish({ onFade: crossfade });
                     playbackLog.push({ title: page.data.title,
                         timing: JSON.parse(page.el.querySelector('.album-model-space').dataset.playback),

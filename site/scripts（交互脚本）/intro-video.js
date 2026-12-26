@@ -118,6 +118,7 @@ const IntroFilm = (() => {
         });
         const requestPlayback = async () => {
             check();
+            ExhibitScore.silence();
             if (run.finished || video.ended) throw abortError();
             video.muted = false; video.volume = 1;
             stage.dataset.playAttempts = String(++run.attempts);
