@@ -179,13 +179,49 @@ function materialiseGroups(manifest, loadedScenes) {
     return parts;
 }
 
-async function loadSources(manifest) {
+// Warm the browser HTTP cache only. Never decode during playback or retain GLB buffers.
+let warming = false, warmQueue;
+export async function warmNext(signal) {
+    if (warming || signal.aborted) return false;
+    warming = true;
+    try {
+        if (!warmQueue) {
+            const manifest = await readAsset('huanglou-assembly-parts.json', 'json', signal);
+            warmQueue = Object.values(manifest.sources).map(item => item.file);
+        }
+        if (!warmQueue.length) return true;
+        const response = await fetch(assetUrl(warmQueue[0]), { signal, priority: 'low', cache: 'force-cache' });
+        if (!response.ok) return true;
+        await response.arrayBuffer();
+        warmQueue.shift();
+        return !warmQueue.length;
+    } finally { warming = false; }
+}
+
+// Retry transient failures once, but never repeat a cancelled request or a bad model parse.
+async function readAsset(file, type, signal) {
+    for (let attempt = 0; ; attempt++) {
+        try {
+            const response = await fetch(assetUrl(file), { signal, cache: attempt ? 'reload' : 'default' });
+            if (!response.ok) throw Object.assign(new Error(`${file}: HTTP ${response.status}`), { status: response.status });
+            return await response[type]();
+        } catch (error) {
+            if (signal?.aborted || attempt || (error.status && error.status < 500 && ![408,429].includes(error.status))) throw error;
+            await new Promise(resolve => setTimeout(resolve, 600));
+        }
+    }
+}
+
+async function loadSources(manifest, signal) {
     const loader = new GLTFLoader();
     const draco = new DRACOLoader();
     draco.setDecoderPath(new URL('./vendor/three-0.161.0/examples/jsm/libs/draco/', import.meta.url).href);
+    draco.setWorkerLimit(Math.min(4, Math.max(1, Math.floor((navigator.hardwareConcurrency || 4) / 2))));
     loader.setDRACOLoader(draco);
     const entries = await Promise.allSettled(Object.entries(manifest.sources).map(async ([source, details]) => {
-        const gltf = await loader.loadAsync(assetUrl(details.file));
+        const bytes = await readAsset(details.file, 'arrayBuffer', signal);
+        signal?.throwIfAborted();
+        const gltf = await loader.parseAsync(bytes, new URL('.', assetUrl(details.file)).href);
         const expectedIndices = new Set(
             manifest.groups.flatMap((group) => group.members
                 .filter((member) => member.source === source)
@@ -285,14 +321,12 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
     if (!workspace || !target) throw new Error('黄楼拼装容器不可用');
     workspace.querySelectorAll('[data-huanglou-assembly="true"]').forEach((node) => node.remove());
 
-    const manifestResponse = await fetch(assetUrl('huanglou-assembly-parts.json'), { cache: 'no-store', signal });
-    if (!manifestResponse.ok) throw new Error(`拼装清单读取失败（HTTP ${manifestResponse.status}）`);
-    const manifest = await manifestResponse.json();
+    const manifest = await readAsset('huanglou-assembly-parts.json', 'json', signal);
     if (!Array.isArray(manifest.groups) || manifest.groups.length !== 7) {
         throw new Error('拼装清单必须包含完整的七组构件');
     }
 
-    const loadedScenes = await loadSources(manifest);
+    const loadedScenes = await loadSources(manifest, signal);
     if (signal?.aborted) {
         disposeModels([...loadedScenes.values()].flatMap((entry) => [...entry.rootNodes.values()]));
         throw new DOMException('拼装视图已关闭', 'AbortError');
@@ -426,6 +460,7 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
         if (!part) return;
         part.position.set(0, 0, 0);
         currentIndex += 1;
+        invalidate();
         setVisibility();
         updateUi();
         if (currentIndex === manifest.groups.length) onComplete?.();
@@ -448,6 +483,7 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
     };
     const clearDrag = () => {
         const previous = dragState;
+        if (previous) { rackViewports[currentIndex].style.opacity = ''; invalidate(); }
         dragState = null;
         previous?.button.classList.remove('is-dragging');
         if (previous?.button.hasPointerCapture?.(previous.pointerId)) previous.button.releasePointerCapture(previous.pointerId);
@@ -458,6 +494,7 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
     const returnToRack = () => {
         if (!dragState || dragState.phase === 'returning') return;
         dragState.phase = 'returning';
+        invalidate();
         dragState.returnedAt = performance.now();
         dragState.returnX = dragState.x;
         dragState.returnY = dragState.y;
@@ -472,7 +509,9 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
             if (scrollLocked || index !== currentIndex || dragState || activePointers.size || event.button !== 0 || event.isPrimary === false) return;
             dragState = { button, pointerId: event.pointerId, phase: 'dragging', moved: false,
                 startX: event.clientX, startY: event.clientY, x: event.clientX, y: event.clientY };
+            rackViewports[index].style.opacity = '0';
             ui.dragPreview.hidden = false;
+            invalidate();
             movePreview(event.clientX, event.clientY);
             ui.stage.dataset.dragState = 'dragging';
             button.classList.add('is-dragging');
@@ -481,6 +520,7 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
         });
         remove(button, 'pointermove', (event) => {
             if (!dragState || dragState.pointerId !== event.pointerId || dragState.phase !== 'dragging') return;
+            invalidate();
             dragState.x = event.clientX;
             dragState.y = event.clientY;
             dragState.moved ||= Math.hypot(event.clientX - dragState.startX, event.clientY - dragState.startY) >= 6;
@@ -508,6 +548,7 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
 
     const updateZoom = (factor) => {
         if (scrollLocked) return;
+        invalidate();
         cameraState.zoom = clamp(cameraState.zoom * factor, ORBIT_LIMITS.zoomMin, ORBIT_LIMITS.zoomMax);
     };
     remove(ui.controls, 'click', (event) => {
@@ -545,10 +586,12 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
         if (activePointers.size === 2 && cameraState.pinch) {
             const [first, second] = [...activePointers.values()];
             const distance = Math.hypot(first.x - second.x, first.y - second.y);
+            invalidate();
             cameraState.zoom = clamp(cameraState.pinch.zoom * distance / Math.max(1, cameraState.pinch.distance), ORBIT_LIMITS.zoomMin, ORBIT_LIMITS.zoomMax);
             return;
         }
         if (activePointers.size !== 1 || !cameraState.orbit) return;
+        invalidate();
         cameraState.yaw = clamp(cameraState.orbit.yaw - (event.clientX - cameraState.orbit.x) * 0.008, ORBIT_LIMITS.yawMin, ORBIT_LIMITS.yawMax);
         cameraState.pitch = clamp(cameraState.orbit.pitch + (event.clientY - cameraState.orbit.y) * 0.006, ORBIT_LIMITS.pitchMin, ORBIT_LIMITS.pitchMax);
     });
@@ -567,7 +610,18 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
     remove(document, 'visibilitychange', () => { if (document.hidden) cancelInteraction(); });
     remove(ui.next, 'click', () => onNext?.());
 
-    const resizeObserver = new ResizeObserver(resize);
+    // One coalesced frame per interaction; no timer runs on a stationary model.
+    let rendering = true, rackDirty = true;
+    function invalidate() {
+        if (!raf && !disposed && rendering && !document.hidden) raf = requestAnimationFrame(render);
+    }
+    function layoutChanged() { rackDirty = true; invalidate(); }
+    remove(window, 'resize', layoutChanged);
+    remove(document, 'visibilitychange', invalidate);
+    remove(ui.canvas, 'webglcontextrestored', layoutChanged);
+    const resizeObserver = new ResizeObserver(layoutChanged);
+    resizeObserver.observe(ui.modelViewport);
+    resizeObserver.observe(rackViewports[0]);
     resizeObserver.observe(ui.stage);
     setVisibility();
     updateUi();
@@ -587,7 +641,32 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
         renderer.render(viewScene, viewCamera);
     };
     renderer.autoClear = false;
-    let rendering = true;
+    // Cache each fixed-angle thumbnail at its actual pixel size. The drag view stays 3D.
+    const thumbs = rackViewports.map(slot => {
+        const canvas = document.createElement('canvas');
+        canvas.style.cssText = 'width:100%;height:100%;pointer-events:none';
+        slot.appendChild(canvas);
+        return canvas;
+    });
+    const refreshRack = () => {
+        const ratio = renderer.getPixelRatio();
+        rackDirty = false;
+        partViews.forEach((view, i) => {
+            if (i < currentIndex) return;
+            const {width, height} = rackViewports[i].getBoundingClientRect();
+            if (!width || !height) { rackDirty = true; return; }
+            const thumb = thumbs[i];
+            thumb.width = Math.max(1, Math.round(width * ratio));
+            thumb.height = Math.max(1, Math.round(height * ratio));
+            view.fit(width / height);
+            renderer.setViewport(0, 0, width, height);
+            renderer.setScissor(0, 0, width, height);
+            renderer.clear();
+            renderer.render(view.scene, view.camera);
+            thumb.getContext('2d').drawImage(ui.canvas, 0, ui.canvas.height - thumb.height,
+                thumb.width, thumb.height, 0, 0, thumb.width, thumb.height);
+        });
+    };
     const renderFrame = ({ modelOnly = false } = {}) => {
         if (disposed) return;
         if (dragState?.phase === 'returning') {
@@ -600,26 +679,23 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
         }
         resize();
         updateCamera();
+        if (rackDirty && !modelOnly) { renderer.setScissorTest(true); refreshRack(); }
         renderer.setScissorTest(false);
         renderer.clear();
         renderer.setScissorTest(true);
         drawView(ui.modelViewport, scene, camera);
-        if (!modelOnly) partViews.forEach((view, index) => {
-            if (index >= currentIndex && (!dragState || index !== currentIndex)) {
-                drawView(rackViewports[index], view.scene, view.camera, view.fit);
-            }
-        });
         if (!modelOnly && !ui.dragPreview.hidden && partViews[currentIndex]) {
             const view = partViews[currentIndex];
             drawView(ui.dragPreview, view.scene, view.camera, view.fit);
         }
     };
     const render = () => {
+        raf = 0;
         if (disposed || !rendering) return;
         if (!document.hidden) renderFrame();
-        raf = requestAnimationFrame(render);
+        if (dragState?.phase === 'returning') invalidate();
     };
-    render();
+    invalidate();
 
     // Capture and the painting share the full app coordinate system. This camera
     // always belongs to the live, user-rotated GLB assembled above.
@@ -668,7 +744,7 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
                     cameraState.zoom = start.zoom + (1.10 - start.zoom) * t;
                     ui.buildArea.style.left = `${start.left + (25.5 - start.left) * t}cqw`;
                     ui.stage.dataset.alignmentProgress = String(p);
-                    updateCamera();
+                    renderFrame({ modelOnly: true });
                 }, run.signal);
                 if (disposed || run.signal.aborted) throw new DOMException('Alignment cancelled', 'AbortError');
                 renderFrame({ modelOnly: true });
@@ -714,7 +790,7 @@ export async function mountAssembly({ workspace, target, onNext, onComplete, sig
             if (disposed || rendering === enabled) return;
             rendering = enabled;
             if (enabled) render();
-            else cancelAnimationFrame(raf);
+            else { cancelAnimationFrame(raf); raf = 0; }
         },
         dispose() {
             if (disposed) return;

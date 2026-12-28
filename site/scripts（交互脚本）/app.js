@@ -692,8 +692,23 @@ const App = {
         this.filmRun?.abort();
         this.filmRun = new AbortController();
         const signal = this.filmRun.signal;
-        const assemblyPreparation = this.assemblyModule ||= import('./huanglou-assembly.js?v=20261128-natural-walk');
+        // Fetch one file at a time only while the opening film has a healthy buffer.
+        const film = document.getElementById('intro-film');
+        const network = navigator.connection;
+        const assemblyPreparation = this.assemblyModule ||= import('./huanglou-assembly.js?v=20261228-perf');
         assemblyPreparation.catch(() => { if (this.assemblyModule === assemblyPreparation) this.assemblyModule = null; });
+        if (film && !network?.saveData && !/2g|3g/.test(network?.effectiveType || '')) {
+            const warm = async () => {
+                if (film.paused || film.currentTime < 5 || !film.buffered.length) return;
+                const ahead = film.buffered.end(film.buffered.length - 1) - film.currentTime;
+                if (ahead < 8 && film.duration - film.currentTime > ahead + .2) return;
+                try {
+                    const module = await assemblyPreparation;
+                    if (signal.aborted || await module.warmNext(signal)) film.removeEventListener('timeupdate', warm);
+                } catch { film.removeEventListener('timeupdate', warm); }
+            };
+            film.addEventListener('timeupdate', warm, { signal });
+        }
         let outro;
         try {
             const completed = await IntroFilm.play({ signal, clock: CoverTear.visibleTime.bind(CoverTear), onOpening,
@@ -762,7 +777,11 @@ const App = {
     },
 
     async runScene2Model(signal = this.sceneRun.signal) {
-        const { mountAssembly } = await (this.assemblyModule ||= import('./huanglou-assembly.js?v=20261128-natural-walk'));
+        const pending = this.assemblyModule ||= import('./huanglou-assembly.js?v=20261228-perf');
+        const { mountAssembly } = await pending.catch(error => {
+            if (this.assemblyModule === pending) this.assemblyModule = null;
+            throw error;
+        });
         if (signal.aborted) return;
         const view = await mountAssembly({
             workspace: document.getElementById('workspace-huanglou'),
