@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { loadColumnMetadata } from './column-metadata.js?v=20261026-wide-compact';
 export { loadColumnMetadata } from './column-metadata.js?v=20261026-wide-compact';
 import { createPlacementLayer } from './column-placement.js?v=20261026-wide-compact';
-import { planCompactExplosion } from './column-compact-explosion.js?v=20261026-wide-compact';
+import { planCompactExplosion } from './column-compact-explosion.js?v=20261229-spatial1';
 import { GLTFLoader } from './vendor/three-0.161.0/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from './vendor/three-0.161.0/examples/jsm/environments/RoomEnvironment.js';
 
@@ -216,7 +216,7 @@ export async function createColumnAssembly(workspace, { signal, metadata: suppli
         }
         const explosionInput = meshes.map(mesh => ({ id: mesh.name, groupId: mesh.userData.groupId,
             min: mesh.geometry.boundingBox.min.toArray(), max: mesh.geometry.boundingBox.max.toArray() }));
-        const explosionPlan = progressiveAssembly ? planCompactExplosion(explosionInput) : planVerticalExplosion(explosionInput);
+        const explosionPlan = progressiveAssembly ? planCompactExplosion(explosionInput, { chapter: metadata.chapterIndex }) : planVerticalExplosion(explosionInput);
         const offsets = new Map(explosionPlan.groups.map(entry => [entry.id, entry.targetOffset]));
         meshes.forEach(mesh => { mesh.userData.explode = new THREE.Vector3().fromArray(offsets.get(mesh.name)); });
         for (const mesh of meshes) {
@@ -332,7 +332,9 @@ export async function createColumnAssembly(workspace, { signal, metadata: suppli
     }
     function orbitBounds(explosion, nodes = meshes, localCentre = new THREE.Vector3()) {
         let horizontalRadius = 0, verticalExtent = 0;
-        const maximumPitch = Math.PI / 6;
+        // A complete explosion is locked to the authored reading pitch; only
+        // the assembled model can be tilted by hand through the full range.
+        const maximumPitch = progressiveAssembly && explosion === 1 ? Math.abs(explodedPitch) : Math.PI / 6;
         for (const mesh of nodes) {
             const offset = mesh.userData.explode.clone().multiplyScalar(explosion).sub(localCentre);
             const include = (x, y, z) => {
@@ -405,7 +407,12 @@ export async function createColumnAssembly(workspace, { signal, metadata: suppli
         // The envelope covers every yaw and the allowed +/-30-degree pitch;
         // only the deliberate explosion and architectural landing change size.
         const assembledHalf = Math.max(assembledOrbitBounds.verticalExtent, assembledOrbitBounds.horizontalRadius / aspect) / .92;
-        const expandedHalf = Math.max(expandedOrbitBounds.verticalExtent, expandedOrbitBounds.horizontalRadius / aspect) / .92;
+        // During the move from a tilted assembly use the current pitch's
+        // additional depth projection. Convex interpolation bounds every
+        // in-between vertex, while the complete orbit has one constant scale.
+        const tilt = Math.max(0, Math.sin(Math.abs(pitch)) - Math.sin(expandedOrbitBounds.maximumPitch));
+        const expandedHalf = Math.max(expandedOrbitBounds.verticalExtent + tilt * expandedOrbitBounds.horizontalRadius,
+            expandedOrbitBounds.horizontalRadius / aspect) / .92;
         const orbitHalf = assembledHalf + (expandedHalf - assembledHalf) * spread;
         const framing = progressiveAssembly && (phase === 'assembling' || phase === 'assembled') ? assemblyView(aspect, assembledHalf) : null;
         const half = (framing?.half ?? orbitHalf) * (1 - travel) + legacyHalf * travel;

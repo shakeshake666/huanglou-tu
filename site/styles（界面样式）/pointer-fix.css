@@ -1,0 +1,32 @@
+/* Override main.css's universal cursor:none, including nested button labels. */
+html:root, html body { cursor: auto !important; }
+html body * { cursor: inherit !important; }
+body :is(button:enabled, a[href], [role="button"]) { cursor: pointer !important; }
+#scene-2 :is(.assembly-piece:enabled, .assembly-build-area),
+#scene-4 .column-stage[data-phase="assembling"] :is(.column-piece:not(.is-placed), .column-build) {
+    cursor: grab !important;
+}
+#scene-2 :is(.assembly-piece.is-dragging, .assembly-build-area:active),
+#scene-4 .column-stage[data-phase="assembling"] :is(.column-piece.is-dragging, .column-build:active, .column-build.is-drop-target) {
+    cursor: grabbing !important;
+}
+#scene-4 :is(.column-piece-viewport, .column-render-canvas, .column-location-drawing, .column-feedback, .column-location-caption, #guide-dougong) {
+    pointer-events: none;
+}
+#scene-4 .column-build.is-drop-target {
+    border-color: rgba(112, 131, 106, .8);
+    background: rgba(108, 129, 110, .08);
+}
+/* The caption and continue control keep their own line at compact widths. */
+#scene-4 #dougong-info .column-info-current[hidden] { display:none !important; }
+#scene-4 #dougong-info .column-next { min-height:min(44px,3.8cqw); height:auto; }
+#scene-4 .column-stage[data-review="built"] .column-rack { visibility:hidden; }
+#scene-4 .column-stage[data-review="built"] :is(.column-build,.column-feedback,.column-location-caption) { left: 7.3cqw; }
+#scene-4 .column-stage[data-review="built"] .column-build { border-color:transparent; }
+#scene-4 #dougong-info { overflow-y:auto; scrollbar-width:thin; }
+/* Keep bilingual notes within their own one-seventh of the rack at phone and panel widths. */
+#scene-2 .assembly-slot-note .part-copy-zh {font-size:clamp(.68cqw,calc(.8cqw - 2px),.73cqw);line-height:1.27}
+#scene-2 .assembly-slot-note .part-copy-en {font-size:clamp(.66cqw,calc(.78cqw - 2px),.70cqw);line-height:1.26}
+#scene-2 .assembly-next {min-height:min(44px,3.8cqw);height:auto;}
+#scene-2 .assembly-slot-note:first-child {top:-.46cqw}
+#scene-2 .assembly-slot-note:last-child {top:.64cqw}

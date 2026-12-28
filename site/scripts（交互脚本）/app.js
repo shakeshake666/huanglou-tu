@@ -81,21 +81,21 @@ const microData = [
     {
         title: '宋式直棂窗',
         model: '宋式直棂窗_20261031.glb',
-        view: { yaw: Math.PI / 2, elevation: .20, lighting: 'detail' },
+        view: { yaw: Math.PI / 2, elevation: .20, lighting: 'detail', projection: 'perspective' },
         materialPolicy: { minimumRoughness: .65 },
         desc: '【核心结构】通体竖向等距木条，无横向繁复花格，极简竖条栅栏样式。|<br>【两大制式】破子棂窗：棂条截面三角形，尖角朝外、平面朝内，方便糊窗纸；板棂窗：方形平直木条，成本更低。|<br>【配套框架】上下设横框，中间加腰串加固，左右立颊收边，方正简洁。|<br><br>直棂窗是宋代最通用的窗户，分破子棂、板棂两种，只用竖向木条均匀排布，制作简单、通风采光均衡。黄楼、普通民居全都使用这类窗，体现宋代简约务实审美。'
     },
     {
         title: '宋式几何花栏',
         model: '宋式几何花栏_20261031.glb',
-        view: { yaw: Math.PI / 2, elevation: .20, lighting: 'detail' },
-        materialPolicy: { minimumRoughness: .65 },
+        view: { yaw: Math.PI / 2, elevation: .20, lighting: 'detail', projection: 'perspective' },
+        materialPolicy: { minimumRoughness: .65, colourGain: 1.42 },
         desc: '【特征】<br>纹样极简：仅直线万字几何镂空，无冰裂纹、繁复花鸟雕刻，克制素雅。|<br>斗子蜀柱：扶手下方用小型云拱短柱支撑，区别明清直立柱。|<br>尺度纤细：整体木构件偏细，不厚重，适配楼阁二层平座。|<br><br>这种几何花栏宋代名为“钩阑”，是楼阁的防护围栏。栏板采用简洁万字几何镂空，只用直线拼接，制作简单又通透透气；搭配云拱小立柱，黄楼二层回廊全采用同款。'
     },
     {
         title: '宋式夯土须弥基座',
         model: '宋式夯土须弥座_20261031.glb',
-        view: { yaw: Math.PI / 2, elevation: .20, lighting: 'detail', toneMapping: 'aces', exposure: .85 },
+        view: { yaw: Math.PI / 2, elevation: .20, lighting: 'detail', projection: 'perspective', toneMapping: 'aces', exposure: .85 },
         materialPolicy: { minimumRoughness: .65 },
         desc: '【特征】<br>宋代砖作须弥座共13层叠涩层次，中段束腰加高，搭配壸门隔柱分格，仅浅浮雕。|<br>夯土基底核心：底层大面积分层夯土夯实，混杂碎砖瓦隔水，完美呼应黄楼悬挑夯土台基防洪设计。|<br>防水逻辑：多层叠涩逐层向外挑出，雨水顺着分层线脚向外滴落，避免浸泡基座夯土。|<br><br>须弥座是宋代高等级楼阁专用分层基座。我们亲手搭建的黄楼悬挑夯土台基，就是简化版的须弥筑基思路，是临水建筑防洪的基础设计。'
     }
@@ -1100,7 +1100,7 @@ const App = {
         const pages = new Set();
         const playbackLog = [];
         const transitions = [];
-        const cleanup = page => { page.viewer?.dispose(); page.el.remove(); pages.delete(page); };
+        const cleanup = page => { page.removeSkip?.(); page.viewer?.dispose(); page.el.remove(); pages.delete(page); };
         const abort = () => { [...pages].forEach(cleanup); };
         signal.addEventListener('abort', abort, { once: true });
         const prepare = async index => {
@@ -1134,7 +1134,7 @@ const App = {
             pages.add(page);
             if (data.model) {
                 try {
-                    const { createHallViewer } = await import('./hall-viewer.js?v=20261031-detail-models');
+                    const { createHallViewer } = await import('./hall-viewer.js?v=20261229-spatial1');
                     if (signal.aborted) return null;
                     page.viewer = await createHallViewer(el.querySelector('.album-model-space'), {
                         signal, file: data.model, label: data.title,
@@ -1176,10 +1176,51 @@ const App = {
                     this.typeBilingualSynchronized(page.zh, page.en, page.zhText, page.enText, duration, done);
                 });
                 if (signal.aborted) return;
+                // 预加载未完成时也接受点击，等下一页就绪再从本页发起叠化。
+                let skipRequested = false;
+                let skipTurn;
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'album-skip';
+                button.textContent = '跳过';
+                button.setAttribute('aria-label', '跳过' + page.data.title + '的第二圈');
+                button.hidden = true;
+                // The last two glyphs still have their own opacity transitions.
+                // Wait for both without delaying the original second orbit.
+                const lastGlyphs = [page.zh.lastElementChild, page.en.lastElementChild].filter(Boolean);
+                let revealId = 0;
+                const revealSkip = () => {
+                    if (signal.aborted || !button.isConnected) return;
+                    if (lastGlyphs.every(el => Number(getComputedStyle(el).opacity) >= .999)) button.hidden = false;
+                    else revealId = requestAnimationFrame(revealSkip);
+                };
+                revealId = requestAnimationFrame(revealSkip);
+                const requestSkip = event => {
+                    event.stopPropagation();
+                    if (signal.aborted || skipRequested) return;
+                    skipRequested = true;
+                    button.disabled = true;
+                    skipTurn?.();
+                };
+                page.removeSkip = () => {
+                    cancelAnimationFrame(revealId);
+                    button.removeEventListener('click', requestSkip);
+                    button.remove();
+                    page.removeSkip = null;
+                };
+                button.addEventListener('click', requestSkip, { once: true });
+                container.querySelector('.wojiao-inner').appendChild(button);
+
                 const next = await upcoming;
                 if (signal.aborted) return;
+                const finishScore = !next && this.currentScene === 5 && !this.previewMode;
+                let fading = false;
                 const crossfade = () => {
-                    if (signal.aborted) return;
+                    if (signal.aborted || fading) return;
+                    fading = true;
+                    page.removeSkip();
+                    // 跳过末页时撤销待触发的尾奏，并淡出已在播放的配乐。
+                    if (skipRequested && finishScore) ExhibitScore.fade(CROSSFADE_MS / 1000);
                     page.el.classList.remove('show');
                     const transition = { from: page.data.title, to: next?.data.title || null, durationMs: CROSSFADE_MS, time: performance.now(), overlap: Boolean(next) };
                     transitions.push(transition);
@@ -1194,15 +1235,30 @@ const App = {
                     }
                 };
                 if (page.viewer) {
-                    if (!next && this.currentScene === 5 && !this.previewMode) ExhibitScore.finish(duration - Math.min(800, duration / 4));
-                    await page.viewer.finish({ onFade: crossfade });
+                    if (finishScore && !skipRequested) ExhibitScore.finish(duration - Math.min(800, duration / 4));
+                    const finished = page.viewer.finish({ onFade: crossfade });
+                    skipTurn = () => page.viewer.skipTurn();
+                    if (skipRequested) skipTurn();
+                    await finished;
+                    if (signal.aborted) return;
                     playbackLog.push({ title: page.data.title,
                         timing: JSON.parse(page.el.querySelector('.album-model-space').dataset.playback),
                         turnMs: Number(page.el.querySelector('.album-model-space').dataset.rotationDurationMs),
                         englishCharacters: page.en.textContent.length });
                     container.dataset.modelPlaybacks = JSON.stringify(playbackLog);
                 } else {
-                    await this.delay(this.previewMode ? 2200 : 7200);
+                    if (!skipRequested) {
+                        await new Promise(resolve => {
+                            const timer = setTimeout(done, this.previewMode ? 2200 : 7200);
+                            function done() {
+                                clearTimeout(timer);
+                                signal.removeEventListener('abort', done);
+                                resolve();
+                            }
+                            skipTurn = done;
+                            signal.addEventListener('abort', done, { once: true });
+                        });
+                    }
                     if (signal.aborted) return;
                     crossfade();
                     await this.delay(CROSSFADE_MS);
@@ -1215,6 +1271,7 @@ const App = {
                     if (!signal.aborted) onComplete();
                 }
             } catch (error) {
+                page.removeSkip?.();
                 if (!signal.aborted) console.error('建筑形制自动展示失败', error);
             }
         };
@@ -1340,7 +1397,7 @@ const App = {
                 section.querySelector('.en').textContent = copy.en;
             }
             // Keep the description visible even when WebGL or a model request fails.
-            const { createColumnAssembly } = await import('./column-assembly.js?v=20261026-wide-compact');
+            const { createColumnAssembly } = await import('./column-assembly.js?v=20261229-spatial1');
             if (signal.aborted) return;
             await createColumnAssembly(workspace, {
                 signal, metadata, continueHost: infoPanel.querySelector('.column-info-footer'),

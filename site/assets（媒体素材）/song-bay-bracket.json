@@ -1,0 +1,275 @@
+{
+  "chapterIndex": 3,
+  "title": "宋式补间铺作",
+  "titleEn": "Intercolumnar Bracket Set",
+  "construction": {
+    "zh": "一抄两昂六铺作。由栌斗起，横栱、出跳和斜昂逐层相交。",
+    "en": "One projecting arm and two inclined arms interlock above the base block."
+  },
+  "role": {
+    "zh": "置于两柱之间，托住出檐的横材，将荷载传给下方梁枋。",
+    "en": "Between columns, this set supports the eaves and passes their load down to the beams."
+  },
+  "model": "song-bay-bracket.glb",
+  "meshCount": 41,
+  "interactiveGroupCount": 20,
+  "groups": [
+    {
+      "id": "bay_01_group",
+      "order": 0,
+      "name": "栌斗",
+      "nameEn": "Base block",
+      "role": "底部大斗承接上方十字交叠的栱。",
+      "roleEn": "The broad base seats the first crossing.",
+      "nodeNames": [
+        "bay_01"
+      ]
+    },
+    {
+      "id": "bay_02_group",
+      "order": 1,
+      "name": "底层横栱",
+      "nameEn": "Lower cross arm",
+      "role": "横向伸展开来，在两端承斗。",
+      "roleEn": "Its ends carry two blocks.",
+      "nodeNames": [
+        "bay_02"
+      ]
+    },
+    {
+      "id": "bay_03_group",
+      "order": 2,
+      "name": "出跳栱",
+      "nameEn": "Projecting arm",
+      "role": "与横栱交叠，向檐外伸出。",
+      "roleEn": "This arm projects across the first.",
+      "nodeNames": [
+        "bay_03"
+      ]
+    },
+    {
+      "id": "bay_04_group",
+      "order": 3,
+      "name": "下层小斗",
+      "nameEn": "Lower blocks",
+      "role": "五枚小斗分布在交点和四端。",
+      "roleEn": "Five blocks sit at the centre and tips.",
+      "nodeNames": [
+        "bay_04",
+        "bay_05",
+        "bay_06",
+        "bay_07",
+        "bay_08"
+      ]
+    },
+    {
+      "id": "bay_05_group",
+      "order": 4,
+      "name": "长横栱",
+      "nameEn": "Long cross arm",
+      "role": "长栱向两侧展开。",
+      "roleEn": "The long arm spans both sides.",
+      "nodeNames": [
+        "bay_09"
+      ]
+    },
+    {
+      "id": "bay_06_group",
+      "order": 5,
+      "name": "中层交栱",
+      "nameEn": "Crossing arms",
+      "role": "短横栱与纵向栱在斗口处交叠。",
+      "roleEn": "Two arms cross above the lower blocks.",
+      "nodeNames": [
+        "bay_10",
+        "bay_11"
+      ]
+    },
+    {
+      "id": "bay_07_group",
+      "order": 6,
+      "name": "斜向长材",
+      "nameEn": "Inclined member",
+      "role": "从侧面可见斜材穿过栱层。",
+      "roleEn": "Viewed from the side, the timber rises through the tiers.",
+      "nodeNames": [
+        "bay_20"
+      ]
+    },
+    {
+      "id": "bay_08_group",
+      "order": 7,
+      "name": "斜材小斗",
+      "nameEn": "Inclined seat",
+      "role": "承接斜材的外端。",
+      "roleEn": "This block seats the projecting ends.",
+      "nodeNames": [
+        "bay_12"
+      ]
+    },
+    {
+      "id": "bay_09_group",
+      "order": 8,
+      "name": "中层小斗",
+      "nameEn": "Middle blocks",
+      "role": "各处斗口为上一层横栱留出支点。",
+      "roleEn": "The notches receive the next arms.",
+      "nodeNames": [
+        "bay_14",
+        "bay_15",
+        "bay_16",
+        "bay_17",
+        "bay_18",
+        "bay_19"
+      ]
+    },
+    {
+      "id": "bay_10_group",
+      "order": 9,
+      "name": "中层横材",
+      "nameEn": "Middle crosspieces",
+      "role": "三道横材从内至外排列。",
+      "roleEn": "Three timbers span the middle tier.",
+      "nodeNames": [
+        "bay_22",
+        "bay_23",
+        "bay_24"
+      ]
+    },
+    {
+      "id": "bay_11_group",
+      "order": 10,
+      "name": "内纵材",
+      "nameEn": "Inner timber",
+      "role": "顺着出檐方向与横材相交。",
+      "roleEn": "This timber intersects the crosspieces.",
+      "nodeNames": [
+        "bay_26"
+      ]
+    },
+    {
+      "id": "bay_12_group",
+      "order": 11,
+      "name": "斜向短材",
+      "nameEn": "Short incline",
+      "role": "较短的斜材与长材层叠。",
+      "roleEn": "A shorter incline overlaps the longer one.",
+      "nodeNames": [
+        "bay_30"
+      ]
+    },
+    {
+      "id": "bay_13_group",
+      "order": 12,
+      "name": "贯穿斜材",
+      "nameEn": "Through member",
+      "role": "长斜材从外端一直延伸至后部。",
+      "roleEn": "The long diagonal reaches from front to back.",
+      "nodeNames": [
+        "bay_39"
+      ]
+    },
+    {
+      "id": "bay_14_group",
+      "order": 13,
+      "name": "外端小斗",
+      "nameEn": "Outer seat",
+      "role": "斜材前端承起小斗。",
+      "roleEn": "The diagonal supports this block.",
+      "nodeNames": [
+        "bay_13"
+      ]
+    },
+    {
+      "id": "bay_15_group",
+      "order": 14,
+      "name": "外端交栱",
+      "nameEn": "Outer crossing",
+      "role": "横向与纵向构件交会在外端小斗上。",
+      "roleEn": "Two outer arms meet over the block.",
+      "nodeNames": [
+        "bay_21",
+        "bay_25"
+      ]
+    },
+    {
+      "id": "bay_16_group",
+      "order": 15,
+      "name": "外排小斗",
+      "nameEn": "Outer blocks",
+      "role": "三枚小斗托起外排横材。",
+      "roleEn": "Three blocks support an outer crosspiece.",
+      "nodeNames": [
+        "bay_27",
+        "bay_28",
+        "bay_29"
+      ]
+    },
+    {
+      "id": "bay_17_group",
+      "order": 16,
+      "name": "上层小斗",
+      "nameEn": "Upper blocks",
+      "role": "上层各斗把横材与下层栱件相接。",
+      "roleEn": "Blocks join the top row to the arms below.",
+      "nodeNames": [
+        "bay_31",
+        "bay_32",
+        "bay_33",
+        "bay_34",
+        "bay_35"
+      ]
+    },
+    {
+      "id": "bay_18_group",
+      "order": 17,
+      "name": "上层横材",
+      "nameEn": "Upper crosspieces",
+      "role": "三道横材分列于不同的承托点上。",
+      "roleEn": "Three timbers span the upper bearings.",
+      "nodeNames": [
+        "bay_36",
+        "bay_37",
+        "bay_38"
+      ]
+    },
+    {
+      "id": "bay_19_group",
+      "order": 18,
+      "name": "上端小斗",
+      "nameEn": "Top block",
+      "role": "位于斜材上端，承接最上方的横材。",
+      "roleEn": "This block seats the highest crosspiece.",
+      "nodeNames": [
+        "bay_40"
+      ]
+    },
+    {
+      "id": "bay_20_group",
+      "order": 19,
+      "name": "顶层横材",
+      "nameEn": "Top crosspiece",
+      "role": "最后一根横材在高处收束整组铺作。",
+      "roleEn": "The final crosspiece crowns the set.",
+      "nodeNames": [
+        "bay_41"
+      ]
+    }
+  ],
+  "location": {
+    "standalone": true,
+    "zh": "补间铺作 · 一抄两昂六铺作",
+    "en": "Intercolumnar bracket set",
+    "registration": {
+      "validation": {
+        "physicalMeshCount": 41,
+        "triangles": 6152
+      }
+    }
+  },
+  "materialDisplay": {
+    "removeInvalidNormalMap": true,
+    "colourGain": 1.4,
+    "metalness": 0
+  }
+}

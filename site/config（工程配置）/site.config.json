@@ -25,11 +25,17 @@
     "assets（媒体素材）/huanglou-lower.glb",
     "assets（媒体素材）/huanglou-middle.glb",
     "assets（媒体素材）/huanglou-upper.glb",
-    "assets（媒体素材）/song-xieshan-hall.glb",
-    "assets（媒体素材）/song-level-beam-dwelling.glb",
+    "assets（媒体素材）/song-bay-bracket.glb",
     "assets（媒体素材）/song-column-bracket.glb",
+    "assets（媒体素材）/song-level-beam-dwelling.glb",
+    "assets（媒体素材）/song-pyramidal-pavilion.glb",
+    "assets（媒体素材）/song-xieshan-hall.glb",
+    "assets（媒体素材）/七铺作重栱出四杪_20261024.glb",
     "assets（媒体素材）/五铺作重栱出双杪_20261024.glb",
-    "assets（媒体素材）/七铺作重栱出四杪_20261024.glb"
+    "assets（媒体素材）/宋式几何花栏_20261031.glb",
+    "assets（媒体素材）/宋式单杪单下昂五铺作_20261008.glb",
+    "assets（媒体素材）/宋式夯土须弥座_20261031.glb",
+    "assets（媒体素材）/宋式直棂窗_20261031.glb"
   ],
   "publicRepository": "https://github.com/shakeshake666/huanglou-tu",
   "publicSite": "https://shakeshake666.github.io/huanglou-tu/",
@@ -53,34 +59,51 @@
     "updatedAt": "2026-11-12"
   },
   "introVideo": {
-    "path": "assets（媒体素材）/开头最终_工匠补充动作_20261129.mp4",
+    "path": "assets（媒体素材）/intro-web.mp4",
+    "source": "工匠动作修订版 · 网页视频",
     "pixelSize": [
-      2552,
-      1434
+      1280,
+      720
     ],
     "durationSeconds": 75.333333,
     "videoDurationSeconds": 75.333333,
-    "audioDurationSeconds": 75.32,
     "frameRate": 30,
     "frameCount": 2260,
     "codec": "H.264 / yuv420p / BT.709",
-    "audio": "AAC-LC stereo 44100 Hz，原音流直拷",
-    "audioSha256": "f36ab0dd1149040f108700941b07dcc48cf86c072d6e6f2dcb4af28ef12a5559",
-    "bytes": 194900033,
-    "sha256": "07b4aba1fa22604bb931dfe643d51045824397e6571288546276459a537061c3",
-    "qualityRule": "五位搬运者使用独立的支撑脚、摆动脚和各自的近远脚落点，交替向前负重迈步，木梁平稳前移。 左侧屋瓦、右侧扶梁和屋檐旁蹲姿工匠均有独立动作。",
+    "audio": "AAC",
+    "bytes": 30754135,
+    "sha256": "765e2ad8582b625db165b7f4758bf46a775063038362c9c330d15336ecda7c68",
+    "qualityRule": "网页轻量片头；工匠动作修订版。",
     "display": "原生 video 以 contain 显示完整画面，使用修订片中的字幕与原音流。",
     "browserDisplaySize": [
-      2552,
-      1434
+      1280,
+      720
     ],
     "transition": "片内黑场及工匠段至片尾提示的淡入淡出按原剪辑节奏。首片自然播完后，以浅宣纸色薄雾进入黄楼营造。",
     "closingMistColor": "#efe7d6",
     "soundRule": "播放原声muted=false、volume=1；ended或离场立即pause、volume=0、移除src并load，取消旧轮重试。",
     "autoplayRule": "保留有声自动播放重试；浏览器须允许本站有声autoplay。",
-    "sourceRule": "媒体地址只从本配置对应片段读取；片长以原生ended为准，不用固定秒数提前结束。",
+    "sourceRule": "片头优先使用本地 intro-web.mp4，片长以 ended 事件为准。",
     "nextScene": 2,
-    "updatedAt": "2026-11-29"
+    "updatedAt": "2026-12-29"
+  },
+  "assemblyTransitionVideo": {
+    "path": "assets（媒体素材）/黄楼搭建后过渡_20261115.mp4",
+    "pixelSize": [
+      2560,
+      1440
+    ],
+    "durationSeconds": 10.266667,
+    "frameRate": 30,
+    "codec": "H.264 High / yuv420p / BT.709",
+    "audio": "AAC-LC stereo",
+    "bytes": 12568822,
+    "sha256": "3fbee176efac02998503225b9b2edf8de11b995a9bf5c4f814b8754409798c25",
+    "edit": "保留源片 4.400–14.667 秒的展卷和双语引导，减淡红金及山水暗部，片尾融入原界面底图。",
+    "transition": "七组构件搭建完成并点击后，从当前画面叠化入片；完整播放结束，保留末帧直到建筑图录首个模型就绪，再叠化揭开。",
+    "nextScene": 3,
+    "updatedAt": "2026-11-15",
+    "usage": "原始运动轨迹参考，生产流程不再加载或播放；使用assemblyScrollTransition实时展卷。"
   },
   "endingVideo": {
     "path": "assets（媒体素材）/黄楼图_最终版结尾_20261008.mp4",
@@ -149,11 +172,19 @@
       "model": "assets（媒体素材）/七铺作重栱出四杪_20261024.glb",
       "physicalParts": 60,
       "interactiveSteps": 19
+    },
+    {
+      "index": 3,
+      "metadata": "assets（媒体素材）/song-bay-bracket.json",
+      "model": "assets（媒体素材）/song-bay-bracket.glb",
+      "physicalParts": 41,
+      "interactiveSteps": 20
     }
   ],
   "dougongContent": "assets（媒体素材）/斗拱三章_科普内容_20261024.json",
   "assemblyScrollTransition": {
     "type": "live-model-to-painted-scroll",
+    "referenceOnlyVideo": "assets（媒体素材）/黄楼搭建后过渡_20261115.mp4",
     "background": "river mist and blossom scroll landscape",
     "canonicalPose": {
       "yaw": -0.3,
@@ -164,25 +195,7 @@
     "towerAsset": "assets（媒体素材）/黄楼展卷_工笔楼体_正面偏左_20261127.png",
     "landscapeAsset": "assets（媒体素材）/黄楼展卷_江雾与花枝_20261127.png",
     "nextScene": 3,
-    "updatedAt": "2026-11-27",
-    "referenceOnlyVideo": "assets（媒体素材）/黄楼搭建后过渡_20261115.mp4"
+    "updatedAt": "2026-11-27"
   },
-  "assemblyTransitionVideo": {
-    "path": "assets（媒体素材）/黄楼搭建后过渡_20261115.mp4",
-    "pixelSize": [
-      2560,
-      1440
-    ],
-    "durationSeconds": 10.266667,
-    "frameRate": 30,
-    "codec": "H.264 High / yuv420p / BT.709",
-    "audio": "AAC-LC stereo",
-    "bytes": 12568822,
-    "sha256": "3fbee176efac02998503225b9b2edf8de11b995a9bf5c4f814b8754409798c25",
-    "edit": "保留源片 4.400–14.667 秒的展卷和双语引导，减淡红金及山水暗部，片尾融入原界面底图。",
-    "transition": "七组构件搭建完成并点击后，从当前画面叠化入片；完整播放结束，保留末帧直到建筑图录首个模型就绪，再叠化揭开。",
-    "nextScene": 3,
-    "updatedAt": "2026-11-15",
-    "usage": "原始运动轨迹参考，生产流程不再加载或播放；使用assemblyScrollTransition实时展卷。"
-  }
+  "modelCatalog": "models.html"
 }

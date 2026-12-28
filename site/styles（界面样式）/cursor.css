@@ -1,0 +1,12 @@
+/* Override main.css's universal cursor:none, including nested button labels. */
+html:root, html body { cursor: auto !important; }
+html body * { cursor: inherit !important; }
+body :is(button:enabled, a[href], [role="button"]) { cursor: pointer !important; }
+#scene-2 :is(.assembly-piece:enabled, .assembly-build-area),
+#scene-4 .column-stage[data-phase="assembling"] :is(.column-piece:not(.is-placed), .column-build) {
+    cursor: grab !important;
+}
+#scene-2 :is(.assembly-piece.is-dragging, .assembly-build-area:active),
+#scene-4 .column-stage[data-phase="assembling"] :is(.column-piece.is-dragging, .column-build:active, .column-build.is-drop-target) {
+    cursor: grabbing !important;
+}

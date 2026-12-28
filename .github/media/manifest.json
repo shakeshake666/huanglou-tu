@@ -1,41 +1,4 @@
 {
-  "assets（媒体素材）/开头最终_工匠补充动作_20261129.mp4": {
-    "bytes": 194900033,
-    "sha256": "07b4aba1fa22604bb931dfe643d51045824397e6571288546276459a537061c3",
-    "parts": [
-      "0d4cbcc958904375/000.part",
-      "0d4cbcc958904375/001.part",
-      "0d4cbcc958904375/002.part",
-      "0d4cbcc958904375/003.part",
-      "0d4cbcc958904375/004.part",
-      "0d4cbcc958904375/005.part",
-      "0d4cbcc958904375/006.part",
-      "0d4cbcc958904375/007.part",
-      "0d4cbcc958904375/008.part",
-      "0d4cbcc958904375/009.part",
-      "0d4cbcc958904375/010.part",
-      "0d4cbcc958904375/011.part",
-      "0d4cbcc958904375/012.part",
-      "0d4cbcc958904375/013.part",
-      "0d4cbcc958904375/014.part",
-      "0d4cbcc958904375/015.part",
-      "0d4cbcc958904375/016.part",
-      "0d4cbcc958904375/017.part",
-      "0d4cbcc958904375/018.part",
-      "0d4cbcc958904375/019.part",
-      "0d4cbcc958904375/020.part",
-      "0d4cbcc958904375/021.part",
-      "0d4cbcc958904375/022.part",
-      "0d4cbcc958904375/023.part",
-      "0d4cbcc958904375/024.part",
-      "0d4cbcc958904375/025.part",
-      "0d4cbcc958904375/026.part",
-      "0d4cbcc958904375/027.part",
-      "0d4cbcc958904375/028.part",
-      "0d4cbcc958904375/029.part",
-      "0d4cbcc958904375/030.part"
-    ]
-  },
   "assets（媒体素材）/huanglou-foundation.glb": {
     "bytes": 15216096,
     "sha256": "8cc772882f512b855ada80a3a83604cd201d0b137c28ea5dd1941b2206896ae2",
@@ -45,9 +8,20 @@
       "10701f37db4fc2b9/002.part"
     ]
   },
+  "assets（媒体素材）/intro-web.mp4": {
+    "bytes": 30754135,
+    "sha256": "765e2ad8582b625db165b7f4758bf46a775063038362c9c330d15336ecda7c68",
+    "parts": [
+      "d1b82542594f5c71/000.part",
+      "d1b82542594f5c71/001.part",
+      "d1b82542594f5c71/002.part",
+      "d1b82542594f5c71/003.part",
+      "d1b82542594f5c71/004.part"
+    ]
+  },
   "assets（媒体素材）/song-level-beam-dwelling.glb": {
-    "bytes": 48824056,
-    "sha256": "c6bc526f958b179fe53e8fc80572ea48f9df2a4b13cb311d93ee78c399b90858",
+    "bytes": 48817824,
+    "sha256": "0f4ceb2867f24b4ec380af38165514572ef699d44b116af5665ab1fffd179d24",
     "parts": [
       "1c7363bed8f107bb/000.part",
       "1c7363bed8f107bb/001.part",
@@ -60,8 +34,8 @@
     ]
   },
   "assets（媒体素材）/song-pyramidal-pavilion.glb": {
-    "bytes": 45084572,
-    "sha256": "4e525f01188c46eab098629e385b07a16686fe59bc11229ec1cfb239acb9f312",
+    "bytes": 45075592,
+    "sha256": "62525bb21cdc75fe51c2bb58b6089a192faa7c5f7acbd1b51ed5ca699b5df5a5",
     "parts": [
       "b1d71348be3425de/000.part",
       "b1d71348be3425de/001.part",
@@ -74,8 +48,8 @@
     ]
   },
   "assets（媒体素材）/song-xieshan-hall.glb": {
-    "bytes": 59836336,
-    "sha256": "f6c5bc71b8e4d62fb9178af55eedb539e62e59416329692eb753d850da5ad68f",
+    "bytes": 59836224,
+    "sha256": "fc4e5b21fa2ba162cfffccc1ede1c18b4e98c7d5dbf4b8cc50a476dbb6863adb",
     "parts": [
       "a522c042dd76c1ff/000.part",
       "a522c042dd76c1ff/001.part",
@@ -90,24 +64,25 @@
     ]
   },
   "assets（媒体素材）/宋式几何花栏_20261031.glb": {
-    "bytes": 10657980,
-    "sha256": "736cb5605549eb12d05f9c86f6001802856ccfcf2180b55456f1c2ea7da58df2",
+    "bytes": 11024964,
+    "sha256": "8e8090840fc0efc3b77327a6e47a3c3ba5966a78a14cc162aec58e1dd187060e",
     "parts": [
       "86efe00bd72cc45c/000.part",
       "86efe00bd72cc45c/001.part"
     ]
   },
   "assets（媒体素材）/宋式夯土须弥座_20261031.glb": {
-    "bytes": 10531936,
-    "sha256": "8b8be9772cfa70189832820d6ad274c26293f5dab5acf1d90fcb263c7aad4bb2",
+    "bytes": 14810104,
+    "sha256": "794287f4aa7516cc9a6faf16d0512171a4799d77c16d03e80fa9b2cd2013f338",
     "parts": [
       "75921c809c654f32/000.part",
-      "75921c809c654f32/001.part"
+      "75921c809c654f32/001.part",
+      "75921c809c654f32/002.part"
     ]
   },
   "assets（媒体素材）/宋式直棂窗_20261031.glb": {
-    "bytes": 14162020,
-    "sha256": "8cc9de3d7260df381c0e048175a967514086cca0c60b8bf2bc0a39edc3fac1ca",
+    "bytes": 15428952,
+    "sha256": "e195fab386bf8bd65296b0b00c14a17ebd43e9ca8e15afd58c567d56982d75ef",
     "parts": [
       "61c365ed2ad4cdcd/000.part",
       "61c365ed2ad4cdcd/001.part",

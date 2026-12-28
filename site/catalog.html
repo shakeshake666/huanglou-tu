@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄楼图 Huanglou Tu｜宋式营造数字展陈</title>
+    <script src="scripts（交互脚本）/vendor/tailwindcss-3.4.17.js"></script>
+    <script type="importmap">{"imports": {"three": "./scripts（交互脚本）/vendor/three-0.161.0/build/three.module.js", "./scripts（交互脚本）/column-metadata.js?v=20261024-three-chapters": "./scripts（交互脚本）/catalog-metadata.js", "./scripts（交互脚本）/column-assembly.js?v=20261229-spatial1": "./scripts（交互脚本）/catalog-column.js?v=20261229-spatial1"}}</script>
+    <link href="styles（界面样式）/字体_原版声明.css?v=20261014-local-font-css" rel="stylesheet">
+    <link rel="stylesheet" href="styles（界面样式）/main.css?v=20260930-round-seal-label">
+    <link rel="stylesheet" href="styles（界面样式）/assembly.css?v=20261023-note-contrast-v2">
+    <link rel="stylesheet" href="styles（界面样式）/landscape.css?v=20261020-autumn-unified">
+    <link rel="stylesheet" href="styles（界面样式）/dougong.css?v=20261008-new-dougong">
+    <link rel="stylesheet" href="styles（界面样式）/intro-video.css?v=20261115-crafts-paper">
+    <link rel="stylesheet" href="styles（界面样式）/封面英文_矢量字形.css?v=20261008-green-title">
+    <link rel="stylesheet" href="styles（界面样式）/黄楼营造_参考边框.css?v=20261014-round-continue">
+    <link rel="stylesheet" href="styles（界面样式）/英文正文_无衬线.css?v=20261013-body-sans">
+    <link rel="stylesheet" href="styles（界面样式）/图录与斗拱_纸面题签.css?v=20261019-osmanthus-paper">
+    <link rel="stylesheet" href="styles（界面样式）/秋山黄褐_统一界面.css?v=20261020-assembly-original-frame">
+    <link rel="stylesheet" href="styles（界面样式）/斗拱三章_边框统一_20261024.css?v=20261024-parallel-frames">
+    <link rel="stylesheet" href="styles（界面样式）/大标题_原式圆耳统一_20261024.css?v=20261024-original-title">
+    <link rel="stylesheet" href="styles（界面样式）/细部图录_共用册页_20261024.css?v=20261024-reference-layout">
+    <link rel="stylesheet" href="styles（界面样式）/参考图一_系列边框还原_20261024.css?v=20261024-reference-layout">
+    <link rel="stylesheet" href="styles（界面样式）/外框与托盘_细化修正_20261025.css?v=20261025-separated-parts">
+    <link rel="stylesheet" href="styles（界面样式）/斗拱落位_透明原图叠合_20261025.css?v=20261026-wide-compact">
+    <link rel="stylesheet" href="styles（界面样式）/斗拱搭建区_右下扩展_20261025.css?v=20261025-expanded-build-region">
+    <link rel="stylesheet" href="styles（界面样式）/轻触启幕_桂花叠化_20261031.css?v=20261112-osmanthus-cover">
+    <link rel="stylesheet" href="styles（界面样式）/筑卷封面原图_20261112.css?v=20261112-zhujuan-title-clean">
+    <link rel="stylesheet" href="styles（界面样式）/黄楼展卷_连续转场_20261117.css?v=20261128-natural-walk">
+    <link rel="stylesheet" href="styles（界面样式）/cursor.css">
+    <link rel="stylesheet" href="styles（界面样式）/album-skip.css?v=20261229-spatial1">
+</head>
+<body>
+
+    <div class="museum-viewport is-start-screen" id="app">
+        <!-- 手动启幕：片尾回到此页等待，原有封面与后续六幕保持顺序。 -->
+        <div id="scene-0" class="scene active start-screen" data-phase="waiting" aria-label="黄楼图，轻触开始">
+            <div id="start-screen-art">
+                <img class="start-screen-image" id="start-screen-plate" src="assets（媒体素材）/轻触启幕_净底_20261031.png" alt="" aria-hidden="true" fetchpriority="high">
+                <canvas class="start-screen-image" id="start-screen-landscape" aria-hidden="true" hidden></canvas>
+                <button id="start-screen-button" type="button" aria-label="轻触开始，播放黄楼图开场动画。Tap to start.">
+                    <span id="start-screen-label"><i class="start-ornament" aria-hidden="true"></i><span>轻触开始</span><span aria-hidden="true">·</span><span class="start-english" lang="en">TAP TO START</span><i class="start-ornament" aria-hidden="true"></i></span>
+                </button>
+            </div>
+        </div>
+        <!-- 统一高级肌理层 -->
+        <!-- 底部全局手势指引栏 -->
+        <div class="gesture-bar" id="global-gesture-bar">
+            <div class="gesture-text" id="gesture-content"><span class="gesture-item">初始化 <span class="gesture-en">Initializing</span></span></div>
+        </div>
+
+        <!-- 幕一：撕纸封面、自然薄雾与原声视频 -->
+        <div id="scene-1" class="scene">
+            <div id="intro-film-stage" class="intro-film-stage" data-phase="idle">
+                <video id="intro-film" preload="auto" playsinline disablepictureinpicture disableremoteplayback aria-label="黄楼图最终版开头视频"></video>
+                <canvas id="intro-film-canvas" aria-hidden="true" hidden></canvas>
+                <div id="film-mist" class="film-mist" aria-hidden="true" hidden>
+                    <canvas id="film-mist-canvas"></canvas>
+                </div>
+            </div>
+
+            <!-- 筑卷封面：固定花枝与三层景物分别绘制。 -->
+            <div id="intro-title" class="scroll-cover" data-cover-phase="loading" aria-label="黄楼筑卷 · HUANGLOU ZHUJUAN">
+                <svg class="scroll-cover-filter" width="0" height="0" aria-hidden="true">
+                    <filter id="scroll-cover-paper-tone" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+                        <feColorMatrix type="matrix" values="
+                            .80713 .13703 .01383 0 0
+                            .04252 .94304 .01444 0 .018
+                            .04252 .14304 .81444 0 .038
+                            0 0 0 1 0"/>
+                    </filter>
+                </svg>
+                <div class="scroll-cover-stage" id="scroll-cover-stage">
+                    <canvas class="scroll-cover-layer" id="scroll-cover-paper" aria-hidden="true"></canvas>
+                    <img id="scroll-cover-paper-source" src="assets（媒体素材）/筑卷封面_原图纸面_20261112.png" alt="" hidden>
+                    <img id="scroll-cover-repair" src="assets（媒体素材）/筑卷封面_新画桃花修复_20261112.png" alt="" hidden>
+                    <img id="scroll-cover-original" src="assets（媒体素材）/筑卷封面_新画原图_20261112.png" alt="" hidden>
+                    <canvas class="scroll-cover-layer scroll-cover-reveal" id="scroll-cover-foreground" aria-hidden="true"></canvas>
+                    <canvas class="scroll-cover-layer scroll-cover-reveal" id="scroll-cover-midground" aria-hidden="true"></canvas>
+                    <canvas class="scroll-cover-layer scroll-cover-reveal" id="scroll-cover-distance" aria-hidden="true"></canvas>
+                    <canvas class="scroll-cover-layer" id="scroll-cover-lettering" aria-hidden="true"></canvas>
+                    <canvas class="scroll-cover-layer" id="scroll-cover-reference" aria-hidden="true"></canvas>
+                    <div id="scroll-cover-english-line" aria-hidden="true"></div>
+                    <div class="scroll-cover-layer scroll-cover-branch" id="scroll-cover-branch-left" aria-hidden="true">
+                        <img src="assets（媒体素材）/轻触启幕_桂花淡彩_20261031.png" alt="">
+                    </div>
+                    <div class="scroll-cover-layer scroll-cover-branch" id="scroll-cover-branch-right" aria-hidden="true">
+                        <img src="assets（媒体素材）/轻触启幕_桂花淡彩_20261031.png" alt="">
+                    </div>
+                    <h1 class="scroll-cover-readable">黄楼筑卷 · <span id="scroll-cover-english-name" lang="en">HUANGLOU ZHUJUAN</span></h1>
+                </div>
+            </div>
+            <canvas id="scroll-cover-mist" aria-hidden="true" hidden></canvas>
+
+        </div>
+
+        <div id="assembly-transition-film-stage" class="intro-film-stage" data-phase="idle" hidden>
+            <div id="assembly-transition-paper" class="landscape-paper" aria-hidden="true"></div>
+            <video id="assembly-transition-film" preload="auto" playsinline disablepictureinpicture disableremoteplayback aria-label="黄楼营造至建筑图录过渡"></video>
+            <div id="assembly-transition-mist" class="film-mist" aria-hidden="true" hidden><canvas></canvas></div>
+        </div>
+
+        <!-- 独立片尾层跨场景保留末幅。 -->
+        <div id="film-outro" class="film-outro" data-phase="idle" aria-hidden="true" hidden>
+            <canvas id="film-outro-frame"></canvas>
+            <canvas id="film-outro-mist"></canvas>
+        </div>
+
+        <!-- 幕二：黄楼营造 -->
+        <div id="scene-2" class="scene">
+            <div class="absolute inset-0 bg-[var(--c-paper-base)] landscape-paper" aria-hidden="true"></div>
+            
+            <div class="scene2-info-frame absolute top-[3vw] right-[4vw] w-[24vw] h-[30vw]">
+                <div class="scene2-info-content absolute inset-0">
+                    <div class="scene2-title">黄楼营造</div>
+                    <div class="scene2-description">
+                        <p>即城之东门为大楼焉，</p>
+                        <p>垩以黄土，土实胜水。</p>
+                    </div>
+                    <div class="scene2-en"><strong>BUILDING THE HUANGLOU</strong><p>“At the city’s eastern gate, a great tower was built and plastered with yellow earth, for earth overcomes water.”</p><p>Choose a component from the left and place it on the foundation in the order shown.</p></div>
+                </div>
+            </div>
+
+            <!-- 朱砂祥云引导 (代替现代手指) -->
+            <div id="guide-huanglou" class="cloud-guide left-[16vw] top-[22vw]">
+                <svg viewBox="0 0 100 100" class="w-[3.5vw] h-[3.5vw] fill-transparent stroke-[var(--c-seal-red)] stroke-[2.5]">
+                    <!-- 纯正宋代如意云头纹线描 -->
+                    <path d="M50,85 C20,85 10,60 30,45 C20,25 50,20 50,35 C50,20 80,25 70,45 C90,60 80,85 50,85 Z" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M42,60 Q50,70 58,60" stroke-linecap="round"/>
+                </svg>
+                <div class="vertical-text-box text-[1vw] font-bold tracking-widest mt-[1vw]">引木入榫</div>
+                <div class="guide-en">Guide the timber into its mortise</div>
+            </div>
+
+            <div id="workspace-huanglou" class="absolute inset-0">
+                <div id="target-huanglou" class="target-base w-[18vw] h-[36vw] left-[45vw] top-[8vw] flex-col">
+                    <div class="vertical-text-box text-[1.2vw] text-[var(--c-ink-light)] tracking-widest">东门基址</div>
+                    <div class="target-base-en">EAST-GATE FOUNDATION</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幕三：宏观建筑形制科普 (全自动册页) -->
+        <div id="scene-3" class="scene">
+            <div class="absolute inset-0 bg-[var(--c-paper-base)] landscape-paper" aria-hidden="true"></div>
+            <div id="album-macro-panel" class="absolute inset-[3vw] bottom-[4vw]">
+                <div class="wojiao-outer w-full h-full relative" id="album-macro"></div>
+            </div>
+        </div>
+
+        <!-- 幕四：斗拱硬核营造 (三大斗拱连环拼装) -->
+        <div id="scene-4" class="scene">
+            <div class="absolute inset-0 bg-[var(--c-paper-base)] landscape-paper" aria-hidden="true"></div>
+            
+            <div id="dougong-workspace-panel" class="absolute top-[3vw] left-[4vw] w-[46vw] h-[48vw]">
+                <div class="wojiao-outer w-full h-full">
+                    <div class="wojiao-inner p-[2vw]">
+                        <div class="wojiao-line"></div>
+                        <div class="corner-ornament co-tl"></div><div class="corner-ornament co-tr"></div>
+                        <div class="corner-ornament co-bl"></div><div class="corner-ornament co-br"></div>
+                        <div class="chapter-heading" aria-label="第二章：斗拱大观"><span class="chapter-stamp" aria-hidden="true">貳</span><span class="chapter-title-vertical seal-mark">斗拱大观</span></div>
+                        <div class="absolute top-[2.2vw] left-[7vw] en-copy text-[0.72vw] text-[var(--c-ink-light)] z-40">DOUGONG ASSEMBLY</div>
+                        
+                        <div id="dougong-workspace" class="w-full h-full relative"></div>
+                        
+                        <div id="guide-dougong" class="cloud-guide left-[8vw] top-[15vw]">
+                            <svg viewBox="0 0 100 100" class="w-[3vw] h-[3vw] fill-transparent stroke-[var(--c-seal-red)] stroke-[2.5]">
+                                <path d="M50,85 C20,85 10,60 30,45 C20,25 50,20 50,35 C50,20 80,25 70,45 C90,60 80,85 50,85 Z"/>
+                            </svg>
+                            <div class="vertical-text-box text-[0.9vw] font-bold tracking-widest mt-[0.5vw]" id="dg-guide-text">依次建造</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dougong-info-panel" class="absolute top-[3vw] right-[4vw] w-[42vw] h-[48vw]">
+                <div class="wojiao-outer w-full h-full">
+                    <div class="wojiao-inner">
+                        <div class="wojiao-line"></div>
+                        <div class="absolute inset-0 p-[3vw] flex flex-row-reverse" id="dougong-info">
+                            <!-- 动态注入文字 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幕五：微观建筑形制科普 (全自动册页) -->
+        <div id="scene-5" class="scene">
+            <div class="absolute inset-0 bg-[var(--c-paper-base)] landscape-paper" aria-hidden="true"></div>
+            <div id="album-micro-panel" class="absolute inset-[3vw] bottom-[4vw]">
+                <div class="wojiao-outer w-full h-full relative" id="album-micro"></div>
+            </div>
+        </div>
+
+        <!-- 幕六：用户最终版结尾视频，烟雾退场后回封面。 -->
+        <div id="scene-6" class="scene">
+            <div id="ending-film-stage" class="intro-film-stage" data-phase="idle">
+                <video id="ending-film" preload="auto" playsinline disablepictureinpicture disableremoteplayback aria-label="黄楼图最终版结尾视频"></video>
+                <canvas id="ending-film-canvas" aria-hidden="true" hidden></canvas>
+                <div id="ending-mist" class="film-mist" aria-hidden="true" hidden>
+                    <canvas id="ending-mist-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="scripts（交互脚本）/intro-mist.js?v=20261115-crafts-paper"></script>
+    <script src="scripts（交互脚本）/intro-outro.js?v=20261115-crafts-paper"></script>
+    <script src="scripts（交互脚本）/展陈配乐.js"></script>
+    <script src="scripts（交互脚本）/intro-video.js?v=20261226-score"></script>
+    <script src="scripts（交互脚本）/轻触启幕_桂花叠化_20261031.js?v=20261112-osmanthus-cover"></script>
+    <script src="scripts（交互脚本）/筑卷封面原图题字_20261112.js?v=20261112-zhujuan-title-clean"></script>
+    <script src="scripts（交互脚本）/筑卷封面原图_20261112.js?v=20261115-crafts-paper"></script>
+    <script src="scripts（交互脚本）/app.js?v=20261229-spatial1"></script>
+    <script src="scripts（交互脚本）/webgl-notice.js"></script>
+    <script src="scripts（交互脚本）/catalog-start.js?v=20261229-spatial1"></script>
+</body>
+</html>

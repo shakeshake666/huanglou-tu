@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>黄楼图 · 营造图录</title>
+<style>
+:root{color-scheme:light;--ink:#263e33;--rule:#c9bda6;--paper:#f7f2e6}*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;background:#e8e3d7;color:var(--ink);display:flex;flex-direction:column;font:15px/1.45 'Songti SC','SimSun','STSong',serif}header,nav,.folio,.pages{display:flex;align-items:center}header{padding:11px 2vw;justify-content:space-between;gap:10px;border-bottom:1px solid #b8a890;background:var(--paper)}.title{letter-spacing:.18em;font-weight:bold;font-size:19px;white-space:nowrap}.seal{font-size:15px;display:inline-grid;place-items:center;margin-right:11px;border-radius:2px;width:29px;height:30px;background:#973c2a;color:#fff7e2;letter-spacing:0;box-shadow:inset 0 0 0 2px #973c2a,inset 0 0 0 3px #f7e8cf}.folio{gap:14px}small{font:13px/1 Georgia,serif;color:#856843;white-space:nowrap;letter-spacing:.05em}button,select,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none;padding:6px 12px;white-space:nowrap}button:hover,select:hover{background:#eae3d2}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #a76132;outline-offset:2px}select{font-size:16px;max-width:32vw;min-width:178px;line-height:1.4;background:var(--paper)}.pages{border-inline:1px solid var(--rule);gap:2px}.pages button{font:23px/1 Georgia,serif;padding:3px 15px 6px}.pages span{position:relative}.pages span:after{position:absolute;display:block;width:0;height:0;content:''}nav{gap:8px;font-size:14px}a{background:var(--ink);color:#fff6df;border:1px solid var(--ink);border-radius:2px}a:hover{background:#3b584a}main{flex:1;min-height:0;display:grid;place-items:center;container-type:size}iframe{border:none;display:block;width:min(100cqw,177.77778cqh);height:min(100cqh,56.25cqw);background:#ece3d2}button[hidden]{display:none}#toggle{border:1px solid var(--rule);border-radius:2px}#status{color:#775c3a;font-size:13px;letter-spacing:.06em;white-space:nowrap}
+@media(max-width:1000px){.title{font-size:16px}.seal{display:none}.folio{gap:7px}#status{display:none}nav{gap:5px}select{min-width:0}button,a{padding:6px 9px}header{padding:9px 12px}}
+@media(max-width:755px){.title{display:none}header{padding:6px 8px}.pages button{padding:1px 10px 4px}select{max-width:40vw;font-size:14px}small{font-size:11px}.folio{gap:3px}nav{font-size:13px}}
+@media(max-width:540px){header{flex-wrap:wrap;justify-content:center;gap:6px}select{max-width:60vw}.pages button{padding-inline:15px}nav{width:100%;justify-content:center}.folio{width:100%;justify-content:space-between}}
+@media(max-height:480px) and (orientation:landscape){header{padding:3px 8px;font-size:13px}.title{display:none}nav{font-size:12px}nav a,nav button,select{padding:3px 7px}select{font-size:14px}}
+#shelf{display:none}
+@media(max-aspect-ratio:11/10){body{overflow-y:auto}main{flex:0 0 56.25vw;min-height:56.25vw;align-self:stretch}#shelf{display:grid;align-content:start;grid-template-columns:repeat(4,1fr);padding:1.5vw 3vw 3vw;gap:1.2vw;flex:1;background:var(--paper);border-top:1px solid var(--rule)}#shelf h2{grid-column:1/-1;font-size:clamp(13px,2.35vw,17px);font-weight:500;letter-spacing:.14em;display:flex;align-items:center;gap:14px;margin:6px 0}#shelf h2:after{content:'';flex:1;height:1px;background:var(--rule)}#shelf button{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:6px;min-width:0;white-space:normal;border:1px solid transparent;font-size:clamp(11px,2vw,14px);line-height:1.4;padding:1vw 0}#shelf img{height:min(10.3vw,10.4vh);width:100%;object-fit:contain}#shelf button[aria-current=true]{border-color:#ae9473;background:#eee5d2;color:#843c2d}#shelf button:hover{background:#ede4d2}}
+@media(max-width:490px) and (orientation:portrait){#shelf{grid-template-columns:repeat(3,1fr);gap:1.2vw}#shelf img{height:14.5vw}#shelf button{padding:1.45vw 0}}
+</style></head>
+<body><header><div class="title"><span class="seal">筑</span>黄楼图</div><div class="folio"><small id="count"></small><div class="pages"><button id="prev" type="button" aria-label="上一件">‹</button><select id="pick" aria-label="选择模型"></select><button id="next" type="button" aria-label="下一件">›</button></div></div><nav><span id="status" aria-live="polite"></span><button id="toggle" type="button">动手拼装</button><a href="./">进入完整展陈 ↗</a></nav></header>
+<main><iframe id="stage" title="黄楼图模型预览" allow="fullscreen"></iframe></main><section id="shelf" aria-label="营造图录"><h2>营造图录</h2></section>
+<script>
+const exhibits=[['黄楼全景',2,1],['重檐歇山顶殿堂',3,1],['四角攒尖亭',3,2],['平直梁柱民居',3,3],['两层出挑斗拱',4,1],['五铺作重栱出双杪',4,2],['七铺作重栱出四杪',4,3],['一抄两昂六铺作',4,4],['直棂窗',5,1],['几何花栏',5,2],['夯土须弥座',5,3]];
+const $=id=>document.getElementById(id),pick=$('pick'),stage=$('stage'),toggle=$('toggle'),params=new URLSearchParams(location.search);
+let index=0,build=false,group;
+exhibits.forEach(([name,scene,n],i)=>{if(n===1){group=document.createElement('optgroup');group.label=['','','黄楼营造','整体建筑','斗拱铺作','细部构件'][scene];pick.append(group)}group.append(new Option(name,i))});
+function show(i,assemble=false){
+ index=Number.isInteger(i)&&i>=0&&i<exhibits.length?i:0;const [name,scene,n]=exhibits[index];pick.value=String(index);$('count').textContent=String(index+1).padStart(2,'0')+' / 11';
+ const interactive=scene===2||scene===4;build=interactive&&assemble;toggle.textContent=interactive?(build?'查看成品':'动手拼装'):'重新环览';
+ $('status').textContent=interactive?(build?'按序拖入构件':scene===4?'拖动旋转':'黄楼营造'):'四面环览';
+ const q=new URLSearchParams({previewScene:scene});if(scene===4)q.set('previewDougong',n);if(!interactive)q.set('previewModel',n);if(interactive&&!build)q.set('built',1);
+ tiles.forEach((btn,i)=>btn.setAttribute('aria-current',String(index===i)));stage.title=name+' · '+(build?'拼装':'预览');document.title=name+'｜黄楼图 · 营造图录';
+ const url=new URL(location.href);url.searchParams.set('item',index+1);if(build)url.searchParams.set('build','1');else url.searchParams.delete('build');history.replaceState(null,'',url);
+ stage.contentWindow.location.replace('./catalog.html?v=20261229-spatial1&'+q);
+}
+const names=['黄楼全景','重檐殿堂','四角攒尖亭','梁柱民居','两层出挑','重栱双杪','重栱四杪','一抄两昂','直棂窗','几何花栏','夯土须弥座'];
+const tiles=names.map((name,i)=>{const btn=document.createElement('button'), img=new Image();img.src=`assets（媒体素材）/model-thumbs/${i+1}.webp`;img.alt='';btn.append(img,name);btn.title=exhibits[i][0];btn.onclick=()=>{show(i);window.scrollTo({top:0,behavior:'smooth'})};$('shelf').append(btn);return btn});
+const advance=d=>show((index+exhibits.length+d)%exhibits.length);
+pick.onchange=()=>show(Number(pick.value));$('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);toggle.onclick=()=>show(index,!build);
+window.addEventListener('keydown',e=>{if(e.target===pick)return;if(e.key==='ArrowRight')advance(1);if(e.key==='ArrowLeft')advance(-1)});
+show(Number(params.get('item')||1)-1,params.get('build')==='1');
+</script></body></html>
+
+

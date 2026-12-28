@@ -34,8 +34,8 @@ function releaseModel(model, extraTextures = []) {
     geometries.forEach(geometry => geometry.dispose());
 }
 
-/** Exact full-yaw orthographic envelope; calculated once, not on every frame/resize. */
-function rotationEnvelope(model, centre, elevation = ELEVATION) {
+/** Exact full-yaw projection envelope; calculated once, not on every frame/resize. */
+function rotationEnvelope(model, centre, elevation = ELEVATION, distance = 0) {
     const vertex = new THREE.Vector3();
     const instanceMatrix = new THREE.Matrix4();
     const worldMatrix = new THREE.Matrix4();
@@ -62,9 +62,22 @@ function rotationEnvelope(model, centre, elevation = ELEVATION) {
                 object.getVertexPosition(index, vertex);
                 vertex.applyMatrix4(worldMatrix).sub(centre);
                 const radial = Math.hypot(vertex.x, vertex.z);
-                radius = Math.max(radius, radial);
-                projectedMin = Math.min(projectedMin, cos * vertex.y - sin * radial);
-                projectedMax = Math.max(projectedMax, cos * vertex.y + sin * radial);
+                if (distance) {
+                    // A vertex sweeps a horizontal circle. Project its two depth
+                    // endpoints for Y and the tangent of that circle for X. This
+                    // encloses the full turn without changing magnification per frame.
+                    const depth = distance - sin * vertex.y;
+                    const dz = cos * radial, dy = cos * vertex.y;
+                    radius = Math.max(radius, distance * radial / Math.sqrt((depth - dz) * (depth + dz)));
+                    const near = distance * (dy - sin * radial) / (depth - dz);
+                    const far = distance * (dy + sin * radial) / (depth + dz);
+                    projectedMin = Math.min(projectedMin, near, far);
+                    projectedMax = Math.max(projectedMax, near, far);
+                } else {
+                    radius = Math.max(radius, radial);
+                    projectedMin = Math.min(projectedMin, cos * vertex.y - sin * radial);
+                    projectedMax = Math.max(projectedMax, cos * vertex.y + sin * radial);
+                }
                 sphereRadius = Math.max(sphereRadius, Math.hypot(radial, vertex.y));
                 vertices += 1;
             }
@@ -109,7 +122,9 @@ export async function createHallViewer(host, { signal, file = 'song-xieshan-hall
     const scene = new THREE.Scene();
     const turntable = new THREE.Group();
     scene.add(turntable);
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 100);
+    const perspective = view.projection === 'perspective';
+    let orbitDistance = 0;
+    const camera = perspective ? new THREE.PerspectiveCamera(32, 1, .01, 100) : new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 100);
     const canvas = document.createElement('canvas');
     canvas.className = 'hall-model-canvas';
     canvas.setAttribute('role', 'img');
@@ -120,7 +135,7 @@ export async function createHallViewer(host, { signal, file = 'song-xieshan-hall
     host.dataset.phase = 'loading';
     host.dataset.modelStatus = 'loading';
     host.dataset.modelFile = file;
-    host.dataset.view = JSON.stringify({ initialYaw, elevation, orientation, detailLighting });
+    host.dataset.view = JSON.stringify({ initialYaw, elevation, orientation, detailLighting, projection: camera.type });
     host.dataset.yaw = String(initialYaw);
     host.dataset.progress = '0';
 
@@ -183,10 +198,17 @@ export async function createHallViewer(host, { signal, file = 'song-xieshan-hall
         const viewHeight = Math.max(modelHeight, modelWidth / aspect) / visibleFraction;
         const viewWidth = viewHeight * aspect;
         const projectedCentre = (envelope.projectedMin + envelope.projectedMax) / 2;
-        camera.left = -viewWidth / 2;
-        camera.right = viewWidth / 2;
-        camera.top = projectedCentre + viewHeight / 2;
-        camera.bottom = projectedCentre - viewHeight / 2;
+        if (perspective) {
+            camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(viewHeight / (2 * orbitDistance)));
+            camera.aspect = aspect;
+            // An off-axis frustum centers the projection without tilting the original view.
+            camera.setViewOffset(width, height, 0, -projectedCentre * height / viewHeight, width, height);
+        } else {
+            camera.left = -viewWidth / 2;
+            camera.right = viewWidth / 2;
+            camera.top = projectedCentre + viewHeight / 2;
+            camera.bottom = projectedCentre - viewHeight / 2;
+        }
         camera.updateProjectionMatrix();
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(width, height, false);
@@ -196,7 +218,8 @@ export async function createHallViewer(host, { signal, file = 'song-xieshan-hall
             verticalOccupancy: modelHeight / viewHeight,
             allAngles: true, worldToPixel: height / viewHeight, elevation,
             envelope: { radius: envelope.radius, projectedMin: envelope.projectedMin, projectedMax: envelope.projectedMax },
-            cameraBounds: { left: camera.left, right: camera.right, top: camera.top, bottom: camera.bottom }
+            cameraBounds: perspective ? { distance: orbitDistance, fov: camera.fov, near: camera.near, far: camera.far }
+                : { left: camera.left, right: camera.right, top: camera.top, bottom: camera.bottom }
         });
         render();
     }
@@ -213,13 +236,15 @@ export async function createHallViewer(host, { signal, file = 'song-xieshan-hall
             updateState(progress === 1 ? 'reading-complete' : phase, TAU * ease(rotating), progress, opacity);
             if (progress === 1) { animation = null; record('first-turn-complete'); }
         } else {
-            const progress = clamp01(elapsed / current.turnMs);
-            const fadeProgress = clamp01((elapsed - current.turnMs) / FADE_OUT_MS);
-            const phase = elapsed < current.turnMs ? 'second-turn' : 'fadeout';
-            updateState(fadeProgress === 1 ? 'complete' : phase, TAU + TAU * ease(progress), progress, 1 - ease(fadeProgress));
-            if (elapsed >= current.turnMs && !current.fading) {
+            const progress = current.stopProgress ?? clamp01(elapsed / current.turnMs);
+            const fadeStart = current.fadeStart ?? current.turnMs;
+            const fadeProgress = clamp01((elapsed - fadeStart) / FADE_OUT_MS);
+            const phase = elapsed < fadeStart ? 'second-turn' : 'fadeout';
+            const angle = current.stopYaw ?? (TAU + TAU * ease(progress));
+            updateState(fadeProgress === 1 ? 'complete' : phase, angle, progress, 1 - ease(fadeProgress));
+            if (elapsed >= fadeStart && !current.fading) {
                 current.fading = true;
-                record('second-turn-complete-crossfade-start');
+                record(current.stopYaw == null ? 'second-turn-complete-crossfade-start' : 'second-turn-skipped-crossfade-start');
                 current.onFade?.();
             }
             if (fadeProgress === 1) {
@@ -248,6 +273,15 @@ export async function createHallViewer(host, { signal, file = 'song-xieshan-hall
         record('text-start');
         render();
         frameId = requestAnimationFrame(tick);
+    }
+
+    function skipTurn() {
+        if (disposed || animation?.kind !== 'finishing' || animation.fading || animation.stopYaw != null) return;
+        // Start the normal handoff at the visible angle. Do not snap to the front
+        // or create a second animation, timer, or completion callback.
+        animation.stopYaw = turntable.rotation.y - initialYaw;
+        animation.stopProgress = Number(host.dataset.progress);
+        animation.fadeStart = Math.max(0, performance.now() - animation.startedAt);
     }
 
     function finish({ onFade } = {}) {
@@ -307,9 +341,10 @@ export async function createHallViewer(host, { signal, file = 'song-xieshan-hall
             const oriented = new THREE.Group(); oriented.rotation.set(...orientation); oriented.add(model); model = oriented;
         }
         model.updateMatrixWorld(true);
-        const centre = new THREE.Box3().setFromObject(model, true).getCenter(new THREE.Vector3());
         const sourceBounds = new THREE.Box3().setFromObject(model, true);
-        envelope = rotationEnvelope(model, centre, elevation);
+        const centre = sourceBounds.getCenter(new THREE.Vector3());
+        orbitDistance = perspective ? sourceBounds.getSize(new THREE.Vector3()).length() * 1.85 : 0;
+        envelope = rotationEnvelope(model, centre, elevation, orbitDistance);
         projectionBox = sourceBounds.clone().translate(centre.clone().negate());
         host.dataset.modelBounds = JSON.stringify({ centre: centre.toArray(), min: sourceBounds.min.toArray(), max: sourceBounds.max.toArray(),
             size: sourceBounds.getSize(new THREE.Vector3()).toArray() });
@@ -339,11 +374,11 @@ export async function createHallViewer(host, { signal, file = 'song-xieshan-hall
             const back = new THREE.DirectionalLight(0xfff5df, 1.15); back.position.set(-3, 2, -4); scene.add(back);
             const underside = new THREE.DirectionalLight(0xe7ede7, .55); underside.position.set(1, -3, 2); scene.add(underside);
         }
-        const distance = envelope.sphereRadius * 3;
+        const distance = orbitDistance || envelope.sphereRadius * 3;
         camera.position.set(0, Math.sin(elevation) * distance, Math.cos(elevation) * distance);
         camera.lookAt(0, 0, 0);
-        camera.near = envelope.sphereRadius * 0.01;
-        camera.far = envelope.sphereRadius * 6;
+        camera.near = perspective ? distance - envelope.sphereRadius * 1.06 : envelope.sphereRadius * 0.01;
+        camera.far = perspective ? distance + envelope.sphereRadius * 1.06 : envelope.sphereRadius * 6;
         camera.updateProjectionMatrix();
         resizeObserver = new ResizeObserver(resize);
         resizeObserver.observe(host);
@@ -351,7 +386,7 @@ export async function createHallViewer(host, { signal, file = 'song-xieshan-hall
         updateState('ready', 0, 0, 0);
         host.dataset.modelStatus = 'ready';
         resize();
-        return { ready: Promise.resolve(), start, finish, dispose };
+        return { ready: Promise.resolve(), start, finish, skipTurn, dispose };
     } catch (error) {
         dispose();
         if (error.name !== 'AbortError') {
